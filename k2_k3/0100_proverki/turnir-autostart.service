@@ -5,8 +5,7 @@
 Description=Автозапуск турнира после сбоя питания (проверка 5 п., JS=0)
 
 [Service]
-Type=oneshot
-TimeoutStartSec=infinity
+Type=exec
 ExecStart=/bin/bash %h/uzsign/_k2/tools/turnir_autostart.sh
 
 [Install]
