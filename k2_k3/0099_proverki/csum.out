@@ -1,0 +1,6 @@
+findmnt:
+/dev/mapper/root[/@home] btrfs rw,relatime,compress=zstd:3,space_cache=v2,subvolid=257,subvol=/@home
+lsattr -d runs runs/TURNIR runs/TURNIR/train:
+---------------------- runs
+---------------------- runs/TURNIR
+---------------------- runs/TURNIR/train
