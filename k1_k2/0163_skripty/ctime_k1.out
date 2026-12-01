@@ -1,0 +1,11 @@
+ФС: ext4
+-- mtime за сутки (-newermt):
+-- ctime за сутки (-newerct):
+cell/_oborvan_run_x/model.pt
+cell/job_new/metrics.json
+cell/job_old/metrics.json
+cell/moved.pt
+-- ctime за сутки без _oborvan_:
+cell/job_new/metrics.json
+cell/job_old/metrics.json
+cell/moved.pt
