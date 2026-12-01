@@ -1,0 +1,4 @@
+copy2.json: mtime 72 ч назад, ctime 0 ч назад
+cp_p.json: mtime 72 ч назад, ctime 0 ч назад
+tree_copy/t.json: mtime 72 ч назад, ctime 0 ч назад
+copytree copy_function по умолчанию: copy2
