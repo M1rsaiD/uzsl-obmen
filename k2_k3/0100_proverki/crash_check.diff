@@ -1,0 +1,38 @@
+--- crash_check.py.bak_0112c	2026-12-01 12:07:24.698860023 +0500
++++ crash_check.py	2026-12-01 12:07:24.721730806 +0500
+@@ -1,13 +1,14 @@
+ """Проверка после сбоя (OBMEN 436; условия 1–5 к1 0163 / к3 0060): печать только ok/сломано и счётчики, без значений.
+ JSON — все (п. 1 полностью, как в 436). Окно для .pt/npz/csv — по ctime (copy2 переносит mtime), снизу «сбой − 24 ч», сверху не закрыто (journald пишет на диск раз в 5 мин).
+ Запуск: crash_check.py <runs/TURNIR/train> <время сбоя, epoch> [--jobs N]"""
+-import csv, json, sys
++import csv, json, sys, time
+ from pathlib import Path
+ import numpy as np
+ 
+ root, crash = Path(sys.argv[1]), float(sys.argv[2])
+ jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 1
+ since, since_h = crash - 24 * 3600, crash - 3600
++t0 = time.monotonic()
+ 
+ 
+ def files(pattern):  # без _oborvan_* (условие 2)
+@@ -28,6 +29,7 @@
+     n["json"] += 1
+     try: json.loads(p.read_text())
+     except Exception: bad["json"] += 1; print("сломан json:", where(p))
++print(f"время п. 1 (JSON): {time.monotonic() - t0:.1f} с")
+ if True:  # блок оставлен с отступом для короткого диффа
+     import torch
+     live = set()  # незавершённые задания со сломанным .pt (условие 3)
+@@ -53,7 +55,10 @@
+             rows = sum(1 for _ in csv.reader(open(d / "predictions.csv"))) - 1
+             if nt is None or rows != nt: raise ValueError
+         except Exception: bad["csv_rows"] += 1; print("строки csv ≠ n_test:", where(d))
+-    print("summary без metrics:", sum(1 for s in files("summary.json") if not (s.parent / "metrics.json").exists()))
++    # п. 5 — стоп (к3 0061 п. 3.3): в summary.json есть «weights» для --init
++    sm = files("summary.json"); nm = sum(1 for s in sm if not (s.parent / "metrics.json").exists())
++    print(f"summary без metrics: проверено {len(sm)}, сломано {nm}")
++    print(f"время всей проверки: {time.monotonic() - t0:.1f} с")
+ for k in n:
+     if n[k] or k == "json": print(f"{k}: проверено {n[k]}, сломано {bad[k]}")
+ print("ПРОВЕРКА ЗАКОНЧЕНА")

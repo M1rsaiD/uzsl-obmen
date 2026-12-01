@@ -1,0 +1,13 @@
+# Юнит пользователя для автозапуска турнира после сбоя питания (OBMEN 438–444). Включает автор:
+#   cp ~/uzsign/_k2/tools/turnir-autostart.service ~/.config/systemd/user/ && systemctl --user daemon-reload \
+#   && systemctl --user enable turnir-autostart.service && loginctl enable-linger $USER
+[Unit]
+Description=Автозапуск турнира после сбоя питания (проверка 5 п., JS=0)
+
+[Service]
+Type=oneshot
+TimeoutStartSec=infinity
+ExecStart=/bin/bash %h/uzsign/_k2/tools/turnir_autostart.sh
+
+[Install]
+WantedBy=default.target

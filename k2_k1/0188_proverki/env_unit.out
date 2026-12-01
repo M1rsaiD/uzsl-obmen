@@ -1,0 +1,5 @@
+/home/error_404/.local/share/mise/shims/python
+PY ok, torch 2.14.1+cu132
+run-p32328-i49937.service: Consumed 3.125s CPU time over 697ms wall clock time, 424.6M memory peak.
+Started [systemd-run] /usr/bin/bash -c "echo \"PATH менеджера: \$PATH\"; command -v python; /home/error_404/.local/share/mise/installs/python/3.14.7/bin/python -I -c \"import torch, numpy; print(\\\"P
+PATH менеджера: /usr/share/omarchy/bin:/home/error_404/.local/share/mise/command-wrappers/bin:/home/error_404/.local/share/mise/shims:/home/error_404/.local/share/mise/command-wrappers/bin:/home/error
