@@ -1,0 +1,3 @@
+C2 отбраковка 2 прогонов, фолды на месте: same_folds — проходит
+C3 фолд без затравок: same_folds — AssertionError UzSL: у ячеек разные наборы фолдов — [10, 11]
+NaN: per_signer — AssertionError NaN в верности: ансамбль N больше затравок записи (kmin) — к1 0168
