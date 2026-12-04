@@ -1,0 +1,37 @@
+UzSL/A1/native/transfer затр. 4 | n 118 | d ГП bf16 0 | d ЦП f32 3 | допуск 2 | ГП в допуске
+UzSL/A1/native/transfer затр. 4 | n 382 | d ГП bf16 0 | d ЦП f32 6 | допуск 2 | ГП в допуске
+UzSL/MPK_large/native/scratch затр. 0 | n 382 | d ГП bf16 0 | d ЦП f32 12 | допуск 2 | ГП в допуске
+UzSL/MPK_large/native/scratch затр. 1 | n 590 | d ГП bf16 0 | d ЦП f32 15 | допуск 2.95 | ГП в допуске
+UzSL/MPK_large/native/scratch затр. 2 | n 590 | d ГП bf16 0 | d ЦП f32 10 | допуск 2.95 | ГП в допуске
+UzSL/MPK_large/native/transfer затр. 3 | n 382 | d ГП bf16 1 | d ЦП f32 5 | допуск 2 | ГП в допуске
+  nn.init.kaiming_normal(conv.weight, mode='fan_out')
+  nn.init.constant(conv.bias, 0)
+  nn.init.constant(bn.weight, scale)
+  nn.init.constant(bn.bias, 0)
+  nn.init.constant(self.Linear_bias, 1e-6)
+  self.eyes = nn.Parameter(torch.tensor(torch.stack(
+  nn.init.normal(self.fc.weight, 0, math.sqrt(2. / num_class))
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+Attention Enabled!
+UzSL/SL-GCN/shared/transfer затр. 4 | n 382 | d ГП bf16 1 | d ЦП f32 4 | допуск 2 | ГП в допуске
+UzSL/ST-GCN/shared/scratch затр. 0 | n 118 | d ГП bf16 0 | d ЦП f32 3 | допуск 2 | ГП в допуске
+UzSL/ST-GCN/shared/transfer затр. 3 | n 1095 | d ГП bf16 0 | d ЦП f32 43 | допуск 5.475 | ГП в допуске
+UzSL/ST-GCN/shared/transfer затр. 0 | n 590 | d ГП bf16 1 | d ЦП f32 15 | допуск 2.95 | ГП в допуске
