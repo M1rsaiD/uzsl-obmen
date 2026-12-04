@@ -1,0 +1,46 @@
+9,19c9,33
+< def commit(m: Path) -> str:
+<     try:
+<         c = json.loads(m.read_text()).get("code")
+<     except Exception:
+<         return "—"
+<     if isinstance(c, dict):
+<         o = c.get("osnovnaya_model", c)
+<         if isinstance(o, dict):
+<             return str(o.get("commit", "—"))[:7] + (" dirty" if str(o.get("dirty")) == "True" else "")
+<         return str(o)[:7]
+<     return str(c)[:7] if c else "—"
+---
+> # коммиты master по времени (первый родитель) — для прогонов, чей metrics.json коммита не пишет (их код группы 2, M11)
+> LOG = [(int(t), h[:7]) for h, t in (x.split() for x in subprocess.run(["git", "log", "--first-parent", "--format=%H %ct", "master"],
+>                                                                          capture_output=True, text=True).stdout.split("\n") if x)]
+> 
+> 
+> def by_time(ts: float) -> str:
+>     return next((h for t, h in LOG if t <= ts), "—") + " (по времени)"
+> 
+> 
+> def commit(d: Path) -> str:
+>     """Коммит обучения без чисел теста: code / git_commit / git_osnovnaya_model / code_blobs; иначе — HEAD master на время файла."""
+>     m = d / "metrics.json"
+>     j = json.loads(m.read_text()) if m.is_file() else {}
+>     c = j.get("code")
+>     if isinstance(c, dict) and isinstance(c.get("osnovnaya_model"), dict):
+>         o = c["osnovnaya_model"]
+>         return str(o.get("commit", "—"))[:7] + (" dirty" if str(o.get("dirty")) == "True" else "")
+>     for k in ("git_commit", "git_osnovnaya_model"):
+>         if j.get(k):
+>             v = j[k]
+>             return (str(v.get("commit", v)) if isinstance(v, dict) else str(v))[:7]
+>     if j.get("code_blobs"):
+>         return "блобы G3 " + hashlib.sha256(json.dumps(j["code_blobs"], sort_keys=True).encode()).hexdigest()[:8]
+>     f = next((d / n for n in ("metrics.json", "probs.npz", "predictions.csv") if (d / n).is_file()), None)
+>     return by_time(f.stat().st_mtime) if f else "—"
+33c47
+<         rows.append((f"{c['ds']}/{c['model']}/{c['recipe']}/{c['cond']}", rel, f.name, t, commit(d / "metrics.json") if f.name == "metrics.json" else "—",
+---
+>         rows.append((f"{c['ds']}/{c['model']}/{c['recipe']}/{c['cond']}", rel, f.name, t, commit(d),
+53a68,70
+> npz = sorted(te.PRED.rglob("*.npz"))
+> L += ["", f"## 4. Входы стенда — `runs/TURNIR/preds/**/*.npz` ({len(npz)}; sha256, к3 0067 п. 2)", "", "| файл | sha256 |", "|---|---|"]
+> L += [f"| `{q.relative_to(te.PRED)}` | `{sha(q)}` |" for q in npz]

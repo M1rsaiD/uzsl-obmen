@@ -1,0 +1,2 @@
+ed95b617570bcf12addb55207c46724ddde4959bb650a598609f35c861f69971  reports/TURNIR_freeze_opis.md
+ed43e578bd75046196667adca37dea44e2f60db9761d47eb0256ab992d8afd66  reports/TURNIR_prereg.md
