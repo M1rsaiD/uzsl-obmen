@@ -1,0 +1,65 @@
+diff --git a/reports/TURNIR_prereg.md b/reports/TURNIR_prereg.md
+index 3b75ba3..8603d29 100644
+--- a/reports/TURNIR_prereg.md
++++ b/reports/TURNIR_prereg.md
+@@ -1683,15 +1683,15 @@
+   C(5, N), N = 3 и 5, на Slovo и на корпусе; валидация не нужна, Б9 не нужен. Так считаются 4 смешанные пары Э3 «наша толпа −
+   толпа Sohn» (Slovo, корпус × N = 3, 5; разд. Э3 в начале предрег.); «не считать» отвергнуто поправкой 4 (Б9). Ячеек UzSohn в
+   `preds` нет (0), поэтому вложенный состав на корпусе не возьмёт затравку дважды (к3 0068 разд. 3). Строки `ens_mixed` пула
+-  [Sohn, UzSohn] `summary` не пишет (одна модель) — это не ошибка, их место занимает `ens_homo` Sohn. Пары Э3 стенд пока не печатает —
+-  они считаются на этапе Э3 по этому правилу.
++  [Sohn, UzSohn] при «≡» — строки `ens_mixed` «Sohn×3», «Sohn×5» с числами `ens_homo` Sohn N (стенд `03715eb`, проверка — в
++  селфтесте). Пары Э3 стенд пока не печатает — они считаются на этапе Э3 по этому правилу.
+ - **Отбраковка при выгрузке (П1) — 3 из 3, вариант (1)** (к1 0165/0166, к3 0063, к2 0189): в турнирных ячейках отбракованы
+   **11 прогонов, 7 ячеек корпуса** (A1 перенос 2, A1 с нуля 1 (`loso1b/B1`), MPK_large с нуля 3, MPK_large перенос 1, SL-GCN общий
+   перенос 1, ST-GCN общий с нуля 1, ST-GCN общий перенос 2); фолдов × затравок и kmin — письма 0190 разд. 3, 0192 разд. 2. Ещё 6
+   строк `export_failed.tsv` (E1F MLP Bukva, M12_2 узкий гибрид Bukva) в ячейки не попали. **Причина** (У2, к1 0167; 0191, 0192):
+   вывод 11 прогонов на ГП в bf16 повторяет `pred` обучения — d 0–1 запись ≤ max(2; 0,5 % n) у 11 из 11, значит bf16 → float32,
+   модели целы. У `loso1b/B1` d ЦП = 2 ≤ допуска — не сошлось опорное top-1 старого `metrics.json`; разбор — после заморозки.
+-- **Стенд — master `369ef7e`** (правка 0190 + страховки 0192; сверено к1 0168/0169, к3 0065/0066 исполнением): отбракованный
++- **Стенд — master `03715eb`** (`369ef7e` — правка 0190 + страховки 0192, `03715eb` — толпа Sohn 0195; сверено к1 0168/0169, к3 0065/0066 исполнением): отбракованный
+   прогон убирает затравку в своём фолде, а не исполнителя; ансамбли N ≤ kmin (у MPK_large с нуля нет N = 4, 5); стоп при NaN,
+   при составе больше затравок (C4) и при разных наборах фолдов у ячеек (C3); строки равного k по фолдам (к1 Э3) — справочно,
+   отдельный `runs/TURNIR/turnir_summary_eq_k.csv`. Без отбраковки — бит в бит с `4fbb9a9` (38 из 45 ячеек).
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index 4998152..7eacb48 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -650,6 +650,13 @@ def summary(level_main: float) -> None:
+             for pool in (["A1", "A2", "MPK_large", "ST-GCN", "SL-GCN"], ["Sohn", "UzSohn"]):
+                 M = {n: load_model(PRED / ds / n / MAIN_RECIPE.get(n, "native") / cond) for n in pool}
+                 names = [n for n in pool if M[n]]
++                if names == ["Sohn"] and st == "≡":  # толпа Sohn при UzSohn ≡ Sohn = Sohn×N, все C(5, N) (а), 3 из 3: к1 0170, к3 0068, к2 0195
++                    ids, signer, gloss = align([M["Sohn"]])
++                    for N in (3, 5):
++                        if N <= kmin(M["Sohn"], ids):
++                            add(ds, f"Sohn×{N}", "ens_mixed", N, MAIN_RECIPE.get("Sohn", "native"), cond, correct_ens(M["Sohn"], N, ids, gloss),
++                                signer, len(M["Sohn"]), f"толпа Sohn при ≡ = Sohn×N (ens_homo, C(5, N))@{head}", ["Sohn"] * N)
++                    continue
+                 if len(names) < 2:
+                     continue
+                 ids, signer, gloss = align([M[n] for n in names])
+@@ -1148,6 +1155,23 @@ def selftest() -> None:
+     summary(0.99)
+     eq = list(csv.DictReader(open(OUT / "turnir_summary_eq_k.csv", encoding="utf-8")))
+     assert [(r["model"], r["n_seeds"]) for r in eq] == [("SL-GCN", "4")], eq
++    # толпа Sohn при «≡» (Э2 ничего не принял) = Sohn×N — те же числа, что ens_homo Sohn N (к1 0170/0171, к3 0068, к2 0195)
++    g = globals()
++    real_e2, g["e2_state"] = g["e2_state"], lambda: ("≡", "ничего не принято")  # итог Э2 подменён: в синтетике есть прогоны UzSohn
++    uz = PRED / "Slovo/UzSohn"
++    uz.rename(PRED / "_uz")  # при «≡» ячеек UzSohn в preds нет (как на ПК, 0195)
++    try:
++        summary(0.99)
++    finally:
++        g["e2_state"] = real_e2
++        (PRED / "_uz").rename(uz)
++    r2 = list(csv.DictReader(open(OUT / "turnir_summary.csv", encoding="utf-8")))
++    ts = [r for r in r2 if r["model"].startswith("Sohn×")]
++    assert [(r["dataset"], r["model"], r["kind"], r["members"]) for r in ts] == [("Slovo", "Sohn×3", "ens_mixed", "3"),
++                                                                                  ("Slovo", "Sohn×5", "ens_mixed", "5")], ts
++    hom = {r["members"]: (r["top1"], r["top1_lo"], r["top1_hi"]) for r in r2
++           if (r["dataset"], r["model"], r["kind"], r["recipe"]) == ("Slovo", "Sohn", "ens_homo", "native")}
++    assert all((r["top1"], r["top1_lo"], r["top1_hi"]) == hom[r["members"]] for r in ts), (ts, hom)
+     print("\n".join(pairs_table([("Slovo", "A1", "ST-GCN")], True)))
+     print("самопроверка пройдена;", len(rows), "строк сводки (синтетика, не результаты)")
+ 
