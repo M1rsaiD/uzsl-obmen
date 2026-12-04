@@ -1,0 +1,11 @@
+1. без отбраковки: align, correct_ens N = 1..5, correct_mixed все 6 составов N = 5 — бит в бит со старым
+2. отбраковка 4 прогонов (3 в одном фолде): исполнителей 10, kmin 2, N = 1 у S07 = среднее затравок 0 и 2
+3. correct_ens(N = 3) при kmin = 2: NaN у 30 записей
+   paired падает: AssertionError: NaN в верности: ансамбль N больше затравок записи (kmin) — к1 0168
+Traceback (most recent call last):
+  File "/home/claude/uzsl-obmen/k1_k2/0168_skripty/svod_k1.py", line 63, in <module>
+    x = new["correct_mixed"]([bd], (3,), ids[rows], gl[rows])
+  File "/tmp/claude-0/-home-claude/1acfb449-fb80-57c5-89d7-b4b13936a266/scratchpad/k1_0168/te_k1_369.py", line 491, in correct_mixed
+    assert all(k <= len(ss) for k, ss in zip(counts, av)), "состав больше затравок группы — повтор (к3 0065 C4, к1 0168)"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: состав больше затравок группы — повтор (к3 0065 C4, к1 0168)
