@@ -1,0 +1,17 @@
+строк в export_failed.tsv: 20
+уникальных прогонов: 17
+по ячейкам (серия/набор/модель/рецепт/старт):
+      2 E1F/bukva_e16_mlp
+      1 loso1b/B1
+      4 M12_2/m12_2_bukva_hybrid_narrow
+      2 TURNIR/UzSL/A1/native/transfer
+      3 TURNIR/UzSL/MPK_large/native/scratch
+      1 TURNIR/UzSL/MPK_large/native/transfer
+      1 TURNIR/UzSL/SL-GCN/shared/transfer
+      1 TURNIR/UzSL/ST-GCN/shared/scratch
+      2 TURNIR/UzSL/ST-GCN/shared/transfer
+у всех есть best.pt и metrics.json:
+     17 best=1 metrics=1
+журнал обучения, последний статус по пути:
+ok 1270
+HEAD: 4fbb9a9
