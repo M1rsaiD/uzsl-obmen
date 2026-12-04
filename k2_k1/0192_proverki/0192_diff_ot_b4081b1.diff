@@ -1,0 +1,82 @@
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index 64e4574..4998152 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -459,6 +459,14 @@ def first_k(model: dict, ids: np.ndarray, k: int) -> dict:
+     return out
+ 
+ 
++def same_folds(ds: str) -> None:
++    """Фолд без единой затравки у модели молча убрал бы исполнителей (к3 0065 C3): у всех ячеек набора — один набор фолдов."""
++    fs = {d: frozenset(f.stem.split("__seed")[0] for f in d.glob("*__seed*.npz") if (np.load(f)["role"] == "test").any())
++          for d in (PRED / ds).glob("*/*/*")}  # только файлы с тестом: выгрузка валидации M13 (Б9) пишет свои
++    fs = {d: f for d, f in fs.items() if f}
++    assert len(set(fs.values())) <= 1, f"{ds}: у ячеек разные наборы фолдов — {sorted({len(f) for f in fs.values()})}"
++
++
+ def groups(*masks: np.ndarray):
+     """Группы записей с одинаковым набором затравок (по всем моделям): (строки, [доступные затравки модели a, ...])."""
+     key = np.concatenate(masks)
+@@ -493,6 +501,7 @@ def correct_mixed(models: list[dict], counts: tuple, ids, gloss) -> np.ndarray:
+     for rows, pat in groups(*(avail(m, ids) for m in models)):  # без отбраковки — одна группа, затравки как раньше
+         av = [[s for s, k in zip(sorted(m), pat[sizes[a]:sizes[a + 1]]) if k] for a, m in enumerate(models)]
+         R = min(len(ss) for ss in av)
++        assert all(k <= len(ss) for k, ss in zip(counts, av)), "состав больше затравок группы — повтор (к3 0065 C4, к1 0168)"
+         x = np.zeros(rows.sum())
+         for r in range(R):
+             p = 0
+@@ -548,6 +557,7 @@ def choose_mixed(val_models: list[dict], N: int) -> tuple:
+ 
+ # ── Бутстреп по исполнителям ──────────────────────────────────────────────────────────────────────────────────────────
+ def per_signer(c: np.ndarray, signer: np.ndarray, drop=("other",)) -> tuple[np.ndarray, np.ndarray]:
++    assert not np.isnan(c).any(), "NaN в верности: ансамбль N больше затравок записи (kmin) — к1 0168"
+     sg = sorted(set(signer) - set(drop))
+     num = np.array([c[signer == s].sum() for s in sg])
+     den = np.array([(signer == s).sum() for s in sg], dtype=float)
+@@ -612,6 +622,7 @@ def summary(level_main: float) -> None:
+ 
+     head = os.popen(f"git -C {ROOT} rev-parse --short HEAD").read().strip()
+     for ds in FOLDS:
++        same_folds(ds)
+         for recipe in ("native", "shared"):
+             for cond in ("transfer", "scratch"):
+                 base = PRED / ds
+@@ -692,6 +703,7 @@ def pairs_table(pairs: list[tuple], main: bool, cond_corpus="transfer", m: int =
+             out.append(f"| {ds} | {a}{xa} − {b}{xb} | {f'≡ наша реализация Sohn (M13): Э2 — {uz}' if st else 'ждёт'} | | | | |")
+             continue
+         cond = cond_corpus if ds == LO else "scratch"
++        same_folds(ds)
+         ma, mb = (load_model(PRED / ds / x / r / cond) for x, r in ((a, ra), (b, rb)))
+         if not ma or not mb:
+             out.append(f"| {ds} | {a}{xa} − {b}{xb} | ждёт | | | | |")
+diff --git a/tests/test_turnir_otbrakovka.py b/tests/test_turnir_otbrakovka.py
+index 7201a52..ba3c407 100644
+--- a/tests/test_turnir_otbrakovka.py
++++ b/tests/test_turnir_otbrakovka.py
+@@ -103,3 +103,26 @@ def test_probs_on_rejects_missing():
+     b = model(2, DROP)
+     with pytest.raises(AssertionError, match="не у этой затравки"):
+         te.probs_on(b[2], np.array(["S03_0"]), CLS)
++
++
++def test_guards(tmp_path, monkeypatch):
++    """Условия слияния (к1 0168, к3 0065): NaN, состав больше затравок (C4), фолд без затравок (C3) — стоп, а не молча."""
++    b = model(2, DROP)
++    ids, sg, gl = te.align([b])
++    with pytest.raises(AssertionError, match="NaN"):
++        te.per_signer(te.correct_ens(b, 4, ids, gl), sg)
++    with pytest.raises(AssertionError, match="C4"):
++        te.correct_mixed([model(1), b], (0, 4), ids, gl)
++    for cell, folds in (("A/native/scratch", ("f1", "f2")), ("B/native/scratch", ("f1",))):
++        d = tmp_path / "X" / cell
++        d.mkdir(parents=True)
++        for f in folds:
++            np.savez(d / f"{f}__seed0.npz", role=np.array(["test"]))
++    monkeypatch.setattr(te, "PRED", tmp_path)
++    with pytest.raises(AssertionError, match="наборы фолдов"):
++        te.same_folds("X")
++    np.savez(tmp_path / "X/B/native/scratch/f2__seed0.npz", role=np.array(["val"]))  # без теста — не в счёт
++    with pytest.raises(AssertionError, match="наборы фолдов"):
++        te.same_folds("X")
++    np.savez(tmp_path / "X/B/native/scratch/f2__seed0.npz", role=np.array(["test"]))
++    te.same_folds("X")
