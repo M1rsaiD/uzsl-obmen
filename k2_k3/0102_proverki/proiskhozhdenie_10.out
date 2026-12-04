@@ -1,0 +1,10 @@
+UzSL/A1/native/transfer 4 {'commit': 'b701779', 'dirty': 'False'}
+UzSL/A1/native/transfer 4 {'commit': 'b701779', 'dirty': 'False'}
+UzSL/MPK_large/native/scratch 0 {'commit': 'f6a5a72', 'dirty': 'False'}
+UzSL/MPK_large/native/scratch 1 {'commit': 'f6a5a72', 'dirty': 'False'}
+UzSL/MPK_large/native/scratch 2 {'commit': 'f6a5a72', 'dirty': 'False'}
+UzSL/MPK_large/native/transfer 3 {'commit': 'b701779', 'dirty': 'False'}
+UzSL/SL-GCN/shared/transfer 4 {'commit': 'b701779', 'dirty': 'False'}
+UzSL/ST-GCN/shared/scratch 0 {'commit': 'f6a5a72', 'dirty': 'False'}
+UzSL/ST-GCN/shared/transfer 0 {'commit': '47ee784', 'dirty': 'False'}
+UzSL/ST-GCN/shared/transfer 3 {'commit': '47ee784', 'dirty': 'False'}

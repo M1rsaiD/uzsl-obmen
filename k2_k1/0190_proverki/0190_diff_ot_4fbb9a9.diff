@@ -1,0 +1,312 @@
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index 80692d2..64e4574 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -415,47 +415,93 @@ def load_model(d: Path, role: str = "test") -> dict:
+ 
+ 
+ def align(models: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+-    """Общие записи всех моделей и затравок → ids, signer, gloss."""
++    """Общие записи моделей → ids, signer, gloss. Запись модели — та, что есть хотя бы у одной её затравки: прогон,
++    отбракованный при выгрузке (П1), убирает одну затравку в своём фолде, а не исполнителя (к3 0063, к1 0165 У1, к2 0190)."""
+     common = None
+     for m in models:
+-        for s in m.values():
+-            common = set(s["ids"]) if common is None else common & set(s["ids"])
++        have = set().union(*(set(s["ids"]) for s in m.values()))
++        common = have if common is None else common & have
+     ids = np.array(sorted(common))
+-    ref = next(iter(models[0].values()))
+-    ix = np.searchsorted(ref["ids"], ids)
+-    return ids, ref["signer"][ix], ref["gloss"][ix]
++    runs = list(models[0].values())
++    u, ix = np.unique(np.concatenate([r["ids"] for r in runs]), return_index=True)
++    pos = np.searchsorted(u, ids)
++    pick = lambda k: np.concatenate([r[k] for r in runs])[ix][pos]  # noqa: E731
++    return ids, pick("signer"), pick("gloss")
++
++
++def avail(model: dict, ids: np.ndarray) -> np.ndarray:
++    """[затравка (sorted), запись] — есть ли запись у затравки."""
++    return np.stack([np.isin(ids, model[s]["ids"]) for s in sorted(model)])
++
++
++def kmin(model: dict, ids: np.ndarray) -> int:
++    """Наименьшее число затравок на запись (= len(model), если отбраковки нет)."""
++    return int(avail(model, ids).sum(0).min()) if len(ids) else len(model)
+ 
+ 
+ def probs_on(seedrun: dict, ids: np.ndarray, classes: np.ndarray) -> np.ndarray:
+     assert (seedrun["classes"] == classes).all(), "классы моделей различаются"
+-    return seedrun["probs"][np.searchsorted(seedrun["ids"], ids)].astype(np.float32)
++    ix = np.searchsorted(seedrun["ids"], ids)
++    assert (seedrun["ids"][np.minimum(ix, len(seedrun["ids"]) - 1)] == ids).all(), "запись не у этой затравки"
++    return seedrun["probs"][ix].astype(np.float32)
++
++
++def first_k(model: dict, ids: np.ndarray, k: int) -> dict:
++    """Строка чувствительности (к1 0165 Э3): у каждой записи — первые k её затравок (по номеру), т. е. равное k_f по фолдам."""
++    A = avail(model, ids)
++    keep = A & (np.cumsum(A, 0) <= k)
++    out = {}
++    for s, km in zip(sorted(model), keep):
++        run = model[s]
++        sel = np.isin(run["ids"], ids[km])
++        if sel.any():
++            out[s] = {x: run[x][sel] for x in ("ids", "probs", "signer", "gloss")} | {"classes": run["classes"]}
++    return out
++
++
++def groups(*masks: np.ndarray):
++    """Группы записей с одинаковым набором затравок (по всем моделям): (строки, [доступные затравки модели a, ...])."""
++    key = np.concatenate(masks)
++    pats, inv = np.unique(key, axis=1, return_inverse=True)
++    for g in range(pats.shape[1]):
++        yield inv.ravel() == g, pats[:, g]
+ 
+ 
+ def correct_ens(model: dict, N: int, ids, gloss) -> np.ndarray:
+     """Верность на запись, усреднённая по всем сочетаниям N затравок (N = 1 — среднее по затравкам)."""
+     seeds = sorted(model)
+     cls = model[seeds[0]]["classes"]
+-    P = {s: probs_on(model[s], ids, cls) for s in seeds}
+-    combos = list(itertools.combinations(seeds, N))
+-    c = np.zeros(len(ids))
+-    for cb in combos:
+-        c += cls[sum(P[s] for s in cb).argmax(1)] == gloss
+-    return c / len(combos)
++    c = np.full(len(ids), np.nan)  # NaN: у записи меньше N затравок (summary берёт N ≤ kmin)
++    for r, pat in groups(avail(model, ids)):
++        ss = [s for s, k in zip(seeds, pat) if k]
++        P = {s: probs_on(model[s], ids[r], cls) for s in ss}
++        combos = list(itertools.combinations(ss, N))
++        if not combos:
++            continue
++        x = np.zeros(r.sum())
++        for cb in combos:
++            x += cls[sum(P[s] for s in cb).argmax(1)] == gloss[r]
++        c[r] = x / len(combos)
++    return c
+ 
+ 
+ def correct_mixed(models: list[dict], counts: tuple, ids, gloss) -> np.ndarray:
+     """Смешанный ансамбль: модель a даёт counts[a] затравок; повторение r берёт у модели a затравки (r + j) mod n_a."""
+     cls = next(iter(models[0].values()))["classes"]
+-    R = min(len(m) for m in models)
++    sizes = np.cumsum([0] + [len(m) for m in models])
+     c = np.zeros(len(ids))
+-    for r in range(R):
+-        p = 0
+-        for m, k in zip(models, counts):
+-            ss = sorted(m)
+-            for j in range(k):
+-                p = p + probs_on(m[ss[(r + j) % len(ss)]], ids, cls)
+-        c += cls[p.argmax(1)] == gloss
+-    return c / R
++    for rows, pat in groups(*(avail(m, ids) for m in models)):  # без отбраковки — одна группа, затравки как раньше
++        av = [[s for s, k in zip(sorted(m), pat[sizes[a]:sizes[a + 1]]) if k] for a, m in enumerate(models)]
++        R = min(len(ss) for ss in av)
++        x = np.zeros(rows.sum())
++        for r in range(R):
++            p = 0
++            for m, k, ss in zip(models, counts, av):
++                for j in range(k):
++                    p = p + probs_on(m[ss[(r + j) % len(ss)]], ids[rows], cls)
++            x += cls[p.argmax(1)] == gloss[rows]
++        c[rows] = x / R
++    return c
+ 
+ 
+ def compositions(n_models: int, N: int, cap: int):
+@@ -468,7 +514,7 @@ def correct_mixed_nested(models, names, N, ids, gloss, signer):
+     """Корпус (нет валидации): для каждого исполнителя s состав выбирается по macro-точности на остальных исполнителях
+     (их тест LOSO — модели фолдов, не видевших s) и применяется к записям s. Имя — самый частый состав (плюс «*», если
+     составы различаются между исполнителями)."""
+-    cap = min(len(m) for m in models)
++    cap = min(kmin(m, ids) for m in models)
+     cbs = list(compositions(len(models), N, cap))
+     if not cbs:
+         return None, None
+@@ -492,7 +538,7 @@ def choose_mixed(val_models: list[dict], N: int) -> tuple:
+     различных моделей, затем порядок перебора. Тест не читается."""
+     ids, _, gloss = align(val_models)
+     best = None
+-    for cb in compositions(len(val_models), N, min(len(m) for m in val_models)):
++    for cb in compositions(len(val_models), N, min(kmin(m, ids) for m in val_models)):
+         acc = correct_mixed(val_models, cb, ids, gloss).mean()
+         key = (acc, -sum(k > 0 for k in cb))
+         if best is None or key > best[0]:
+@@ -551,17 +597,17 @@ def cost_table() -> dict:
+ 
+ def summary(level_main: float) -> None:
+     cost = cost_table()
+-    rows = []
++    rows, rows_eq = [], []  # rows_eq — строки чувствительности к отбраковке (к1 0165 Э3): отдельный файл, FORMAT 0062 не меняется
+     st, uz = e2_state()
+ 
+-    def add(ds, model, kind, members, recipe, cond, c, signer, n_seeds, source, parts):
++    def add(ds, model, kind, members, recipe, cond, c, signer, n_seeds, source, parts, to=rows):
+         t, lo, hi = acc_ci(c, signer, level_main, ds, B=B_MAIN)
+         # turnir_cost.json: {набор: {ключ: {gflops, latency_ms, params_m}}}, ключ — COST_KEY (модель, рецепт) или модель (П33)
+         g = [cost.get(ds, {}).get(COST_KEY.get((p, recipe), p), {}) for p in parts]
+         sm = lambda k: round(sum(x[k] for x in g), 4) if g and all(k in x for x in g) else "нет данных"  # noqa: E731
+         if st == "Э2" and "UzSohn" in model:  # подпись по П21 «Название» (ключ UzSohn — внутренний); пометка 22.8 «в таблицах»
+             model, source = model.replace("UzSohn", uz), f"{source}; общий рецепт UzSohn не обучался (поправка 4, 22.8)"
+-        rows.append([ds, model, kind, members, recipe, cond, round(t, 3), round(lo, 3), round(hi, 3),
++        to.append([ds, model, kind, members, recipe, cond, round(t, 3), round(lo, 3), round(hi, 3),
+                      round(100 * level_main, 2), sm("gflops"), sm("latency_ms"), sm("params_m"), n_seeds, source])
+ 
+     head = os.popen(f"git -C {ROOT} rev-parse --short HEAD").read().strip()
+@@ -580,7 +626,11 @@ def summary(level_main: float) -> None:
+                     ids, signer, gloss = align([m])
+                     src = f"runs/TURNIR/preds/{ds}/{name}/{recipe}/{cond}@{head}"
+                     add(ds, name, "single", 1, recipe, cond, correct_ens(m, 1, ids, gloss), signer, len(m), src, [name])
+-                    for N in range(2, len(m) + 1):
++                    k = kmin(m, ids)
++                    if k < len(m):  # отбраковка при выгрузке (П1): рядом — та же модель с равным k по фолдам (к1 0165 Э3)
++                        add(ds, name, "single", 1, recipe, cond, correct_ens(first_k(m, ids, k), 1, ids, gloss), signer, k,
++                            f"{src}; затравок на запись от {k} до {len(m)}, здесь — первые {k}", [name], rows_eq)
++                    for N in range(2, kmin(m, ids) + 1):  # ансамбль N — только если у каждой записи ≥ N затравок
+                         add(ds, name, "ens_homo", N, recipe, cond, correct_ens(m, N, ids, gloss), signer, len(m), src, [name] * N)
+     # смешанные: «наша толпа» и «толпа Sohn», каждая модель — в рецепте своей главной строки (MAIN_RECIPE); состав — по
+     # валидации (протокол П) или вложенным LOSO (корпус: состав для исполнителя s выбирается по остальным исполнителям)
+@@ -616,6 +666,12 @@ def summary(level_main: float) -> None:
+         w.writerow(FMT)
+         w.writerows(rows)
+     print("записано", OUT / "turnir_summary.csv", len(rows), "строк")
++    if rows_eq:  # без отбраковки файла нет — вывод как в 4fbb9a9
++        with open(OUT / "turnir_summary_eq_k.csv", "w", newline="", encoding="utf-8") as f:
++            w = csv.writer(f)
++            w.writerow(FMT)
++            w.writerows(rows_eq)
++        print("записано", OUT / "turnir_summary_eq_k.csv", len(rows_eq), "строк")
+ 
+ 
+ def pairs_table(pairs: list[tuple], main: bool, cond_corpus="transfer", m: int = 0, keep: set | None = None) -> list[str]:
+@@ -1071,6 +1127,15 @@ def selftest() -> None:
+     assert e3_row(P, {s: sm[42] for s in sm}).split(" | ")[-2] == "не установлено"  # ансамбль ≡ одиночки: Δ = 0
+     z3 = both(np.full(len(ids), 0.6), np.full(len(ids), 0.5), signer, P)  # +10 п. п. у каждого исполнителя
+     assert z3["verdict"] == "установлено (+)" and z3["lo"] > 0 and z3["t_lo"] > 0, z3
++    # отбраковка при выгрузке (П1; к1 0165 У1, к3 0063): без файла (фолд 1, затравка 2) исполнители фолда 1 остаются, у них — 4 затравки
++    (PRED / "Slovo/SL-GCN/shared/scratch/fold1__seed2.npz").unlink()
++    Sd = load_model(PRED / "Slovo/SL-GCN/shared/scratch")
++    i2, s2, g2 = align([A, Sd])
++    assert set(s2) == set(signer) and len(i2) == len(ids) and kmin(Sd, i2) == 4 and kmin(A, i2) == len(A)
++    assert paired(correct_ens(A, 1, i2, g2), correct_ens(Sd, 1, i2, g2), s2, 0.95, P)["n_signers"] == len(set(signer))
++    summary(0.99)
++    eq = list(csv.DictReader(open(OUT / "turnir_summary_eq_k.csv", encoding="utf-8")))
++    assert [(r["model"], r["n_seeds"]) for r in eq] == [("SL-GCN", "4")], eq
+     print("\n".join(pairs_table([("Slovo", "A1", "ST-GCN")], True)))
+     print("самопроверка пройдена;", len(rows), "строк сводки (синтетика, не результаты)")
+ 
+diff --git a/tests/test_turnir_otbrakovka.py b/tests/test_turnir_otbrakovka.py
+new file mode 100644
+index 0000000..7201a52
+--- /dev/null
++++ b/tests/test_turnir_otbrakovka.py
+@@ -0,0 +1,105 @@
++"""Отбраковка при выгрузке (П1; к3 0063, к1 0165 У1/Э3, к2 0190): прогон (фолд, затравка) без файла убирает затравку в своём
++фолде, а не исполнителя. Без отбраковки — бит в бит со стендом 4fbb9a9. Только ЦП и синтетика.
++CUDA_VISIBLE_DEVICES= python -m pytest -q tests/test_turnir_otbrakovka.py"""
++import importlib.util
++import subprocess
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++OM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(OM / "scripts"))
++import turnir_eval as te  # noqa: E402
++
++CLS = np.array([f"g{k}" for k in range(12)])
++SIG = [f"S{k:02d}" for k in range(1, 11)] + ["other"]
++PER = 30
++
++
++@pytest.fixture(scope="module")
++def old(tmp_path_factory):
++    p = tmp_path_factory.mktemp("old") / "turnir_eval_4fbb9a9.py"
++    p.write_bytes(subprocess.run(["git", "-C", str(OM), "show", "4fbb9a9:scripts/turnir_eval.py"], capture_output=True, check=True).stdout)
++    spec = importlib.util.spec_from_file_location("turnir_eval_old", p)
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def model(seed, drop=(), seeds=range(5)):
++    """LOSO: фолд = исполнитель; drop — отбракованные (исполнитель, затравка)."""
++    rng = np.random.default_rng(seed)
++    gl = {s: CLS[np.random.default_rng(SIG.index(s)).integers(0, len(CLS), PER)] for s in SIG}
++    parts = {}
++    for k in seeds:
++        q = [(s, np.array([f"{s}_{i}" for i in range(PER)]), rng.random((PER, len(CLS))).astype(np.float16)) for s in SIG if (s, k) not in drop]
++        ids = np.concatenate([x[1] for x in q])
++        o = np.argsort(ids)
++        parts[k] = dict(ids=ids[o], probs=np.concatenate([x[2] for x in q])[o], classes=CLS,
++                        signer=np.concatenate([np.full(PER, x[0]) for x in q])[o], gloss=np.concatenate([gl[x[0]] for x in q])[o])
++    return parts
++
++
++DROP = {("S03", 2), ("S07", 4), ("S07", 1)}
++
++
++def test_bit_for_bit_without_drop(old):
++    a, b = model(1), model(2)
++    for f in (te, old):
++        assert f.align([a, b])[0].tolist() == old.align([a, b])[0].tolist()
++    ids, sg, gl = te.align([a, b])
++    for N in (1, 2, 5):
++        assert np.array_equal(te.correct_ens(a, N, ids, gl), old.correct_ens(a, N, ids, gl))
++    for cb in ((1, 2), (3, 0), (2, 3)):
++        assert np.array_equal(te.correct_mixed([a, b], cb, ids, gl), old.correct_mixed([a, b], cb, ids, gl))
++    for N in (3, 5):
++        x, y = te.correct_mixed_nested([a, b], ["a", "b"], N, ids, gl, sg), old.correct_mixed_nested([a, b], ["a", "b"], N, ids, gl, sg)
++        assert np.array_equal(x[0], y[0]) and x[1] == y[1]
++    assert te.kmin(a, ids) == 5 and te.first_k(a, ids, 5).keys() == a.keys()
++
++
++def test_drop_keeps_signers(old):
++    a, b = model(1), model(2, DROP)
++    assert len(set(old.align([a, b])[1]) - {"other"}) == 8  # ошибка, найденная к3 0063
++    ids, sg, gl = te.align([a, b])
++    assert len(set(sg) - {"other"}) == 10 and len(ids) == len(SIG) * PER
++    assert te.paired(te.correct_ens(a, 1, ids, gl), te.correct_ens(b, 1, ids, gl), sg, 0.95, "UzSL", True, 200)["n_signers"] == 10
++    assert te.kmin(b, ids) == 3
++
++
++def test_correct_ens_per_fold_seeds():
++    b = model(2, DROP)
++    ids, sg, gl = te.align([b])
++    c = te.correct_ens(b, 1, ids, gl)
++    for s in SIG:  # среднее по затравкам, что есть у фолда
++        r = sg == s
++        have = [k for k in range(5) if (s, k) not in DROP]
++        hit = [CLS[b[k]["probs"][np.searchsorted(b[k]["ids"], ids[r])].astype(np.float32).argmax(1)] == gl[r] for k in have]
++        assert np.allclose(c[r], np.mean(hit, 0))
++    assert np.isnan(te.correct_ens(b, 4, ids, gl)[sg == "S07"]).all() and not np.isnan(te.correct_ens(b, 3, ids, gl)).any()
++
++
++def test_first_k_equal_k():
++    b = model(2, DROP)
++    ids, sg, gl = te.align([b])
++    e = te.first_k(b, ids, 3)
++    assert (te.avail(e, ids).sum(0) == 3).all()
++    assert set(e[0]["ids"]) == set(ids)  # затравка 0 есть у всех — она первая
++    assert 4 not in e and not np.isin(ids[sg == "S01"], e[3]["ids"]).any()  # первые 3 затравки фолда: у S01 — 0–2, у S07 — 0, 2, 3
++
++
++def test_mixed_with_drop():
++    a, b = model(1), model(2, DROP)
++    ids, sg, gl = te.align([a, b])
++    c = te.correct_mixed([a, b], (2, 3), ids, gl)
++    assert not np.isnan(c).any() and len(c) == len(ids)
++    x, name = te.correct_mixed_nested([a, b], ["a", "b"], 5, ids, gl, sg)
++    assert x is not None and len(set(sg)) == 11
++
++
++def test_probs_on_rejects_missing():
++    b = model(2, DROP)
++    with pytest.raises(AssertionError, match="не у этой затравки"):
++        te.probs_on(b[2], np.array(["S03_0"]), CLS)
