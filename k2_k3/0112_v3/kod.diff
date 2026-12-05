@@ -1,0 +1,109 @@
+diff --git a/scripts/m10_cache.py b/scripts/m10_cache.py
+index 40b4da2..b35b386 100644
+--- a/scripts/m10_cache.py
++++ b/scripts/m10_cache.py
+@@ -24,6 +24,13 @@ from mpk import augment, train  # noqa: E402
+ from mpk.model import build_model  # noqa: E402
+ 
+ 
++def within_tol(acc: float, ref: float, n: int) -> bool:
++    """Допуск М10: |Δ| ≤ max(2 записи; 0,5 % n) — в целых записях: в дробных 2 записи из 118 дают 2,0000000000000013 > 2."""
++    for x in (acc, ref):  # страж (к3 0075, к1 0176): обе доли — целые записи из n (ref хранится полной точностью), иначе отказ
++        assert abs(x * n - round(x * n)) <= 1e-6, f"доля {x} не кратна 1/{n} — округлённое опорное число, допуск в записях не определён"
++    return abs(round(acc * n) - round(ref * n)) <= max(2, 0.005 * n)
++
++
+ @torch.no_grad()
+ def one(rd: Path, out_root: Path) -> Path:
+     cfg = yaml.safe_load((rd / "config.yaml").read_text())
+@@ -58,7 +65,7 @@ def one(rd: Path, out_root: Path) -> Path:
+     ref = ref.get("top1", (ref["test"][s["name"]] or {}).get("top1", {}).get("mean"))
+     print(rd, "top1 теста", round(acc, 4), "metrics.json", ref, flush=True)
+     # допуск: 0,5 п. п. или 2 записи (малые тесты LOSO: bfloat16 на ГП против float32 на ЦП меняет 1 запись = 0,85 п. п.)
+-    assert ref is None or abs(acc - ref) * te.sum() <= max(2, 0.005 * te.sum()), (acc, ref)
++    assert ref is None or within_tol(acc, ref, int(te.sum())), (acc, ref)
+     clips = s["cache"]["clips"]
+     out.parent.mkdir(parents=True, exist_ok=True)
+     np.savez(out.with_suffix(".tmp.npz"), sample_id=np.array([c["sample_id"] for c in clips]),
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index d3e349e..60191b6 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -892,11 +892,11 @@ def e3_pairs() -> list[str]:
+         out.append("")
+     if low:
+         n4 = min(min(k.values()) for k in K.values())
+-        out += [f"### Справочно: пары без N = 5 — при N = {n4} на обоих наборах — отступление от N = 5 из-за П1, после открытия теста (В1 (б), 2 из 3: к2, к3; к1 — (а))", ""]
++        out += [f"### Справочно: пары без N = 5 — при N = {n4} на обоих наборах — после открытия теста, вне предрегистрации; разведочно — без вывода Э3 и без «оба» (В1 (а), 2 из 3: к1, к3; к2 — (б))", ""]
+         for ds, (cond, M, ids, signer, gloss) in data.items():
+             out += [f"{ds} ({cond}):", ""] + hdr
+             for a, b in dict.fromkeys(low):
+-                out += e3_rows(ds, f"{a}×{n4} − {b}×{n4}", a, b, correct_ens(M[a], n4, ids, gloss), correct_ens(M[b], n4, ids, gloss), signer, ver)
++                out += e3_rows(ds, f"{a}×{n4} − {b}×{n4}", a, b, correct_ens(M[a], n4, ids, gloss), correct_ens(M[b], n4, ids, gloss), signer, {})
+             out.append("")
+     out += ["## Смешанные: наша толпа − толпа Sohn (= Sohn×N при «≡»)", ""]
+     for ds, (cond, M, ids, signer, gloss) in data.items():
+@@ -909,7 +909,7 @@ def e3_pairs() -> list[str]:
+             "| пара | Slovo | корпус | оба |", "|---|---|---|---|"]
+     for name, v in ver.items():
+         a, b = v.get(P, "—"), v.get(LO, "—")
+-        o = "нет (П1); см. N = 4" if "—" in (a, b) else a if a == b and a != "не установлено" else "не установлено"  # к1 0175, к3 0073
++        o = "нет (П1)" if "—" in (a, b) else a if a == b and a != "не установлено" else "не установлено"  # к1 0175, к3 0073
+         out.append(f"| {name} | {a} | {b} | {o} |")
+     return out
+ 
+diff --git a/scripts/turnir_val_m13.py b/scripts/turnir_val_m13.py
+index 93433e3..c261a03 100644
+--- a/scripts/turnir_val_m13.py
++++ b/scripts/turnir_val_m13.py
+@@ -23,6 +23,7 @@ import numpy as np
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import turnir_eval as te  # noqa: E402
++from m10_cache import within_tol  # noqa: E402
+ 
+ NET = ("set", "fold", "seed", "flags", "input", "channels", "arch")  # ключи metrics.json, что читаются (сеть и фолд; top-1 — нет)
+ 
+@@ -116,7 +117,7 @@ def export(threads: int = 8, only: str | None = None, logits_fn=val_logits) -> i
+             r = logits_fn(d, threads)
+             n = len(r["ids"])
+             # допуск — как сверка m10_cache: ГП bf16 при обучении против ЦП float32 здесь
+-            if abs(r["top1"] - r["top1_log"]) * n > max(2, 0.005 * n):
++            if not within_tol(r["top1"], r["top1_log"], n):  # в целых записях, как m10_cache (к1 0176, к3 0075)
+                 print(f"!!! сверка валидации не пройдена: {d} (эпоха {r['epoch']}) val_top1 {r['top1']:.4f} ≠ log.csv "
+                       f"{r['top1_log']:.4f}", flush=True)
+                 bad += 1
+diff --git a/tests/test_turnir_e3.py b/tests/test_turnir_e3.py
+index d6651ed..d702110 100644
+--- a/tests/test_turnir_e3.py
++++ b/tests/test_turnir_e3.py
+@@ -121,4 +121,10 @@ def test_cost_budgets(built):
+ 
+ def test_both_absent_is_not_undetermined(built):
+     md, _ = built
+-    assert "| A1×5 − A2×5 | " in md and re.search(r"^\| A1×5 − A2×5 \| [^|]+ \| — \| нет \(П1\); см\. N = 4 \|$", md, re.M)
++    assert "| A1×5 − A2×5 | " in md and re.search(r"^\| A1×5 − A2×5 \| [^|]+ \| — \| нет \(П1\) \|$", md, re.M)
++
++
++def test_n4_is_exploratory_not_in_both(built):
++    md, _ = built  # В1 (а): раздел N = 4 — без «оба»
++    both = md.split("## Оба набора")[1].split("## Равная")[0]
++    assert "×4" not in both and "вне предрегистрации" in md
+diff --git a/tests/test_turnir_otbrakovka.py b/tests/test_turnir_otbrakovka.py
+index ba3c407..17d52a2 100644
+--- a/tests/test_turnir_otbrakovka.py
++++ b/tests/test_turnir_otbrakovka.py
+@@ -126,3 +126,13 @@ def test_guards(tmp_path, monkeypatch):
+         te.same_folds("X")
+     np.savez(tmp_path / "X/B/native/scratch/f2__seed0.npz", role=np.array(["test"]))
+     te.same_folds("X")
++
++
++def test_m10_tolerance_in_whole_records():
++    """2 записи из 118 — в допуске (в дробных было 2,0000000000000013 > 2 → 7 прогонов отбракованы зря); 3 — нет."""
++    import m10_cache
++    assert (45 / 118 - 47 / 118) * 118 != 2 and m10_cache.within_tol(45 / 118, 47 / 118, 118)
++    assert not m10_cache.within_tol(44 / 118, 47 / 118, 118)
++    assert m10_cache.within_tol(548 / 1095, 551 / 1095, 1095) and not m10_cache.within_tol(548 / 1095, 554 / 1095, 1095)
++    with pytest.raises(AssertionError, match="не кратна"):  # страж к3 0075: опорное с 4 знаками (47,40 из 118) — отказ, не «проходит»
++        m10_cache.within_tol(45 / 118, 0.4017, 118)
