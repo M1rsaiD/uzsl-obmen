@@ -1,0 +1,8 @@
+dataset,model,kind,members,recipe,condition,top1,top1_lo,top1_hi,ci_level,gflops,latency_ms,params_m,n_seeds,source
+UzSL,A1,single,1,native,transfer,32.167,23.361,41.617,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/A1/native/transfer@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
+UzSL,MPK_large,single,1,native,transfer,33.02,24.342,41.81,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/MPK_large/native/transfer@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
+UzSL,A1,single,1,native,scratch,17.401,11.491,25.044,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/A1/native/scratch@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
+UzSL,MPK_large,single,1,native,scratch,14.598,9.712,22.601,99.0,нет данных,нет данных,нет данных,3,"runs/TURNIR/preds/UzSL/MPK_large/native/scratch@64983fb; затравок на запись от 3 до 5, здесь — первые 3"
+UzSL,SL-GCN,single,1,shared,transfer,34.607,24.892,45.13,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/SL-GCN/shared/transfer@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
+UzSL,ST-GCN,single,1,shared,transfer,30.032,21.785,38.636,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/ST-GCN/shared/transfer@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
+UzSL,ST-GCN,single,1,shared,scratch,12.666,7.633,19.081,99.0,нет данных,нет данных,нет данных,4,"runs/TURNIR/preds/UzSL/ST-GCN/shared/scratch@64983fb; затравок на запись от 4 до 5, здесь — первые 4"
