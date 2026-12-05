@@ -1,0 +1,13 @@
+строк пар: 66, сошлось 66, не сошлось 0
+Slovo ≤ 1: Sohn ens_homo N = 5 81.67 (0.831 GFLOPs); второе место Sohn×5 ens_mixed N = 5 81.67
+Slovo ≤ 5: Sohn ens_homo N = 5 81.67 (0.831 GFLOPs); второе место Sohn×5 ens_mixed N = 5 81.67
+Slovo ≤ 20: Sohn ens_homo N = 5 81.67 (0.831 GFLOPs); второе место Sohn×5 ens_mixed N = 5 81.67
+UzSL ≤ 1: Sohn ens_homo N = 4 39.54 (0.866 GFLOPs); второе место Sohn ens_homo N = 3 39.28
+UzSL ≤ 5: Sohn ens_homo N = 5 39.92 (1.08 GFLOPs); второе место Sohn×5 ens_mixed N = 5 39.92
+UzSL ≤ 20: Sohn ens_homo N = 5 39.92 (1.08 GFLOPs); второе место Sohn×5 ens_mixed N = 5 39.92
+Slovo ≤ 1: лучшая без Sohn — A2 ens_homo N = 4 73.04 [68.73; 77.11] (0.783 GFLOPs)
+Slovo ≤ 5: лучшая без Sohn — SL-GCN ens_homo N = 2 74.82 [70.91; 78.38] (4.38 GFLOPs)
+Slovo ≤ 20: лучшая без Sohn — A2+MPK_large+ST-GCN+SL-GCN×2 ens_mixed N = 5 78.09 [74.23; 81.57] (7.88 GFLOPs)
+UzSL ≤ 1: лучшая без Sohn — A2 ens_homo N = 5 35.31 [27.07; 44.43] (0.975 GFLOPs)
+UzSL ≤ 5: лучшая без Sohn — SL-GCN ens_homo N = 2 37.00 [26.86; 47.96] (4.38 GFLOPs)
+UzSL ≤ 20: лучшая без Sohn — MPK_large×2+ST-GCN+SL-GCN×2 ens_mixed N = 5 39.37 [29.75; 49.44] (9.02 GFLOPs)
