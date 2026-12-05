@@ -1,0 +1,9 @@
+строк с числами: 66, сходится: 66, расхождений: 0
+строк «нет» (П1): 14
+строк «оба»: 31; из них корпус «—» (не считан), а «оба» = «не установлено»: 14
+Slovo ≤1: Sohn (ens_homo, N = 5) 81.67 при 0.831; лучшая не-Sohn: A2 (ens_homo, N = 4) 73.04 при 0.783
+Slovo ≤5: Sohn (ens_homo, N = 5) 81.67 при 0.831; лучшая не-Sohn: SL-GCN (ens_homo, N = 2) 74.82 при 4.38
+Slovo ≤20: Sohn (ens_homo, N = 5) 81.67 при 0.831; лучшая не-Sohn: A2+MPK_large+ST-GCN+SL-GCN×2 (ens_mixed, N = 5) 78.09 при 7.88
+UzSL ≤1: Sohn (ens_homo, N = 4) 39.54 при 0.866; лучшая не-Sohn: A2 (ens_homo, N = 5) 35.31 при 0.975
+UzSL ≤5: Sohn (ens_homo, N = 5) 39.92 при 1.08; лучшая не-Sohn: SL-GCN (ens_homo, N = 2) 37.00 при 4.38
+UzSL ≤20: Sohn (ens_homo, N = 5) 39.92 при 1.08; лучшая не-Sohn: MPK_large×2+ST-GCN+SL-GCN×2 (ens_mixed, N = 5) 39.37 при 9.02
