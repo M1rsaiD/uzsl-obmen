@@ -1,0 +1,8 @@
+n 30–3000, d 0–11: старый код ошибается в 593 случаях (пример n, d, k = (30, 2, 10)); within_tol — в 0 (пример None)
+n = 200: 0.005*n = 1.0, n/200 = 1; d = 1: rule True, within_tol True
+n = 400: 0.005*n = 2.0, n/200 = 2; d = 2: rule True, within_tol True
+n = 600: 0.005*n = 3.0, n/200 = 3; d = 3: rule True, within_tol True
+n = 1000: 0.005*n = 5.0, n/200 = 5; d = 5: rule True, within_tol True
+n = 1400: 0.005*n = 7.0, n/200 = 7; d = 7: rule True, within_tol True
+n = 2200: 0.005*n = 11.0, n/200 = 11; d = 11: rule True, within_tol True
+старый код: лишняя отбраковка 593, лишний пропуск 0 → прошедшие прогоны правка не меняет
