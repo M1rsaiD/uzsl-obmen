@@ -1,0 +1,33 @@
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index 0f16a23..37d5211 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -1003,9 +1003,12 @@ def g3_tail() -> list[str]:
+ 
+ def pairs_md() -> str:
+     """runs/TURNIR/pairs.md (команда summary): главные пары, справочные, хвост поправки 4 (e2_tail), группа 3 (g3_tail)."""
+-    return "\n".join(["# Э1 — главные пары (одиночки, родной рецепт; корпус — перенос)", "",
+-                      f"Затравок в ячейках: см. turnir_summary.csv (n_seeds). Пока Э1 не завершён (нет runs/TURNIR_E1.done) — "
+-                      f"**прогон стенда на готовых прогонах, не результат турнира**; корпус — предварительно до проверки меток.", ""] +
++    done = (RUNS / "TURNIR_E1.done").is_file()  # к1 0174, к3 0072: оговорка «не результат» — только до конца Э1
++    return "\n".join(["# Э1 — главные пары (одиночки; Sohn, A1, A2, MPK_large — родной рецепт, SL-GCN, ST-GCN — общий "
++                       "(главная строка, MAIN_RECIPE); корпус — перенос)", "",
++                      "Затравок в ячейках: см. turnir_summary.csv (n_seeds). " +
++                      ("" if done else "Пока Э1 не завершён (нет runs/TURNIR_E1.done) — **прогон стенда на готовых прогонах, "
++                       "не результат турнира**; ") + "корпус — предварительно до проверки меток.", ""] +
+                      pairs_table(MAIN_PAIRS, True) + ["", "## Справочно (95 %)", ""] + pairs_table(REF_PAIRS, False) + e2_tail() +
+                      g3_tail()) + "\n"
+ 
+diff --git a/tests/test_turnir_e2.py b/tests/test_turnir_e2.py
+index 10da1bf..24f6dbf 100644
+--- a/tests/test_turnir_e2.py
++++ b/tests/test_turnir_e2.py
+@@ -1244,7 +1244,7 @@ def test_g3_export_inventory_pairs(tmp_path, stand, monkeypatch):
+     head = new.split("\n")[:4]
+     prev = "\n".join(head + old.pairs_table(old.MAIN_PAIRS, True) + ["", "## Справочно (95 %)", ""] + old.pairs_table(old.REF_PAIRS, False)
+                      + old.e2_tail())
+-    assert head[0] == "# Э1 — главные пары (одиночки, родной рецепт; корпус — перенос)" and len(prev) > 2000
++    assert head[0].startswith("# Э1 — главные пары (одиночки; Sohn, A1, A2, MPK_large — родной рецепт, SL-GCN, ST-GCN — общий") and len(prev) > 2000
+     assert new == prev + "\n" + "\n".join(te.g3_tail()) + "\n"
+ 
+     monkeypatch.setattr(te, "sohn_verdict", lambda a, b, r: f"0078: {a} − {b}")  # какие строки идут через правило 0078 п. 3

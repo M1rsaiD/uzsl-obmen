@@ -1,0 +1,314 @@
+diff --git a/scripts/turnir_eval.py b/scripts/turnir_eval.py
+index 7eacb48..0f16a23 100644
+--- a/scripts/turnir_eval.py
++++ b/scripts/turnir_eval.py
+@@ -605,6 +605,20 @@ def cost_table() -> dict:
+     return json.loads(p.read_text()) if p.is_file() else {}
+ 
+ 
++def crowd(ds, cond, names, M, N, ids, gloss, signer):
++    """Смешанный ансамбль N из моделей names (П5): корпус — вложенный LOSO, иначе состав по валидации протокола П.
++    Одна функция для сводки (summary) и пар Э3 — «наша толпа» в парах та же, что строка ens_mixed (к1 0172)."""
++    if ds == LO:
++        c, comp = correct_mixed_nested([M[n] for n in names], names, N, ids, gloss, signer)
++        return c, comp, "вложенный LOSO"
++    V = [load_model(PRED / ds / n / MAIN_RECIPE.get(n, "native") / cond, "val") for n in names]
++    cb = choose_mixed(V, N) if all(V) else None
++    if cb is None:
++        return None, None, None
++    comp = "+".join(f"{n}×{k}" if k > 1 else n for n, k in zip(names, cb) if k)
++    return correct_mixed([M[n] for n in names], cb, ids, gloss), comp, "val-состав"
++
++
+ def summary(level_main: float) -> None:
+     cost = cost_table()
+     rows, rows_eq = [], []  # rows_eq — строки чувствительности к отбраковке (к1 0165 Э3): отдельный файл, FORMAT 0062 не меняется
+@@ -661,18 +675,10 @@ def summary(level_main: float) -> None:
+                     continue
+                 ids, signer, gloss = align([M[n] for n in names])
+                 for N in (3, 5):
+-                    if ds == LO:
+-                        c, comp = correct_mixed_nested([M[n] for n in names], names, N, ids, gloss, signer)
+-                        src = f"вложенный LOSO@{head}"
+-                    else:
+-                        V = [load_model(PRED / ds / n / MAIN_RECIPE.get(n, "native") / cond, "val") for n in names]
+-                        cb = choose_mixed(V, N) if all(V) else None
+-                        if cb is None:
+-                            continue
+-                        comp = "+".join(f"{n}×{k}" if k > 1 else n for n, k in zip(names, cb) if k)
+-                        c, src = correct_mixed([M[n] for n in names], cb, ids, gloss), f"val-состав@{head}"
++                    c, comp, src = crowd(ds, cond, names, M, N, ids, gloss, signer)
+                     if c is None:
+                         continue
++                    src = f"{src}@{head}"
+                     # Б8 (б), к1 0151, к3 0050, к2 0171: «*» (состав различается между исполнителями) — одной цены нет → «нет
+                     # данных» у всякого такого состава; бит в бит с master на всех строках, что master выдаёт (на «×k*» он падал)
+                     parts = [] if comp.endswith("*") else [p for p in comp.split("+") for _ in range(int(p.split("×")[1]) if "×" in p else 1)]
+@@ -832,6 +838,116 @@ def e3_table() -> list[str]:
+     return out
+ 
+ 
++# ── Э3 «толпа на толпу» (разд. 3; уровень — П6: справочно, 95 %, заменяет m = 34 / 99,85 % разд. 4) ─────────────────────
++OUR_CROWD = ["A1", "A2", "MPK_large", "ST-GCN", "SL-GCN"]
++E3_MODELS = OUR_CROWD + ["Sohn"]
++E3_LEVEL = 0.95
++E3_BUDGETS = (1, 5, 20)  # ГФЛОП (разд. 3, Э3: «равная стоимость»)
++
++
++def e3_rows(ds, name, a, b, ca, cb, signer, verdicts) -> list[str]:
++    """Пара Э3: macro (вывод) + micro рядом, бутстреп BOOT набора, 95 %; сторона Sohn против не-Sohn — строка +2,71 (П18)."""
++    r = paired(ca, cb, signer, E3_LEVEL, ds, True)
++    q = paired(ca, cb, signer, E3_LEVEL, ds, False)
++    one = (a in SOHN_LIKE) != (b in SOHN_LIKE)
++    v = sohn_verdict(a, b, r) if one else verdict(r["lo"], r["hi"])
++    verdicts.setdefault(name.split(" [")[0], {})[ds] = verdict(r["lo"], r["hi"])
++    out = [f"| {ds} | {name} | {r['delta']:+.2f} | [{r['lo']:+.2f}; {r['hi']:+.2f}] | {v} | "
++           f"{q['delta']:+.2f} [{q['lo']:+.2f}; {q['hi']:+.2f}] | {100 * r['worse_share']:.0f} % |"]
++    if one:
++        sh = shift_for(a, b)
++        out.append(f"| {ds} | ↳ устойчивость: +{SOHN_GAP} к точности Sohn | {r['delta'] + sh:+.2f} | "
++                   f"[{r['lo'] + sh:+.2f}; {r['hi'] + sh:+.2f}] | {verdict(r['lo'] + sh, r['hi'] + sh)} | | |")
++    return out
++
++
++def e3_pairs() -> list[str]:
++    """Однородные N = 5 (15 пар) и смешанные «наша толпа» − Sohn×N (N = 3, 5; при «≡» толпа Sohn = Sohn×N, 0195) на Slovo
++    (с нуля) и корпусе (перенос). Наша толпа — crowd(), та же, что строка ens_mixed сводки. Где у модели нет 5 затравок на
++    каждой записи (П1, kmin < 5) — строка «нет», а справочно — та же пара при N = 4 на обоих наборах (на голосование)."""
++    st, _ = e2_state()
++    assert st == "≡", "Э3 написан для UzSohn ≡ Sohn (Э2 не принял ничего); при Э2 — толпа Sohn по choose_mixed/вложенному LOSO"
++    hdr = ["| набор | пара | Δ macro, п. п. | ДИ 95 % | вывод | Δ micro [ДИ] | доля исп. с ухудшением |", "|---|---|---|---|---|---|---|"]
++    data, K = {}, {}
++    for ds, cond in ((P, "scratch"), (LO, "transfer")):
++        same_folds(ds)
++        M = {n: load_model(PRED / ds / n / MAIN_RECIPE.get(n, "native") / cond) for n in E3_MODELS}
++        assert all(M.values()), [n for n in E3_MODELS if not M[n]]
++        ids, signer, gloss = align([M[n] for n in E3_MODELS])
++        for g in (OUR_CROWD, ["Sohn"]):  # записи пар = записи строк сводки (там выравнивание по пулу)
++            assert np.array_equal(ids, align([M[n] for n in g])[0]), "записи моделей Э3 различаются"
++        data[ds] = (cond, M, ids, signer, gloss)
++        K[ds] = {n: kmin(M[n], ids) for n in E3_MODELS}
++    ver, out = {}, ["## Однородные N = 5 (15 пар × 2 набора)", ""]
++    low = []
++    for ds, (cond, M, ids, signer, gloss) in data.items():
++        out += [f"{ds} ({cond}):", ""] + hdr
++        E = {n: correct_ens(M[n], 5, ids, gloss) for n in E3_MODELS if K[ds][n] >= 5}
++        for a, b in itertools.combinations(E3_MODELS, 2):
++            if a in E and b in E:
++                out += e3_rows(ds, f"{a}×5 − {b}×5", a, b, E[a], E[b], signer, ver)
++            else:
++                out.append(f"| {ds} | {a}×5 − {b}×5 | нет: затравок на запись не у всех 5 (kmin {a} {K[ds][a]}, {b} {K[ds][b]}; П1) | | | | |")
++                low.append((a, b))
++        out.append("")
++    if low:
++        n4 = min(min(k.values()) for k in K.values())
++        out += [f"### Справочно: пары без N = 5 — при N = {n4} на обоих наборах (не по предрег.; выбор — голосованием)", ""]
++        for ds, (cond, M, ids, signer, gloss) in data.items():
++            out += [f"{ds} ({cond}):", ""] + hdr
++            for a, b in dict.fromkeys(low):
++                out += e3_rows(ds, f"{a}×{n4} − {b}×{n4}", a, b, correct_ens(M[a], n4, ids, gloss), correct_ens(M[b], n4, ids, gloss), signer, ver)
++            out.append("")
++    out += ["## Смешанные: наша толпа − толпа Sohn (= Sohn×N при «≡»)", ""]
++    for ds, (cond, M, ids, signer, gloss) in data.items():
++        out += [f"{ds} ({cond}):", ""] + hdr
++        for N in (3, 5):
++            c, comp, how = crowd(ds, cond, OUR_CROWD, M, N, ids, gloss, signer)
++            out += e3_rows(ds, f"наша толпа N = {N} [{comp}; {how}] − Sohn×{N}", "толпа", "Sohn", c, correct_ens(M["Sohn"], N, ids, gloss), signer, ver)
++        out.append("")
++    out += ["## Оба набора (Э6: «лучше» — только если лучше и на Slovo, и на корпусе; по 95 % без +2,71)", "",
++            "| пара | Slovo | корпус | оба |", "|---|---|---|---|"]
++    for name, v in ver.items():
++        a, b = v.get(P, "—"), v.get(LO, "—")
++        out.append(f"| {name} | {a} | {b} | {a if a == b and a != 'не установлено' else 'не установлено'} |")
++    return out
++
++
++def e3_cost() -> list[str]:
++    """Равная стоимость (Э3): по turnir_summary.csv — одиночки и ансамбли 1–5 моделей Э3 (главный рецепт) и строки ens_mixed;
++    победитель — наибольшая top-1 среди строк с GFLOPs ≤ бюджета (точечно; ДИ 99 % сводки рядом). Строки без цены — вне."""
++    rows = list(csv.DictReader(open(OUT / "turnir_summary.csv", encoding="utf-8")))
++    out = ["## Равная стоимость: победитель при бюджете GFLOPs (по сводке; точечно, ДИ 99 % — из сводки)", "",
++           "| набор | бюджет ≤ GFLOPs | строка | top-1 [ДИ 99 %] | GFLOPs |", "|---|---|---|---|---|"]
++    skipped = 0
++    for ds, cond in ((P, "scratch"), (LO, "transfer")):
++        ok = []
++        for r in rows:
++            if r["dataset"] != ds or r["condition"] != cond or int(r["members"]) > 5:
++                continue
++            if not (r["kind"] == "ens_mixed" or (r["model"] in E3_MODELS and r["recipe"] == MAIN_RECIPE.get(r["model"], "native"))):
++                continue
++            try:
++                ok.append((float(r["gflops"]), float(r["top1"]), r))
++            except ValueError:
++                skipped += 1
++        for bud in E3_BUDGETS:
++            cand = [x for x in ok if x[0] <= bud]
++            if not cand:
++                out.append(f"| {ds} | {bud} | нет строк с ценой ≤ бюджета | | |")
++                continue
++            g, t, r = max(cand, key=lambda x: x[1])
++            out.append(f"| {ds} | {bud} | {r['model']} ({r['kind']}, N = {r['members']}) | {t:.2f} [{float(r['top1_lo']):.2f}; "
++                       f"{float(r['top1_hi']):.2f}] | {g:.3g} |")
++    return out + ["", f"Строк без цены (состав «*» — разный у исполнителей): {skipped}."]
++
++
++def e3_md() -> str:
++    return "\n".join(["# Э3 — толпа на толпу (справочно, 95 %; П6)", "",
++                      "Из 5 затравок Э1, без обучения. Рецепт — главный (MAIN_RECIPE); Slovo — с нуля, корпус — перенос; "
++                      "корпус — предварительно до проверки меток.", ""] + e3_pairs() + [""] + e3_cost()) + "\n"
++
++
+ def e2_tail() -> list[str]:
+     """Хвост pairs.md (поправка 4): пометка 22.8 и печать 22.7 (Б) — только если UzSohn ≠ Sohn; строка Э3 (П25) — всегда."""
+     st, uz = e2_state()
+@@ -1178,7 +1294,7 @@ def selftest() -> None:
+ 
+ if __name__ == "__main__":
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    ap.add_argument("cmd", nargs="?", choices=["inventory", "export", "check", "summary", "stoprule"])
++    ap.add_argument("cmd", nargs="?", choices=["inventory", "export", "check", "summary", "stoprule", "e3"])
+     ap.add_argument("--selftest", action="store_true")
+     ap.add_argument("--only", help="модель (A1, SL-GCN, …)")
+     ap.add_argument("--dataset", choices=list(FOLDS))
+@@ -1193,12 +1309,15 @@ if __name__ == "__main__":
+         for c in C:
+             if (a.only is None or c["model"] == a.only) and (a.dataset is None or c["ds"] == a.dataset):
+                 export_cell(c, a.threads)
+-    elif a.cmd in ("check", "summary") and not frozen():
++    elif a.cmd in ("check", "summary", "e3") and not frozen():
+         sys.exit(1)
+     elif a.cmd == "check":
+         check()
+     elif a.cmd == "stoprule":
+         stoprule()
++    elif a.cmd == "e3":
++        (OUT / "e3.md").write_text(e3_md(), encoding="utf-8")
++        print("записано", OUT / "e3.md")
+     elif a.cmd == "summary":
+         summary(0.99)  # ДИ одиночек/ансамблей в сводке — 99 % (FORMAT.md: 99 для главных строк), 20 000 повторов
+         (OUT / "pairs.md").write_text(pairs_md(), encoding="utf-8")
+diff --git a/tests/test_turnir_e3.py b/tests/test_turnir_e3.py
+new file mode 100644
+index 0000000..34ddd19
+--- /dev/null
++++ b/tests/test_turnir_e3.py
+@@ -0,0 +1,119 @@
++"""Пары Э3 (к1 0172): параметры — из предрег. (П6: 95 %, macro, BOOT; толпа = строка ens_mixed сводки; Sohn×N при «≡»);
++Δ пары = разность top-1 соответствующих строк сводки. Только ЦП и синтетика.
++CUDA_VISIBLE_DEVICES= python -m pytest -q tests/test_turnir_e3.py"""
++import csv
++import re
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++OM = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(OM / "scripts"))
++import turnir_eval as te  # noqa: E402
++
++K, PER = 10, 12
++SIG = [f"s{k:02d}" for k in range(8)]
++SKILL = {"A1": 1.6, "A2": 1.5, "MPK_large": 1.7, "ST-GCN": 1.4, "SL-GCN": 1.9, "Sohn": 2.3}
++
++
++@pytest.fixture(scope="module")
++def built(tmp_path_factory):
++    tmp = tmp_path_factory.mktemp("e3")
++    mp = pytest.MonkeyPatch()
++    mp.setattr(te, "PRED", tmp / "preds")
++    mp.setattr(te, "OUT", tmp)
++    mp.setattr(te, "e2_state", lambda: ("≡", "ничего не принято"))
++    rng = np.random.default_rng(7)
++    cls = np.array([f"c{k}" for k in range(K)])
++    for ds, folds in (("Slovo", ["fold1", "fold2"]), ("UzSL", SIG)):
++        ids = np.array([f"{ds}{i:04d}" for i in range(len(SIG) * PER)])
++        sg = np.repeat(SIG, PER)
++        y = rng.integers(0, K, len(ids))
++        fold_of = sg if ds == "UzSL" else np.array(folds)[np.arange(len(ids)) % 2]
++        for name, sk in SKILL.items():
++            cond = "transfer" if ds == "UzSL" else "scratch"
++            for s in range(5):
++                if ds == "UzSL" and name == "A1" and s == 4:
++                    fl = [f for f in folds if f != "s03"]  # отбракован (s03, затравка 4): kmin A1 = 4 → N = 5 нет
++                else:
++                    fl = folds
++                for f in fl:
++                    k = fold_of == f
++                    lg = rng.normal(0, 1, (k.sum(), K))
++                    lg[np.arange(k.sum()), y[k]] += sk
++                    lv = rng.normal(0, 1, (k.sum(), K))
++                    lv[np.arange(k.sum()), y[k]] += sk
++                    both = ds == "Slovo"
++                    te.save(te.PRED / ds / name / te.MAIN_RECIPE.get(name, "native") / cond / f"{f}__seed{s}.npz",
++                            ids=np.concatenate([ids[k], np.char.add("v", ids[k])]) if both else ids[k],
++                            probs=te.softmax16(np.concatenate([lg, lv]) if both else lg), classes=cls,
++                            signer=np.concatenate([sg[k]] * (2 if both else 1)), gloss=np.concatenate([cls[y[k]]] * (2 if both else 1)),
++                            role=np.array(["test"] * k.sum() + (["val"] * k.sum() if both else [])), run="синтетика")
++    te.summary(0.99)
++    md = te.e3_md()
++    rows = list(csv.DictReader(open(tmp / "turnir_summary.csv", encoding="utf-8")))
++    yield md, rows
++    mp.undo()
++
++
++def top1(rows, ds, model, kind, N):
++    r = [x for x in rows if (x["dataset"], x["model"], x["kind"], x["members"]) == (ds, model, kind, str(N))
++         and x["condition"] == ("transfer" if ds == "UzSL" else "scratch")]
++    assert len(r) == 1, (ds, model, kind, N, r)
++    return float(r[0]["top1"])
++
++
++def delta(md, ds, name):
++    m = re.search(rf"^\| {ds} \| {re.escape(name)}[^|]* \| ([+-]\d+\.\d\d) \|", md, re.M)
++    assert m, (ds, name)
++    return float(m.group(1))
++
++
++def test_level_and_both_datasets(built):
++    md, _ = built
++    assert te.E3_LEVEL == 0.95 and "ДИ 95 %" in md  # П6: Э3 — справочно, 95 % (заменяет 99,85 % разд. 4)
++    assert md.count("| Slovo | ") > 15 and md.count("| UzSL | ") > 15
++
++
++def test_homo_pairs_equal_summary_rows(built):
++    md, rows = built
++    for a, b in (("SL-GCN", "Sohn"), ("A2", "MPK_large"), ("ST-GCN", "Sohn")):
++        for ds in ("Slovo", "UzSL"):
++            d = top1(rows, ds, a, "ens_homo", 5) - top1(rows, ds, b, "ens_homo", 5)
++            assert abs(delta(md, ds, f"{a}×5 − {b}×5") - d) < 0.006, (a, b, ds)
++
++
++def test_mixed_equals_summary_crowd(built):
++    md, rows = built
++    for ds in ("Slovo", "UzSL"):
++        for N in (3, 5):
++            crowd = [x for x in rows if x["dataset"] == ds and x["kind"] == "ens_mixed" and x["members"] == str(N)
++                     and not x["model"].startswith("Sohn×")]
++            assert len(crowd) == 1
++            name = crowd[0]["model"]
++            assert f"наша толпа N = {N} [{name};" in md  # тот же состав, что в сводке (к1 0172)
++            d = float(crowd[0]["top1"]) - top1(rows, ds, f"Sohn×{N}", "ens_mixed", N)
++            assert abs(delta(md, ds, f"наша толпа N = {N}") - d) < 0.006
++
++
++def test_drop_gives_no_row_and_n4(built):
++    md, rows = built
++    assert re.search(r"\| UzSL \| A1×5 − A2×5 \| нет: .*kmin A1 4", md)
++    assert "| Slovo | A1×5 − A2×5 | " in md and "при N = 4 на обоих наборах" in md
++    d = top1(rows, "UzSL", "A1", "ens_homo", 4) - top1(rows, "UzSL", "A2", "ens_homo", 4)
++    assert abs(delta(md, "UzSL", "A1×4 − A2×4") - d) < 0.006
++
++
++def test_pair_is_stand_paired():
++    ca, cb, sg = np.array([1., 1, 0, 1]), np.array([0., 1, 0, 0]), np.array(["s1", "s1", "s2", "s2"])
++    ver = {}
++    row = te.e3_rows("Slovo", "x − y", "x", "y", ca, cb, sg, ver)[0]
++    r = te.paired(ca, cb, sg, 0.95, "Slovo", True)
++    assert f"{r['delta']:+.2f} | [{r['lo']:+.2f}; {r['hi']:+.2f}]" in row and ver == {"x − y": {"Slovo": te.verdict(r["lo"], r["hi"])}}
++
++
++def test_cost_budgets(built):
++    md, _ = built
++    assert "## Равная стоимость" in md  # цены в синтетике нет → строк нет, но раздел и счёт строк без цены — есть
