@@ -1,0 +1,41 @@
+diff --git a/scripts/m10_cache.py b/scripts/m10_cache.py
+index 40b4da2..c29f2ca 100644
+--- a/scripts/m10_cache.py
++++ b/scripts/m10_cache.py
+@@ -24,6 +24,11 @@ from mpk import augment, train  # noqa: E402
+ from mpk.model import build_model  # noqa: E402
+ 
+ 
++def within_tol(acc: float, ref: float, n: int) -> bool:
++    """Допуск М10: |Δ| ≤ max(2 записи; 0,5 % n) — в целых записях: в дробных 2 записи из 118 дают 2,0000000000000013 > 2."""
++    return abs(round(acc * n) - round(ref * n)) <= max(2, 0.005 * n)
++
++
+ @torch.no_grad()
+ def one(rd: Path, out_root: Path) -> Path:
+     cfg = yaml.safe_load((rd / "config.yaml").read_text())
+@@ -58,7 +63,7 @@ def one(rd: Path, out_root: Path) -> Path:
+     ref = ref.get("top1", (ref["test"][s["name"]] or {}).get("top1", {}).get("mean"))
+     print(rd, "top1 теста", round(acc, 4), "metrics.json", ref, flush=True)
+     # допуск: 0,5 п. п. или 2 записи (малые тесты LOSO: bfloat16 на ГП против float32 на ЦП меняет 1 запись = 0,85 п. п.)
+-    assert ref is None or abs(acc - ref) * te.sum() <= max(2, 0.005 * te.sum()), (acc, ref)
++    assert ref is None or within_tol(acc, ref, int(te.sum())), (acc, ref)
+     clips = s["cache"]["clips"]
+     out.parent.mkdir(parents=True, exist_ok=True)
+     np.savez(out.with_suffix(".tmp.npz"), sample_id=np.array([c["sample_id"] for c in clips]),
+diff --git a/tests/test_turnir_otbrakovka.py b/tests/test_turnir_otbrakovka.py
+index ba3c407..6d17700 100644
+--- a/tests/test_turnir_otbrakovka.py
++++ b/tests/test_turnir_otbrakovka.py
+@@ -126,3 +126,11 @@ def test_guards(tmp_path, monkeypatch):
+         te.same_folds("X")
+     np.savez(tmp_path / "X/B/native/scratch/f2__seed0.npz", role=np.array(["test"]))
+     te.same_folds("X")
++
++
++def test_m10_tolerance_in_whole_records():
++    """2 записи из 118 — в допуске (в дробных было 2,0000000000000013 > 2 → 7 прогонов отбракованы зря); 3 — нет."""
++    import m10_cache
++    assert (45 / 118 - 47 / 118) * 118 != 2 and m10_cache.within_tol(45 / 118, 47 / 118, 118)
++    assert not m10_cache.within_tol(44 / 118, 47 / 118, 118)
++    assert m10_cache.within_tol(0.5, 0.5 + 3 / 1095, 1095) and not m10_cache.within_tol(0.5, 0.5 + 6 / 1095, 1095)
