@@ -42,7 +42,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 101,
+     "signers_positive": 94,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -53,7 +53,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 101,
+     "signers_positive": 94,
      "signers": 188
     }
    },
@@ -81,7 +81,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 106,
+     "signers_positive": 100,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -92,7 +92,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 106,
+     "signers_positive": 100,
      "signers": 188
     }
    },
@@ -120,7 +120,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 30,
+     "signers_positive": 26,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -131,7 +131,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 30,
+     "signers_positive": 26,
      "signers": 188
     }
    },
@@ -159,7 +159,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 111,
+     "signers_positive": 109,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -170,7 +170,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 111,
+     "signers_positive": 109,
      "signers": 188
     }
    },
@@ -198,7 +198,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 79,
+     "signers_positive": 74,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -209,7 +209,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 79,
+     "signers_positive": 74,
      "signers": 188
     }
    },
@@ -237,7 +237,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 51,
+     "signers_positive": 49,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -248,7 +248,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 51,
+     "signers_positive": 49,
      "signers": 188
     }
    },
@@ -276,7 +276,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 44,
+     "signers_positive": 41,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -287,7 +287,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 44,
+     "signers_positive": 41,
      "signers": 188
     }
    },
@@ -315,7 +315,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 44,
+     "signers_positive": 43,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -326,7 +326,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 44,
+     "signers_positive": 43,
      "signers": 188
     }
    },
@@ -354,7 +354,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 29,
+     "signers_positive": 26,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -365,7 +365,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 29,
+     "signers_positive": 26,
      "signers": 188
     }
    },
@@ -510,7 +510,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 78,
+     "signers_positive": 74,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -521,7 +521,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 78,
+     "signers_positive": 74,
      "signers": 188
     }
    },
@@ -549,7 +549,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 98,
+     "signers_positive": 95,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -560,7 +560,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 98,
+     "signers_positive": 95,
      "signers": 188
     }
    },
@@ -588,7 +588,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 35,
+     "signers_positive": 33,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -599,7 +599,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 35,
+     "signers_positive": 33,
      "signers": 188
     }
    },
@@ -627,7 +627,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 38,
+     "signers_positive": 37,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -638,7 +638,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 38,
+     "signers_positive": 37,
      "signers": 188
     }
    },
@@ -666,7 +666,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 62,
+     "signers_positive": 58,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -677,7 +677,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 62,
+     "signers_positive": 58,
      "signers": 188
     }
    },
@@ -705,7 +705,7 @@
      ],
      "level": 95,
      "n_records": 6874,
-     "signers_positive": 78,
+     "signers_positive": 65,
      "signers": 188
     },
     "delta_vs_A1_99": {
@@ -716,7 +716,7 @@
      ],
      "level": 99,
      "n_records": 6874,
-     "signers_positive": 78,
+     "signers_positive": 65,
      "signers": 188
     }
    },
@@ -730,7 +730,7 @@
       ],
       "level": 95,
       "n_records": 6874,
-      "signers_positive": 109,
+      "signers_positive": 105,
       "signers": 188
      },
      "99": {
@@ -741,7 +741,7 @@
       ],
       "level": 99,
       "n_records": 6874,
-      "signers_positive": 109,
+      "signers_positive": 105,
       "signers": 188
      }
     },
@@ -754,7 +754,7 @@
       ],
       "level": 95,
       "n_records": 6874,
-      "signers_positive": 133,
+      "signers_positive": 126,
       "signers": 188
      },
      "99": {
@@ -765,7 +765,7 @@
       ],
       "level": 99,
       "n_records": 6874,
-      "signers_positive": 133,
+      "signers_positive": 126,
       "signers": 188
      }
     },
@@ -802,7 +802,7 @@
       ],
       "level": 95,
       "n_records": 6874,
-      "signers_positive": 79,
+      "signers_positive": 74,
       "signers": 188
      },
      "99": {
@@ -813,7 +813,7 @@
       ],
       "level": 99,
       "n_records": 6874,
-      "signers_positive": 79,
+      "signers_positive": 74,
       "signers": 188
      }
     },
@@ -850,7 +850,7 @@
       ],
       "level": 95,
       "n_records": 6874,
-      "signers_positive": 109,
+      "signers_positive": 106,
       "signers": 188
      },
      "99": {
@@ -861,7 +861,7 @@
       ],
       "level": 99,
       "n_records": 6874,
-      "signers_positive": 109,
+      "signers_positive": 106,
       "signers": 188
      }
     },
@@ -874,7 +874,7 @@
       ],
       "level": 95,
       "n_records": 6874,
-      "signers_positive": 35,
+      "signers_positive": 33,
       "signers": 188
      },
      "99": {
@@ -885,7 +885,7 @@
       ],
       "level": 99,
       "n_records": 6874,
-      "signers_positive": 35,
+      "signers_positive": 33,
       "signers": 188
      }
     },
@@ -1059,7 +1059,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 18,
+     "signers_positive": 14,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1070,7 +1070,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 18,
+     "signers_positive": 14,
      "signers": 155
     }
    },
@@ -1098,7 +1098,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 33,
+     "signers_positive": 30,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1109,7 +1109,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 33,
+     "signers_positive": 30,
      "signers": 155
     }
    },
@@ -1176,7 +1176,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 66,
+     "signers_positive": 61,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1187,7 +1187,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 66,
+     "signers_positive": 61,
      "signers": 155
     }
    },
@@ -1293,7 +1293,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 26,
+     "signers_positive": 24,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1304,7 +1304,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 26,
+     "signers_positive": 24,
      "signers": 155
     }
    },
@@ -1449,7 +1449,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 86,
+     "signers_positive": 84,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1460,7 +1460,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 86,
+     "signers_positive": 84,
      "signers": 155
     }
    },
@@ -1488,7 +1488,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 59,
+     "signers_positive": 56,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1499,7 +1499,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 59,
+     "signers_positive": 56,
      "signers": 155
     }
    },
@@ -1527,7 +1527,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 46,
+     "signers_positive": 44,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1538,7 +1538,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 46,
+     "signers_positive": 44,
      "signers": 155
     }
    },
@@ -1566,7 +1566,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 20,
+     "signers_positive": 19,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1577,7 +1577,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 20,
+     "signers_positive": 19,
      "signers": 155
     }
    },
@@ -1605,7 +1605,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 70,
+     "signers_positive": 65,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1616,7 +1616,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 70,
+     "signers_positive": 65,
      "signers": 155
     }
    },
@@ -1644,7 +1644,7 @@
      ],
      "level": 95,
      "n_records": 3757,
-     "signers_positive": 67,
+     "signers_positive": 63,
      "signers": 155
     },
     "delta_vs_A1_99": {
@@ -1655,7 +1655,7 @@
      ],
      "level": 99,
      "n_records": 3757,
-     "signers_positive": 67,
+     "signers_positive": 63,
      "signers": 155
     }
    },
@@ -1669,7 +1669,7 @@
       ],
       "level": 95,
       "n_records": 3757,
-      "signers_positive": 135,
+      "signers_positive": 134,
       "signers": 155
      },
      "99": {
@@ -1680,7 +1680,7 @@
       ],
       "level": 99,
       "n_records": 3757,
-      "signers_positive": 135,
+      "signers_positive": 134,
       "signers": 155
      }
     },
@@ -1693,7 +1693,7 @@
       ],
       "level": 95,
       "n_records": 3757,
-      "signers_positive": 31,
+      "signers_positive": 25,
       "signers": 155
      },
      "99": {
@@ -1704,7 +1704,7 @@
       ],
       "level": 99,
       "n_records": 3757,
-      "signers_positive": 31,
+      "signers_positive": 25,
       "signers": 155
      }
     },
@@ -1717,7 +1717,7 @@
       ],
       "level": 95,
       "n_records": 3757,
-      "signers_positive": 139,
+      "signers_positive": 132,
       "signers": 155
      },
      "99": {
@@ -1728,7 +1728,7 @@
       ],
       "level": 99,
       "n_records": 3757,
-      "signers_positive": 139,
+      "signers_positive": 132,
       "signers": 155
      }
     },
@@ -1741,7 +1741,7 @@
       ],
       "level": 95,
       "n_records": 3757,
-      "signers_positive": 114,
+      "signers_positive": 109,
       "signers": 155
      },
      "99": {
@@ -1752,7 +1752,7 @@
       ],
       "level": 99,
       "n_records": 3757,
-      "signers_positive": 114,
+      "signers_positive": 109,
       "signers": 155
      }
     },
@@ -3361,7 +3361,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 72,
+    "signers_positive": 68,
     "signers": 188
    }
   },
@@ -3389,7 +3389,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 71,
+    "signers_positive": 66,
     "signers": 188
    }
   },
@@ -3417,7 +3417,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 73,
+    "signers_positive": 69,
     "signers": 188
    }
   },
@@ -3445,7 +3445,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 67,
+    "signers_positive": 60,
     "signers": 188
    }
   },
@@ -3473,7 +3473,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 75,
+    "signers_positive": 69,
     "signers": 188
    }
   },
@@ -3501,7 +3501,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 64,
+    "signers_positive": 57,
     "signers": 188
    }
   },
@@ -3529,7 +3529,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 92,
+    "signers_positive": 87,
     "signers": 188
    }
   },
@@ -3557,7 +3557,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 74,
+    "signers_positive": 66,
     "signers": 188
    }
   },
@@ -3585,7 +3585,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 77,
+    "signers_positive": 68,
     "signers": 188
    }
   },
@@ -3613,7 +3613,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 79,
+    "signers_positive": 70,
     "signers": 188
    }
   },
@@ -3641,7 +3641,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 87,
+    "signers_positive": 82,
     "signers": 188
    }
   },
@@ -3669,7 +3669,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 61,
+    "signers_positive": 55,
     "signers": 188
    }
   },
@@ -3697,7 +3697,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 81,
+    "signers_positive": 70,
     "signers": 188
    }
   },
@@ -3725,7 +3725,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 77,
+    "signers_positive": 74,
     "signers": 188
    }
   },
@@ -3753,7 +3753,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 52,
+    "signers_positive": 49,
     "signers": 188
    }
   },
@@ -3781,7 +3781,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 74,
+    "signers_positive": 67,
     "signers": 188
    }
   },
@@ -3809,7 +3809,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 34,
+    "signers_positive": 32,
     "signers": 188
    }
   },
@@ -3837,7 +3837,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 86,
+    "signers_positive": 77,
     "signers": 188
    }
   },
@@ -3865,7 +3865,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 78,
+    "signers_positive": 70,
     "signers": 188
    }
   },
@@ -3893,7 +3893,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 78,
+    "signers_positive": 67,
     "signers": 188
    }
   },
@@ -3921,7 +3921,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 60,
+    "signers_positive": 54,
     "signers": 188
    }
   },
@@ -3949,7 +3949,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 83,
+    "signers_positive": 78,
     "signers": 188
    }
   },
@@ -3977,7 +3977,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 83,
+    "signers_positive": 76,
     "signers": 188
    }
   },
@@ -4005,7 +4005,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 82,
+    "signers_positive": 72,
     "signers": 188
    }
   },
@@ -4033,7 +4033,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 83,
+    "signers_positive": 76,
     "signers": 188
    }
   },
@@ -4061,7 +4061,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 74,
+    "signers_positive": 66,
     "signers": 188
    }
   },
@@ -4089,7 +4089,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 93,
+    "signers_positive": 86,
     "signers": 188
    }
   },
@@ -4117,7 +4117,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 75,
+    "signers_positive": 72,
     "signers": 188
    }
   },
@@ -4145,7 +4145,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 114,
+    "signers_positive": 105,
     "signers": 188
    }
   },
@@ -4173,7 +4173,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 109,
+    "signers_positive": 103,
     "signers": 188
    }
   }
@@ -4218,7 +4218,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 44,
+    "signers_positive": 42,
     "signers": 174
    }
   },
@@ -4245,7 +4245,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 63,
+    "signers_positive": 62,
     "signers": 174
    }
   },
@@ -4272,7 +4272,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 98,
+    "signers_positive": 94,
     "signers": 174
    }
   },
@@ -4299,7 +4299,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 32,
+    "signers_positive": 29,
     "signers": 174
    }
   },
@@ -4326,7 +4326,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 57,
+    "signers_positive": 55,
     "signers": 174
    }
   },
@@ -4353,7 +4353,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 38,
+    "signers_positive": 31,
     "signers": 174
    }
   },
@@ -4380,7 +4380,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 80,
+    "signers_positive": 74,
     "signers": 174
    }
   },
@@ -4407,7 +4407,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 33,
+    "signers_positive": 29,
     "signers": 174
    }
   },
@@ -4434,7 +4434,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 19,
+    "signers_positive": 18,
     "signers": 174
    }
   },
@@ -4461,7 +4461,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 58,
+    "signers_positive": 56,
     "signers": 174
    }
   },
@@ -4515,7 +4515,7 @@
     ],
     "level": 95,
     "n_records": 5100,
-    "signers_positive": 8,
+    "signers_positive": 7,
     "signers": 174
    }
   }
@@ -7693,23 +7693,23 @@
     4.67
    ],
    [
-    "harf:e",
-    "harf:x",
-    4.0
-   ],
-   [
     "harf:o'",
     "qayerga",
     4.0
    ],
    [
-    "harf:b",
-    "pichoq",
-    3.67
+    "harf:e",
+    "harf:x",
+    4.0
    ],
    [
     "blinchik",
     "quymoq",
+    3.67
+   ],
+   [
+    "harf:b",
+    "pichoq",
     3.67
    ],
    [
@@ -7718,23 +7718,18 @@
     3.67
    ],
    [
-    "harf:l",
-    "mart",
-    3.33
-   ],
-   [
     "likopcha",
     "tarelka",
     3.33
    ],
    [
-    "pechene",
-    "yemoq",
-    3.0
+    "harf:l",
+    "mart",
+    3.33
    ],
    [
-    "kreslo",
-    "rais",
+    "pechene",
+    "yemoq",
     3.0
    ],
    [
@@ -7748,23 +7743,23 @@
     3.0
    ],
    [
+    "kreslo",
+    "rais",
+    3.0
+   ],
+   [
     "harf:n",
     "noyabr",
     3.0
    ],
    [
-    "shim",
-    "sichqon",
+    "harf:n",
+    "harf:k",
     2.67
    ],
    [
-    "laqab",
-    "hujjat",
-    2.67
-   ],
-   [
-    "milliard",
-    "qayerda",
+    "harf:d",
+    "harf:к",
     2.67
    ],
    [
@@ -7773,8 +7768,13 @@
     2.67
    ],
    [
-    "harf:n",
-    "harf:k",
+    "harf:t",
+    "tuz",
+    2.67
+   ],
+   [
+    "qish",
+    "yugurmoq",
     2.67
    ]
   ],
@@ -12588,7 +12588,7 @@
    ],
    "row_normalized": [
     [
-     0.9487,
+     0.9667,
      0.0,
      0.0,
      0.0,
@@ -13488,7 +13488,7 @@
     ]
    ],
    "share_predicted_non_letter": [
-    0.0513,
+    0.0333,
     0.5667,
     0.5833,
     0.5667,
@@ -13931,7 +13931,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 78,
+    "signers_positive": 74,
     "signers": 188
    }
   },
@@ -13946,7 +13946,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 74,
+    "signers_positive": 68,
     "signers": 188
    }
   },
@@ -13961,7 +13961,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 90,
+    "signers_positive": 87,
     "signers": 188
    }
   },
@@ -13976,7 +13976,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 66,
+    "signers_positive": 62,
     "signers": 188
    }
   },
@@ -13991,7 +13991,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 69,
+    "signers_positive": 64,
     "signers": 188
    }
   },
@@ -14006,7 +14006,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 89,
+    "signers_positive": 85,
     "signers": 188
    }
   },
@@ -14021,7 +14021,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 63,
+    "signers_positive": 57,
     "signers": 188
    }
   },
@@ -14036,7 +14036,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 60,
+    "signers_positive": 56,
     "signers": 188
    }
   },
@@ -14051,7 +14051,7 @@
     ],
     "level": 95,
     "n_records": 6874,
-    "signers_positive": 84,
+    "signers_positive": 78,
     "signers": 188
    }
   },
@@ -14066,7 +14066,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 86,
+    "signers_positive": 84,
     "signers": 155
    }
   },
@@ -14081,7 +14081,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 88,
+    "signers_positive": 79,
     "signers": 155
    }
   },
@@ -14096,7 +14096,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 109,
+    "signers_positive": 108,
     "signers": 155
    }
   },
@@ -14111,7 +14111,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 68,
+    "signers_positive": 65,
     "signers": 155
    }
   },
@@ -14126,7 +14126,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 89,
+    "signers_positive": 85,
     "signers": 155
    }
   },
@@ -14141,7 +14141,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 111,
+    "signers_positive": 107,
     "signers": 155
    }
   },
@@ -14156,7 +14156,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 73,
+    "signers_positive": 70,
     "signers": 155
    }
   },
@@ -14171,7 +14171,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 82,
+    "signers_positive": 73,
     "signers": 155
    }
   },
@@ -14186,7 +14186,7 @@
     ],
     "level": 95,
     "n_records": 3757,
-    "signers_positive": 101,
+    "signers_positive": 95,
     "signers": 155
    }
   }

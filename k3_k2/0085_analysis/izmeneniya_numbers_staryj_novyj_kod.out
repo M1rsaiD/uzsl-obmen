@@ -1,0 +1,158 @@
+расхождений: 157
+  /ablations_A0/M3/slovo_a_bez_augm/delta_vs_A0/signers_positive 72 / 68
+  /ablations_A0/M3/slovo_a_bez_conv/delta_vs_A0/signers_positive 71 / 66
+  /ablations_A0/M3/slovo_a_bez_grafa/delta_vs_A0/signers_positive 73 / 69
+  /ablations_A0/M3/slovo_a_bez_tokenov/delta_vs_A0/signers_positive 67 / 60
+  /ablations_A0/M3/slovo_a_bez_vspom/delta_vs_A0/signers_positive 75 / 69
+  /ablations_A0/M3/slovo_a_dalnie/delta_vs_A0/signers_positive 64 / 57
+  /ablations_A0/M3/slovo_a_dvizh/delta_vs_A0/signers_positive 92 / 87
+  /ablations_A0/M3/slovo_a_kosti/delta_vs_A0/signers_positive 74 / 66
+  /ablations_A0/M3/slovo_a_maskbn/delta_vs_A0/signers_positive 77 / 68
+  /ablations_A0/M3/slovo_a_obshchie_kisti/delta_vs_A0/signers_positive 79 / 70
+  /ablations_A0/M3/slovo_a_pozdnee/delta_vs_A0/signers_positive 87 / 82
+  /ablations_A0/M3/slovo_a_pul/delta_vs_A0/signers_positive 61 / 55
+  /ablations_A0/M3/slovo_a_transf/delta_vs_A0/signers_positive 81 / 70
+  /ablations_A0/M3/slovo_a_uzly/delta_vs_A0/signers_positive 77 / 74
+  /ablations_A0/M4/slovo_a_bez_nrm/delta_vs_A0/signers_positive 52 / 49
+  /ablations_A0/M4/slovo_a_dominant/delta_vs_A0/signers_positive 74 / 67
+  /ablations_A0/M4/slovo_a_kist/delta_vs_A0/signers_positive 34 / 32
+  /ablations_A0/M4/slovo_a_lico/delta_vs_A0/signers_positive 86 / 77
+  /ablations_A0/M4/slovo_a_maska/delta_vs_A0/signers_positive 78 / 70
+  /ablations_A0/M4/slovo_a_nrm_kadr/delta_vs_A0/signers_positive 78 / 67
+  /ablations_A0/M4/slovo_a_telo/delta_vs_A0/signers_positive 60 / 54
+  /ablations_A0/M4/slovo_a_ugly/delta_vs_A0/signers_positive 83 / 78
+  /ablations_A0/M4/slovo_a_z/delta_vs_A0/signers_positive 83 / 76
+  /ablations_A0/M5/slovo_d128/delta_vs_A0/signers_positive 82 / 72
+  /ablations_A0/M5/slovo_d256/delta_vs_A0/signers_positive 83 / 76
+  /ablations_A0/M5/slovo_n2/delta_vs_A0/signers_positive 74 / 66
+  /ablations_A0/M5/slovo_n4/delta_vs_A0/signers_positive 93 / 86
+  /ablations_A0/M5/slovo_t48/delta_vs_A0/signers_positive 75 / 72
+  /ablations_A0/M7/slovo_d256_n6/delta_vs_A0/signers_positive 114 / 105
+  /ablations_A0/M7/slovo_d384_n8/delta_vs_A0/signers_positive 109 / 103
+  /loso/confusion_letters_step1/row_normalized[0][0] 0.9487 / 0.9667
+  /loso/confusion_letters_step1/share_predicted_non_letter[0] 0.0513 / 0.0333
+  /loso/top_confusions_step1[3][0] harf:e / harf:o'
+  /loso/top_confusions_step1[3][1] harf:x / qayerga
+  /loso/top_confusions_step1[4][0] harf:o' / harf:e
+  /loso/top_confusions_step1[4][1] qayerga / harf:x
+  /loso/top_confusions_step1[5][0] harf:b / blinchik
+  /loso/top_confusions_step1[5][1] pichoq / quymoq
+  /loso/top_confusions_step1[6][0] blinchik / harf:b
+  /loso/top_confusions_step1[6][1] quymoq / pichoq
+  /loso/top_confusions_step1[8][0] harf:l / likopcha
+  /loso/top_confusions_step1[8][1] mart / tarelka
+  /loso/top_confusions_step1[9][0] likopcha / harf:l
+  /loso/top_confusions_step1[9][1] tarelka / mart
+  /loso/top_confusions_step1[11][0] kreslo / harf:o'
+  /loso/top_confusions_step1[11][1] rais / shanba
+  /loso/top_confusions_step1[12][0] harf:o' / ona
+  /loso/top_confusions_step1[12][1] shanba / ayol
+  /loso/top_confusions_step1[13][0] ona / kreslo
+  /loso/top_confusions_step1[13][1] ayol / rais
+  /loso/top_confusions_step1[15][0] shim / harf:n
+  /loso/top_confusions_step1[15][1] sichqon / harf:k
+  /loso/top_confusions_step1[16][0] laqab / harf:d
+  /loso/top_confusions_step1[16][1] hujjat / harf:к
+  /loso/top_confusions_step1[17][0] milliard / harf:g
+  /loso/top_confusions_step1[17][1] qayerda / harf:g'
+  /loso/top_confusions_step1[18][0] harf:g / harf:t
+  /loso/top_confusions_step1[18][1] harf:g' / tuz
+  /loso/top_confusions_step1[19][0] harf:n / qish
+  /loso/top_confusions_step1[19][1] harf:k / yugurmoq
+  /official_slovo/A0/delta_vs_A1/signers_positive 44 / 42
+  /official_slovo/A1 large/delta_vs_A1/signers_positive 98 / 94
+  /official_slovo/A2/delta_vs_A1/signers_positive 63 / 62
+  /official_slovo/KP Transformer (M1)/delta_vs_A1/signers_positive 32 / 29
+  /official_slovo/KP Transformer (own recipe)/delta_vs_A1/signers_positive 57 / 55
+  /official_slovo/MViTv2-S 32/2 P0/delta_vs_A1/signers_positive 38 / 31
+  /official_slovo/MViTv2-S 32/2 R1/delta_vs_A1/signers_positive 80 / 74
+  /official_slovo/MViTv2-S 32/2 R2/delta_vs_A1/signers_positive 33 / 29
+  /official_slovo/MViTv2-S 48/2 P0/delta_vs_A1/signers_positive 19 / 18
+  /official_slovo/MViTv2-S 48/2 R1/delta_vs_A1/signers_positive 58 / 56
+  /official_slovo/ResNet-i3d R1/delta_vs_A1/signers_positive 8 / 7
+  /robustness/bukva p=0 σ=0/delta_A2_A1/signers_positive 86 / 84
+  /robustness/bukva p=0 σ=0.01/delta_A2_A1/signers_positive 88 / 79
+  /robustness/bukva p=0 σ=0.02/delta_A2_A1/signers_positive 109 / 108
+  /robustness/bukva p=0.25 σ=0/delta_A2_A1/signers_positive 68 / 65
+  /robustness/bukva p=0.25 σ=0.01/delta_A2_A1/signers_positive 89 / 85
+  /robustness/bukva p=0.25 σ=0.02/delta_A2_A1/signers_positive 111 / 107
+  /robustness/bukva p=0.5 σ=0/delta_A2_A1/signers_positive 73 / 70
+  /robustness/bukva p=0.5 σ=0.01/delta_A2_A1/signers_positive 82 / 73
+  /robustness/bukva p=0.5 σ=0.02/delta_A2_A1/signers_positive 101 / 95
+  /robustness/slovo p=0 σ=0/delta_A2_A1/signers_positive 78 / 74
+  /robustness/slovo p=0 σ=0.01/delta_A2_A1/signers_positive 74 / 68
+  /robustness/slovo p=0 σ=0.02/delta_A2_A1/signers_positive 90 / 87
+  /robustness/slovo p=0.25 σ=0/delta_A2_A1/signers_positive 66 / 62
+  /robustness/slovo p=0.25 σ=0.01/delta_A2_A1/signers_positive 69 / 64
+  /robustness/slovo p=0.25 σ=0.02/delta_A2_A1/signers_positive 89 / 85
+  /robustness/slovo p=0.5 σ=0/delta_A2_A1/signers_positive 63 / 57
+  /robustness/slovo p=0.5 σ=0.01/delta_A2_A1/signers_positive 60 / 56
+  /robustness/slovo p=0.5 σ=0.02/delta_A2_A1/signers_positive 84 / 78
+  /rsl/bukva/A0/delta_vs_A1/signers_positive 46 / 44
+  /rsl/bukva/A0/delta_vs_A1_99/signers_positive 46 / 44
+  /rsl/bukva/A1 64-frame window/delta_vs_A1/signers_positive 67 / 63
+  /rsl/bukva/A1 64-frame window/delta_vs_A1_99/signers_positive 67 / 63
+  /rsl/bukva/A1 large/delta_vs_A1/signers_positive 59 / 56
+  /rsl/bukva/A1 large/delta_vs_A1_99/signers_positive 59 / 56
+  /rsl/bukva/A1 no long edges/delta_vs_A1/signers_positive 70 / 65
+  /rsl/bukva/A1 no long edges/delta_vs_A1_99/signers_positive 70 / 65
+  /rsl/bukva/A1 no tokens/delta_vs_A1/signers_positive 20 / 19
+  /rsl/bukva/A1 no tokens/delta_vs_A1_99/signers_positive 20 / 19
+  /rsl/bukva/A2/delta_vs_A1/signers_positive 86 / 84
+  /rsl/bukva/A2/delta_vs_A1_99/signers_positive 86 / 84
+  /rsl/bukva/KP Transformer/delta_vs_A1/signers_positive 26 / 24
+  /rsl/bukva/KP Transformer/delta_vs_A1_99/signers_positive 26 / 24
+  /rsl/bukva/SL-GCN released/delta_vs_A1/signers_positive 33 / 30
+  /rsl/bukva/SL-GCN released/delta_vs_A1_99/signers_positive 33 / 30
+  /rsl/bukva/SL-GCN released authors/delta_vs_A1/signers_positive 66 / 61
+  /rsl/bukva/SL-GCN released authors/delta_vs_A1_99/signers_positive 66 / 61
+  /rsl/bukva/ST-GCN released/delta_vs_A1/signers_positive 18 / 14
+  /rsl/bukva/ST-GCN released/delta_vs_A1_99/signers_positive 18 / 14
+  /rsl/bukva/pairs/SL-GCN released authors − SL-GCN reimpl/95/signers_positive 135 / 134
+  /rsl/bukva/pairs/SL-GCN released authors − SL-GCN reimpl/99/signers_positive 135 / 134
+  /rsl/bukva/pairs/SL-GCN released − SL-GCN reimpl/95/signers_positive 114 / 109
+  /rsl/bukva/pairs/SL-GCN released − SL-GCN reimpl/99/signers_positive 114 / 109
+  /rsl/bukva/pairs/ST-GCN released authors − ST-GCN reimpl/95/signers_positive 31 / 25
+  /rsl/bukva/pairs/ST-GCN released authors − ST-GCN reimpl/99/signers_positive 31 / 25
+  /rsl/bukva/pairs/ST-GCN released − ST-GCN reimpl/95/signers_positive 139 / 132
+  /rsl/bukva/pairs/ST-GCN released − ST-GCN reimpl/99/signers_positive 139 / 132
+  /rsl/slovo/A0/delta_vs_A1/signers_positive 35 / 33
+  /rsl/slovo/A0/delta_vs_A1_99/signers_positive 35 / 33
+  /rsl/slovo/A1 64-frame window/delta_vs_A1/signers_positive 78 / 65
+  /rsl/slovo/A1 64-frame window/delta_vs_A1_99/signers_positive 78 / 65
+  /rsl/slovo/A1 SL-GCN recipe/delta_vs_A1/signers_positive 79 / 74
+  /rsl/slovo/A1 SL-GCN recipe/delta_vs_A1_99/signers_positive 79 / 74
+  /rsl/slovo/A1 large/delta_vs_A1/signers_positive 98 / 95
+  /rsl/slovo/A1 large/delta_vs_A1_99/signers_positive 98 / 95
+  /rsl/slovo/A1 no long edges/delta_vs_A1/signers_positive 62 / 58
+  /rsl/slovo/A1 no long edges/delta_vs_A1_99/signers_positive 62 / 58
+  /rsl/slovo/A1 no tokens/delta_vs_A1/signers_positive 38 / 37
+  /rsl/slovo/A1 no tokens/delta_vs_A1_99/signers_positive 38 / 37
+  /rsl/slovo/A2/delta_vs_A1/signers_positive 78 / 74
+  /rsl/slovo/A2/delta_vs_A1_99/signers_positive 78 / 74
+  /rsl/slovo/KP Transformer/delta_vs_A1/signers_positive 44 / 43
+  /rsl/slovo/KP Transformer/delta_vs_A1_99/signers_positive 44 / 43
+  /rsl/slovo/KP Transformer shared/delta_vs_A1/signers_positive 29 / 26
+  /rsl/slovo/KP Transformer shared/delta_vs_A1_99/signers_positive 29 / 26
+  /rsl/slovo/SL-GCN reimpl/delta_vs_A1/signers_positive 44 / 41
+  /rsl/slovo/SL-GCN reimpl/delta_vs_A1_99/signers_positive 44 / 41
+  /rsl/slovo/SL-GCN released/delta_vs_A1/signers_positive 106 / 100
+  /rsl/slovo/SL-GCN released/delta_vs_A1_99/signers_positive 106 / 100
+  /rsl/slovo/SL-GCN released authors/delta_vs_A1/signers_positive 111 / 109
+  /rsl/slovo/SL-GCN released authors/delta_vs_A1_99/signers_positive 111 / 109
+  /rsl/slovo/ST-GCN reimpl/delta_vs_A1/signers_positive 51 / 49
+  /rsl/slovo/ST-GCN reimpl/delta_vs_A1_99/signers_positive 51 / 49
+  /rsl/slovo/ST-GCN released/delta_vs_A1/signers_positive 101 / 94
+  /rsl/slovo/ST-GCN released/delta_vs_A1_99/signers_positive 101 / 94
+  /rsl/slovo/ST-GCN released authors/delta_vs_A1/signers_positive 30 / 26
+  /rsl/slovo/ST-GCN released authors/delta_vs_A1_99/signers_positive 30 / 26
+  /rsl/slovo/pairs/A1 SL-GCN recipe − A1/95/signers_positive 79 / 74
+  /rsl/slovo/pairs/A1 SL-GCN recipe − A1/99/signers_positive 79 / 74
+  /rsl/slovo/pairs/KP Transformer − KP Transformer shared/95/signers_positive 109 / 106
+  /rsl/slovo/pairs/KP Transformer − KP Transformer shared/99/signers_positive 109 / 106
+  /rsl/slovo/pairs/SL-GCN released − SL-GCN reimpl/95/signers_positive 133 / 126
+  /rsl/slovo/pairs/SL-GCN released − SL-GCN reimpl/99/signers_positive 133 / 126
+  /rsl/slovo/pairs/ST-GCN released authors − ST-GCN reimpl/95/signers_positive 35 / 33
+  /rsl/slovo/pairs/ST-GCN released authors − ST-GCN reimpl/99/signers_positive 35 / 33
+  /rsl/slovo/pairs/ST-GCN released − ST-GCN reimpl/95/signers_positive 109 / 105
+  /rsl/slovo/pairs/ST-GCN released − ST-GCN reimpl/99/signers_positive 109 / 105

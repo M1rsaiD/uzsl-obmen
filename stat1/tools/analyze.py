@@ -10,10 +10,14 @@ import numpy as np
 import pandas as pd
 
 EXP = Path(sys.argv[1]); OUT = Path(sys.argv[2]); (OUT / 'tables').mkdir(parents=True, exist_ok=True); (OUT / 'figures').mkdir(exist_ok=True)
+REL = (EXP / 'other_experiments').is_dir()   # выпуск mpe-slovo-bukva v1.0: аргумент — папка results/ (records.csv.gz, коды записей)
+RUNS = EXP / 'other_experiments' if REL else EXP
+DOCS = RUNS / 'label_review' if REL else EXP / 'docs'
 RNG = np.random.default_rng(0)
 NB = 2000          # бутстреп-повторов (как в статье 1)
 NB_LOSO = 10000    # как в отчётах корпуса
 NUM = {}           # numbers.json
+EPS = 1e-9         # точная ничья: разности сумм float64 дают шум ~1e-16 в зависимости от порядка записей (к3 0085)
 
 # ---------------------------------------------------------------- загрузка
 _records, _classes = {}, {}
@@ -21,14 +25,17 @@ def space_of(dataset):
     return {'slovo': 'slovo', 'bukva': 'bukva', 'pilot': 'pilot', 'uzsl': 'uzsl', 'IMO': 'uzsl', 'N01': 'uzsl', 'asl_signs': 'asl_signs'}[dataset]
 def records(space):
     if space not in _records:
-        df = pd.read_csv(EXP / 'records' / f'{space}.csv.gz')
+        if REL:
+            df = pd.read_csv(EXP / 'records.csv.gz', dtype={'rec': str}); df = df[df.space == space].copy(); df['record_id'] = df.rec
+        else:
+            df = pd.read_csv(EXP / 'records' / f'{space}.csv.gz')
         _records[space] = df.set_index('rec')
         _classes[space] = json.load(open(EXP / 'classes' / f'{space}.json'))
     return _records[space]
 def classes(space):
     records(space); return _classes[space]
 
-MANIFEST = pd.read_csv(EXP / 'manifest.csv', dtype=str).fillna('')
+MANIFEST = pd.read_csv(RUNS / 'manifest.csv', dtype=str).fillna('')
 def runs(series, condition=None, dataset=None):
     m = MANIFEST[(MANIFEST.series == series)]
     if condition is not None: m = m[m.condition == condition]
@@ -37,15 +44,15 @@ def runs(series, condition=None, dataset=None):
     return m
 
 def load_run(row):
-    p = EXP / row.path / 'predictions.csv.gz'
+    p = RUNS / row.path / 'predictions.csv.gz'
     if not p.exists(): return None
-    df = pd.read_csv(p)
+    df = pd.read_csv(p, dtype={'rec': str} if REL else None)
     if len(df) == 0: return None
     ds = row.dataset
     if not ds:  # в manifest у части серий dataset пуст — выводим из имени условия/пути
         s = (row.condition + ' ' + row.path).lower()
         ds = 'bukva' if 'bukva' in s else 'pilot' if 'pilot' in s else 'uzsl' if 'uzsl' in s else 'asl_signs' if 'asl' in s else 'slovo'
-    sp = space_of(ds)
+    sp = row.space if REL else space_of(ds)
     rec = records(sp)
     df['signer'] = rec.loc[df.rec, 'signer'].values
     df['record_id'] = rec.loc[df.rec, 'record_id'].values
@@ -129,7 +136,7 @@ def paired_diff(dfA, dfB, nb=NB, level=95, rng=None):
     bs = sums[idx].sum(1) / np.maximum(counts[idx].sum(1), 1)
     a_ = (100 - level) / 2
     return dict(delta=100 * point, ci=[100 * np.percentile(bs, a_), 100 * np.percentile(bs, 100 - a_)], level=level,
-                n_records=int(len(j)), signers_positive=int((g['sum'] > 0).sum()), signers=int(len(g)))
+                n_records=int(len(j)), signers_positive=int((g['sum'] > EPS).sum()), signers=int(len(g)))
 
 # ---------------------------------------------------------------- 1. РЖЯ: главная таблица (протокол П)
 def a1(dataset):
@@ -257,7 +264,7 @@ def pilot():
     # знак разности во всех шести парах (фолд × затравка) против обучения с нуля той же ступени
     def sign_rule(a, b):
         A = dfs[a].groupby(['fold', 'seed']).correct.mean(); B = dfs[b].groupby(['fold', 'seed']).correct.mean()
-        d = (A - B).dropna(); return dict(mean_of_pairs=float(d.mean() * 100), positive=int((d > 0).sum()), negative=int((d < 0).sum()), ties=int((d == 0).sum()), pairs=int(len(d)), all_same_sign=bool((d > 0).all() or (d < 0).all()))
+        d = (A - B).dropna(); return dict(mean_of_pairs=float(d.mean() * 100), positive=int((d > EPS).sum()), negative=int((d < -EPS).sum()), ties=int((d.abs() <= EPS).sum()), pairs=int(len(d)), all_same_sign=bool((d > EPS).all() or (d < -EPS).all()))
     for step in ('k1', 'k2', 'all'):
         for cond in list(dfs):
             if cond.startswith(f'pilot_{step}_') and 'scratch' not in cond and cond.endswith('_a1'):
@@ -276,7 +283,7 @@ def pilot():
     # верхняя граница точности: доля тестовых записей, чей класс есть в обучении фолда (metrics.json → seen_classes)
     bound = {}
     for r in runs('M9_7', 'pilot_all_sb_ft_a1').itertuples():
-        mj = EXP / r.path / 'metrics.json'
+        mj = RUNS / r.path / 'metrics.json'
         if mj.exists():
             t = json.load(open(mj))['test']['pilot']; bound[r.fold] = 100 * t['seen_classes']['n_clips'] / t['n_clips']
     res['upper_bound_seen_classes'] = bound
@@ -307,7 +314,7 @@ def loso():
         a = dfA[dfA.fold != 'other'].groupby(['signer', 'seed']).correct.mean().groupby('signer').mean()
         b = dfB[dfB.fold != 'other'].groupby(['signer', 'seed']).correct.mean().groupby('signer').mean()
         d = (a - b).dropna().values; idx = RNG.integers(0, len(d), size=(NB_LOSO, len(d))); bs = d[idx].mean(1); q = (100 - level) / 2
-        return dict(delta=100 * d.mean(), ci=[100 * np.percentile(bs, q), 100 * np.percentile(bs, 100 - q)], positive=int((d > 0).sum()), signers=int(len(d)), level=level)
+        return dict(delta=100 * d.mean(), ci=[100 * np.percentile(bs, q), 100 * np.percentile(bs, 100 - q)], positive=int((d > EPS).sum()), signers=int(len(d)), level=level)
     for k, df in dfs.items():
         if df is None: continue
         m1 = macro10(df); m5 = macro10(df, 'top5'); p, r, f = per_class_prf(df[df.fold != 'other'])
@@ -320,7 +327,7 @@ def loso():
             return dict(macro=100 * ps.mean(), n_signers=int(len(ps)), per_signer=(100 * ps).round(1).to_dict())
         res[k] = dict(top1_macro=m1['macro'], ci=m1['ci'], top1_micro=m1['micro'], top5_macro=m5['macro'], top5_ci=m5['ci'], top5_micro=m5['micro'],
                       per_signer=m1['per_signer'], precision=p, recall=r, f1=f, words=group_macro(words), fingerspelling=group_macro(fs),
-                      n_test=int(len(df[df.fold != 'other']) / df.seed.nunique()), n_classes_head=int(len(json.load(open(EXP / conds[k][0] / conds[k][1] / 'labels.json'))['uzsl'])) if (EXP / conds[k][0] / conds[k][1] / 'labels.json').exists() else None)
+                      n_test=int(len(df[df.fold != 'other']) / df.seed.nunique()), n_classes_head=int(len(json.load(open(RUNS / conds[k][0] / conds[k][1] / 'labels.json'))['uzsl'])) if (RUNS / conds[k][0] / conds[k][1] / 'labels.json').exists() else None)
         print(f'LOSO {k:7s} top1 {m1["macro"]:.1f} [{m1["ci"][0]:.1f}; {m1["ci"][1]:.1f}] micro {m1["micro"]:.1f} top5 {m5["macro"]:.1f} P {p:.1f} R {r:.1f} F1 {f:.1f} words {res[k]["words"]["macro"]:.1f} ({res[k]["words"]["n_signers"]}) fs {res[k]["fingerspelling"]["macro"]:.1f} ({res[k]["fingerspelling"]["n_signers"]})')
     pairs = [('step1', 'B1'), ('A', 'B'), ('A', 'step1'), ('step1', 'SLGCN'), ('modelV', 'step1'), ('SLGCN', 'B1')]
     for x, y in pairs:
@@ -334,7 +341,8 @@ def loso():
         d = paired10(a[a.signer.isin(keep)], b[b.signer.isin(keep)]); res['pairs'][f'step1 − B1 ({grp})'] = {'95': d}
         print(f'  Δ LOSO step1 − B1 {grp}: {d["delta"]:+.2f} [{d["ci"][0]:+.2f}; {d["ci"][1]:+.2f}] +{d["positive"]}/{d["signers"]}')
     # путаницы: слова топ-15, буквы матрица (латиница)
-    df = dfs['step1']; wrong = df[df.correct == 0].groupby(['true', 'pred1']).size().sort_values(ascending=False)
+    df = dfs['step1']; df = df[df.fold != 'other']   # фолд other вне всех чисел (к3 0085)
+    wrong = df[df.correct == 0].groupby(['true', 'pred1']).size().sort_values(ascending=False)
     res['top_confusions_step1'] = [(names[t], names[p], round(n / df.seed.nunique(), 2)) for (t, p), n in wrong.head(20).items()]
     res['per_class_step1'] = per_class_table(df[df.fold != 'other'], names)
     lat = [i for i, c in enumerate(names) if is_letter(c) and re.fullmatch(r"harf:[a-z']+", c)]
@@ -384,7 +392,7 @@ def m12_asl():
         out = {}
         for level in (95, 99):
             idx = RNG.integers(0, len(d), size=(NB_LOSO, len(d))); bs = d[idx].mean(1); q = (100 - level) / 2
-            out[str(level)] = dict(delta=100 * d.mean(), ci=[100 * np.percentile(bs, q), 100 * np.percentile(bs, 100 - q)], positive=int((d > 0).sum()), signers=int(len(d)))
+            out[str(level)] = dict(delta=100 * d.mean(), ci=[100 * np.percentile(bs, q), 100 * np.percentile(bs, 100 - q)], positive=int((d > EPS).sum()), signers=int(len(d)))
         res['M11-B asl-signs'] = dict(A1_macro=m1, no_tokens_macro=m0, A1_pooled=metrics(aa)['top1'], no_tokens_pooled=metrics(nt)['top1'], n_signers=int(aa.signer.nunique()), n_records=int(len(aa) / aa.seed.nunique()), n_classes=int(aa.true.nunique()), delta_no_tokens_minus_A1=out)
         print(f"M11-B asl: A1 macro {m1:.2f} (pooled {metrics(aa)['top1']:.2f}), no tokens {m0:.2f}; Δ {out['99']['delta']:+.2f} [{out['99']['ci'][0]:+.2f}; {out['99']['ci'][1]:+.2f}] (99%) signers {len(d)}")
     NUM['m12_asl'] = res
@@ -396,11 +404,11 @@ def external():
         for model in ('step1', 'modelV', 'A', 'B'):
             df = load_condition(f'EXT_{src}', model)
             if df is None: continue
-            head = set(json.load(open(EXP / f'EXT_{src}' / model / 'labels.json'))['uzsl'])
+            head = set(json.load(open(RUNS / f'EXT_{src}' / model / 'labels.json'))['uzsl'])
             names = classes('uzsl')
             inhead = df[df.true.map(lambda i: names[i] in head)]
             if src == 'IMO':  # главная выборка — точное сопоставление метки словаря с классом корпуса (правило eval_external.py); нечёткие — справочно
-                exact = set(pd.read_csv(EXP / 'docs' / 'imo_norm_method.csv').query("norm_method == 'exact'").record_id)
+                exact = set(records('uzsl').query("n02_label_match == 'exact'").record_id) if REL else set(pd.read_csv(EXP / 'docs' / 'imo_norm_method.csv').query("norm_method == 'exact'").record_id)
                 res[f'{src}/{model} (with fuzzy)'] = dict(n_in_head=int(len(inhead)), n_words=int(inhead.true.nunique()), top1=100 * inhead.correct.mean(), top5=100 * inhead.top5.mean())
                 inhead = inhead[inhead.record_id.isin(exact)]
             def boot_records(d, col):
@@ -416,7 +424,7 @@ def external():
         # парная разность А − Б на полной голове (по записям / по словам)
         A = load_condition(f'EXT_{src}', 'A'); B = load_condition(f'EXT_{src}', 'B')
         if A is not None and B is not None:
-            headAB = set(json.load(open(EXP / f'EXT_{src}' / 'A' / 'labels.json'))['uzsl']); names = classes('uzsl')
+            headAB = set(json.load(open(RUNS / f'EXT_{src}' / 'A' / 'labels.json'))['uzsl']); names = classes('uzsl')
             j = A.set_index('rec').correct.to_frame('a').join(B.set_index('rec').correct.to_frame('b'), how='inner'); j['true'] = A.set_index('rec').true
             j = j[j.true.map(lambda i: names[i] in headAB)]
             if src == 'IMO':
@@ -428,7 +436,7 @@ def external():
             print(f'  EXT {src} A − B: {100*d.mean():+.1f} [{100*np.percentile(bs,2.5):+.1f}; {100*np.percentile(bs,97.5):+.1f}]')
         V = load_condition(f'EXT_{src}', 'modelV'); S = load_condition(f'EXT_{src}', 'step1')
         if V is not None and S is not None:
-            head = set(json.load(open(EXP / f'EXT_{src}' / 'step1' / 'labels.json'))['uzsl']); names = classes('uzsl')
+            head = set(json.load(open(RUNS / f'EXT_{src}' / 'step1' / 'labels.json'))['uzsl']); names = classes('uzsl')
             j = V.set_index('rec').correct.to_frame('v').join(S.set_index('rec').correct.to_frame('s'), how='inner'); j['true'] = V.set_index('rec').true
             j = j[j.true.map(lambda i: names[i] in head)]
             if src == 'IMO': j = j[V.set_index('rec').record_id.reindex(j.index).isin(exact)]
@@ -469,7 +477,7 @@ def fewshot():
 
 # ---------------------------------------------------------------- 8. Проверка меток, стоимость, QC
 def label_review():
-    df = pd.read_csv(EXP / 'docs' / 'label_review_pairs.csv')
+    df = pd.read_csv(DOCS / 'label_review_pairs.csv')
     ref = df[df.has_reference_v1 == 1]
     res = dict(n_total=int(len(df)), n_with_reference=int(len(ref)), same=int((ref.verdict == 'same').sum()), different=int((ref.verdict == 'different').sum()), unsure=int((ref.verdict == 'unsure').sum()))
     v = (ref.verdict == 'same').values; sig = ref.signer.values; uniq = np.unique(sig)
@@ -492,7 +500,7 @@ def label_review():
         m = pd.crosstab(a, b); n = m.values.sum(); po = np.trace(m.reindex(index=m.columns, columns=m.columns, fill_value=0).values) / n
         pe = sum(m.sum(axis=1).reindex(m.columns, fill_value=0).values * m.sum(axis=0).values) / n ** 2
         return dict(n=int(n), agreement=100 * po, kappa=float((po - pe) / (1 - pe)) if pe < 1 else float('nan'))
-    r2p = EXP / 'docs' / 'label_review_pairs_r2.csv'
+    r2p = DOCS / 'label_review_pairs_r2.csv'
     if r2p.exists():
         r2 = pd.read_csv(r2p); both = df.merge(r2, on='record_id', suffixes=('_r1', '_r2'))
         ref2 = r2[r2.has_reference_v1 == 1]
@@ -500,24 +508,24 @@ def label_review():
                         agreement_all=kappa(both.verdict_r1, both.verdict_r2), agreement_reference=kappa(both[both.has_reference_v1_r1 == 1].verdict_r1, both[both.has_reference_v1_r1 == 1].verdict_r2))
         print('labels R2', res['r2'])
     for tag, fn in (('r1_v3', 'label_review_pairs_r1_v3.csv'), ('r2_v3', 'label_review_pairs_r2_v3.csv')):
-        pth = EXP / 'docs' / fn
+        pth = DOCS / fn
         if pth.exists():
             d = pd.read_csv(pth); res[tag] = acc_ci(d[d.has_reference_v1 == 1] if 'has_reference_v1' in d else d); print('labels', tag, res[tag])
     NUM['label_review'] = res
 def cost():
     res = {}
-    m8 = json.load(open(EXP / 'cost' / 'm8_cost.json'))['models']; res['m8'] = {k: dict(params_inference_m=v.get('params_inference_m'), gflops=v['cost']['gflops_per_window'], cpu_ms=v['cost']['cpu_latency_ms_median'], T=v['cost']['T']) for k, v in m8.items()}
+    m8 = json.load(open(RUNS / 'cost' / 'm8_cost.json'))['models']; res['m8'] = {k: dict(params_inference_m=v.get('params_inference_m'), gflops=v['cost']['gflops_per_window'], cpu_ms=v['cost']['cpu_latency_ms_median'], T=v['cost']['T']) for k, v in m8.items()}
     for f in ('m11_cost', 'm11_g2_cost', 'm11_g3_cost'):
-        res[f] = json.load(open(EXP / 'cost' / f'{f}.json'))
-    res['tflite'] = pd.read_csv(EXP / 'cost' / 'm11b_tflite.csv').to_dict('records')
-    res['onnx_sizes'] = pd.read_csv(EXP / 'cost' / 'onnx_sizes.csv').to_dict('records')
-    if (EXP / 'cost' / 'onnx_runtime.csv').exists(): res['onnx_runtime'] = pd.read_csv(EXP / 'cost' / 'onnx_runtime.csv').to_dict('records')
+        res[f] = json.load(open(RUNS / 'cost' / f'{f}.json'))
+    res['tflite'] = pd.read_csv(RUNS / 'cost' / 'm11b_tflite.csv').to_dict('records')
+    res['onnx_sizes'] = pd.read_csv(RUNS / 'cost' / 'onnx_sizes.csv').to_dict('records')
+    if (RUNS / 'cost' / 'onnx_runtime.csv').exists(): res['onnx_runtime'] = pd.read_csv(RUNS / 'cost' / 'onnx_runtime.csv').to_dict('records')
     NUM['cost'] = res
 def qc():
     res = {}
     for f in ('slovo_qc_summary', 'bukva_qc_summary', 'uzsign_pilot_qc_summary', 'imo_ishora_qc_summary'):
-        res[f] = json.load(open(EXP / 'qc' / f'{f}.json'))
-    cp = pd.read_csv(EXP / 'qc' / 'uzsl_corpus_present.csv.gz')
+        res[f] = json.load(open(RUNS / 'qc' / f'{f}.json'))
+    cp = pd.read_csv(RUNS / 'qc' / 'uzsl_corpus_present.csv.gz')
     res['uzsl_corpus_present_columns'] = list(cp.columns); res['uzsl_corpus_present_summary'] = cp.describe().round(4).to_dict()
     NUM['qc'] = res
 
