@@ -3,7 +3,8 @@
 private_patterns.txt — по одному регулярному выражению в строке (имена участников, ведущих, каналов);
 держать только на лабораторном ПК. Совпадения с частными шаблонами печатаются меткой, без текста.
 Код выхода 0 — чисто, 1 — есть находки (коммит, путь, причина).
-ред. 2 (16.12, по 0119 к2): .gz распаковывается и читается; фолд other; e-mail и подписи ИИ в метаданных коммитов."""
+ред. 2 (16.12, по 0119 к2): .gz распаковывается и читается; фолд other; e-mail и подписи ИИ в метаданных коммитов.
+ред. 3 (16.12, по 0084 к3): упоминание imo-ishora.uz разрешено, находка — только ссылка с путём (id/URL видео N02)."""
 import gzip, re, subprocess, sys
 repo = sys.argv[1]
 priv = [re.compile(l.strip(), re.I) for l in open(sys.argv[2], encoding='utf-8') if l.strip()] if len(sys.argv) > 2 else []
@@ -13,7 +14,7 @@ REVIEW_EXT = re.compile(r'\.(png|jpe?g|gif|bmp|webp|pdf)$', re.I)  # кадры 
 OTHER = re.compile(r'(^|/)other(/|__|\.|$)', re.I)                  # фолд other (S06, S10) не публикуется
 PATTERNS = {
     'Logos': re.compile(r'logos', re.I),
-    'imo-ishora': re.compile(r'imo[-_ ]?ishora', re.I),
+    'ссылка на страницу imo-ishora (id/URL видео N02)': re.compile(r'imo[-_ ]?ishora\.uz/\S+', re.I),  # упоминание сайта разрешено (автор 16.12, 0084)
     'видео-ссылка': re.compile(r'youtu\.be/|youtube\.com/|t\.me/|instagram\.com/|tiktok\.com/|vk\.com/video', re.I),
     'личный путь': re.compile(r'/home/(?!runner|user\b)[a-z][\w.-]+|/Users/\w+|C:\\\\Users\\\\\w+', re.I),
     'e-mail': re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}', re.I),
