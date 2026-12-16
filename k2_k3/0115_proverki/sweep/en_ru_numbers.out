@@ -1,0 +1,7 @@
+строк EN 24 RU 24
+--- строка 4: только EN {'6': 1} | только RU {}
+    EN: - Pre-registered: a port of a Kaggle-winning model beats our encoder by 6 points.
+    RU: - Предрегистрация: перенос решения-победителя Kaggle точнее нашего кодировщика.
+--- строка 10: только EN {'6.6': 1} | только RU {'6': 2}
+    EN: **The model of Sohn.** The winning solution of the Google Isolated Sign Language Recognition competition on Ka
+    RU: **Модель Sohn.** Решение-победитель соревнования Google Isolated Sign Language Recognition на Kaggle [@2023_ka

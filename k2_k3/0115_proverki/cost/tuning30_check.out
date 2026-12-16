@@ -1,0 +1,11 @@
+8603d29:16: …A1 — серии M3–M7 (абляции по валидации, ≈ 30 условий — **больше 8; оговорка в угрозы**: A1 подбиралась на Slovo протокола П до турнира). Sohn — 0 проб (рецепт ноутбука 1:1). U
+8603d29:81: …- A1 подбиралась на Slovo протокола П (M3–M7) больше, чем 8 проб — преимущество «домашнего поля».
+M3–M5, условий Slovo: {'M3': 15, 'M4': 9, 'M5': 5} всего 29
+('M1', 'slovo_a0'): затравка 0, фолдов 5, тест (по записям) 69.0 %, n_test 6874; среднее best_val 67.9 %
+('M3', 'slovo_a_ema'): затравка 0, фолдов 5, тест (по записям) 70.7 %, n_test 6874; среднее best_val 69.7 %
+mpk_tables.md: slovo_a_ema 70.7, Δ +1.7 — то есть по тесту, не по валидации
+M7 Slovo (прогонов, split): {'slovo_a_dominant2': (5, 'splits/slovo_p5.json'), 'slovo_a_dvizh': (10, 'splits/slovo_p5.json'), 'slovo_a_ema': (10, 'splits/slovo_p5.json'), 'slovo_d256_n6': (5, 'splits/slovo_p5.json'), 'slovo_d384_n8': (5, 'splits/slovo_p5.json'), 'slovo_e1tr_e1rec': (15, 'splits/slovo_p5.json')}
+runs/M3/slovo_a_ema/fold1/seed0 split sha256 = текущему: True 7119036a0f078e21
+runs/M7/slovo_a_ema/fold1/seed1 split sha256 = текущему: True 7119036a0f078e21
+runs/M7/bukva_a_ema/fold1/seed0 split sha256 = текущему bukva_p5: True 8cd082c7d3d72a60 | абляций Bukva в M7: 9
+турнир, Slovo тест: 6874 записей, 188 исполнителей

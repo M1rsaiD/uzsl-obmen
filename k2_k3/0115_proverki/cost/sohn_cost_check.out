@@ -1,0 +1,13 @@
+torch 2.14.1+cu132 threads 24
+slovo: записей 20400, медиана 47 (p50 m13_build 47); тест (объединение 5 фолдов, найдено 6874 из 6874): медиана 46
+bukva: записей 3757, медиана 47 (p50 m13_build 47); тест (объединение 5 фолдов, найдено 3757 из 3757): медиана 47
+uzsl: записей 3418, медиана 61 (p50 m13_build 61); тест (объединение 11 фолдов, найдено 3418 из 3418): медиана 61
+Slovo T=32: GFLOPs 0.112662, парам. 2.119175 млн
+Slovo T=47: GFLOPs 0.166184, парам. 2.119175 млн  = turnir_cost.json (0.166184, 2.119175)
+Slovo T=61: GFLOPs 0.216761, парам. 2.119175 млн
+Bukva T=47: GFLOPs 0.165440, парам. 1.746495 млн  = turnir_cost.json (0.165440, 1.746495)
+UzSL T=47: GFLOPs 0.165939, парам. 1.996360 млн
+UzSL T=61: GFLOPs 0.216516, парам. 1.996360 млн  = turnir_cost.json (0.216516, 1.996360)
+git HEAD force {'when': '2026-11-05 06:02:13', 'commit': '32bd74c', 'force': True, 'load_avg_1min': 4.0146484375, 'torch_threads': 24, 'cpu': 'i9-14900KF'} {'Slovo/Sohn(T47)': 1.832, 'Bukva/Sohn(T47)': 1.871, 'UzSL/Sohn(T61)': 1.793}
+turnir_cost.json {'when': '2026-12-05 09:00:32', 'commit': '64983fb', 'force': False, 'load_avg_1min': 0.09228515625, 'torch_threads': 24, 'cpu': 'i9-14900KF'} {'Slovo/Sohn(T47)': 3.159, 'Slovo/Sohn/shared(T32)': 1.307, 'Bukva/Sohn(T47)': 3.164, 'Bukva/Sohn/shared(T32)': 1.268, 'UzSL/Sohn(T61)': 1.567, 'UzSL/Sohn/shared(T32)': 1.317}
+force рабочий {'when': '2026-12-05 09:10:00', 'commit': 'f7d3856', 'force': True, 'load_avg_1min': 0.869140625, 'torch_threads': 24, 'cpu': 'i9-14900KF'} {'Slovo/Sohn(T47)': 3.137, 'Slovo/Sohn/shared(T32)': 3.067, 'Bukva/Sohn(T47)': 1.45, 'Bukva/Sohn/shared(T32)': 1.366, 'UzSL/Sohn(T61)': 1.603, 'UzSL/Sohn/shared(T32)': 1.367}

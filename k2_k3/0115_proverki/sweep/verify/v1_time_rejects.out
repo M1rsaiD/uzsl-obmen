@@ -1,0 +1,87 @@
+== A. Время: заморозка, правило остановки, таблицы M13, выгрузка
+TURNIR_FREEZE mtime 2026-12-04 12:15:21 | 1-я строка: 64983fb3f374
+коммит 64983fb: 2026-12-04 12:11:42 +0500 TURNIR_prereg: заморозка, ред. 4 — стенд 03715eb (толпа Sohn = S
+блоб предрега в 64983fb: 8603d29
+turnir_e1_chain.log:890 [2026-11-23 09:51:43] правило остановки: **Δ = +3.50 п. п., 99 % ДИ [+0.06; +6.32]** — **ветка UzSohn продолжается**
+turnir_e2_chain.log:5 [2026-11-23 09:51:58] правило остановки: ветка UzSohn продолжается; жду runs/TURNIR_E2_OK (не дольше 12 ч после UzSohn_M13.done)
+stoprule.md mtime 2026-12-04 12:25:26 (перезаписан цепочкой; первый расчёт — строка журнала выше)
+  stoprule.md: Наша реализация Sohn (M13, Э0 не пройден; родной, перенос; затравки [42, 43, 44, 45, 46]) − SL-GCN (M12 LOSO, общий, перенос; затравки [0, 1, 2]),
+  stoprule.md: macro по 10 исполнителям, 3418 общих записей теста, 99 % ДИ, бутстреп 20000.
+  stoprule.md: **Δ = +3.50 п. п., 99 % ДИ [+0.06; +6.32]** — **ветка UzSohn продолжается**
+  stoprule.md: Устойчивость (справочно, 0078 п. 3; решение не меняет): +2.71 к точности нашей реализации Sohn → Δ = +6.21 [+2.77; +9.03].
+reports/M13_report.md mtime 2026-11-22 04:50:36 | строк с «− Sohn»: 4
+reports/m13_tables.md mtime 2026-11-23 09:50:50 | строк с «− Sohn»: 8
+reports/M13_report_auto.md mtime 2026-11-23 09:50:50 | строк с «− Sohn»: 6
+preds/*.npz: 1661; самый ранний 2026-11-05 00:59:03, самый поздний 2026-12-05 09:35:41; до заморозки: 1654
+preds/**/metrics.json с top1_stand: 45 из 45; до заморозки изменены: 39
+8603d29:581 - **Правило** (2 с доказательствами: к2 — 0159 разд. 5, 0161 разд. 3; к1 0152 разд. 4 — `m13_filtr_k1.sh` + ответ к2 0171 по
+8603d29:583 журнале M13 не открывают и не цитируют; к2 следит за M13 только фильтром (`grep -E '!!!|===' runs/m13_chain.log`) и по числу
+8603d29:584 `metrics.json`. Исключение — правило остановки (П15). Файлы — в опись заморозки с временем создания (П23).
+8603d29:585 - **Тот же запрет — на другие файлы с тестом до заморозки** (проверка ред. 3): `runs/TURNIR/export.log` (`export` печатает top-1
+
+== B. Отбракованные прогоны (export_failed.tsv: до правки В3 и сейчас)
+turnir_e1_chain.log: первая строка со временем :1 [2026-11-05 09:05:16] === Э1: жду runs/TURNIR_E1_GO, runs/M13.done (или UzSohn.done), неактивности m13-sohn и 
+предрег 4dcd4bb: 2026-11-05 01:39:20 +0500
+до правки: строк 31, корпус 23
+  A1         ВНЕ раннера турнира    loso1b/B1/S11/seed1 | commit {"osnovnay | metrics.json 2026-10-28 17:00:55
+  A1         runs/TURNIR/train      TURNIR/train/UzSL/A1/native/transfer/S11/seed4 | commit {"osnovnay | metrics.json 2026-11-14 03:25:56
+  A1         runs/TURNIR/train      TURNIR/train/UzSL/A1/native/transfer/S01/seed4 | commit {"osnovnay | metrics.json 2026-11-14 03:35:40
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/transfer/S01/seed3 | commit {"osnovnay | metrics.json 2026-11-14 05:57:41
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S02/seed3 | commit {"osnovnay | metrics.json 2026-11-16 11:14:58
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S03/seed0 | commit {"osnovnay | metrics.json 2026-11-16 11:19:19
+  SL-GCN     runs/TURNIR/train      TURNIR/train/UzSL/SL-GCN/shared/transfer/S01/seed4 | commit {"osnovnay | metrics.json 2026-11-14 08:44:12
+  A1         ВНЕ раннера турнира    loso1b/B1/S11/seed1 | commit {"osnovnay | metrics.json 2026-10-28 17:00:55
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S01/seed0 | commit {"osnovnay | metrics.json 2026-11-17 15:58:26
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed1 | commit {"osnovnay | metrics.json 2026-11-17 19:33:52
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed2 | commit {"osnovnay | metrics.json 2026-11-17 19:54:33
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/scratch/S11/seed0 | commit {"osnovnay | metrics.json 2026-11-18 08:15:15
+  A1         runs/TURNIR/train      TURNIR/train/UzSL/A1/native/transfer/S11/seed4 | commit {"osnovnay | metrics.json 2026-11-14 03:25:56
+  A1         runs/TURNIR/train      TURNIR/train/UzSL/A1/native/transfer/S01/seed4 | commit {"osnovnay | metrics.json 2026-11-14 03:35:40
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/transfer/S01/seed3 | commit {"osnovnay | metrics.json 2026-11-14 05:57:41
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S02/seed3 | commit {"osnovnay | metrics.json 2026-11-16 11:14:58
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S03/seed0 | commit {"osnovnay | metrics.json 2026-11-16 11:19:19
+  SL-GCN     runs/TURNIR/train      TURNIR/train/UzSL/SL-GCN/shared/transfer/S01/seed4 | commit {"osnovnay | metrics.json 2026-11-14 08:44:12
+  A1         ВНЕ раннера турнира    loso1b/B1/S11/seed1 | commit {"osnovnay | metrics.json 2026-10-28 17:00:55
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S01/seed0 | commit {"osnovnay | metrics.json 2026-11-17 15:58:26
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed1 | commit {"osnovnay | metrics.json 2026-11-17 19:33:52
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed2 | commit {"osnovnay | metrics.json 2026-11-17 19:54:33
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/scratch/S11/seed0 | commit {"osnovnay | metrics.json 2026-11-18 08:15:15
+сейчас: строк 12, корпус 4
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S02/seed3 | commit {"osnovnay | metrics.json 2026-11-16 11:14:58
+  ST-GCN     runs/TURNIR/train      TURNIR/train/UzSL/ST-GCN/shared/transfer/S03/seed0 | commit {"osnovnay | metrics.json 2026-11-16 11:19:19
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed1 | commit {"osnovnay | metrics.json 2026-11-17 19:33:52
+  MPK_large  runs/TURNIR/train      TURNIR/train/UzSL/MPK_large/native/scratch/S03/seed2 | commit {"osnovnay | metrics.json 2026-11-17 19:54:33
+
+== C. manifest 0114: прогоны, обученные до предрега турнира (коммит обучения раньше 4dcd4bb 05.11)
+  ('Bukva', 'A1', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Bukva', 'A2', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Bukva', 'E1', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Bukva', 'MPK_large', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Bukva', 'SL-GCN', 'shared', 'scratch'): обучено до предрега 5, после 20
+  ('Bukva', 'ST-GCN', 'shared', 'scratch'): обучено до предрега 5, после 20
+  ('Slovo', 'A1', 'native', 'scratch'): обучено до предрега 10, после 15
+  ('Slovo', 'A2', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Slovo', 'E1', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Slovo', 'E1', 'shared', 'scratch'): обучено до предрега 15, после 10
+  ('Slovo', 'MPK_large', 'native', 'scratch'): обучено до предрега 15, после 10
+  ('Slovo', 'SL-GCN', 'shared', 'scratch'): обучено до предрега 5, после 20
+  ('Slovo', 'ST-GCN', 'shared', 'scratch'): обучено до предрега 5, после 20
+  ('UzSL', 'A1', 'native', 'scratch'): обучено до предрега 33, после 22
+  ('UzSL', 'A1', 'native', 'transfer'): обучено до предрега 33, после 22
+  ('UzSL', 'SL-GCN', 'shared', 'transfer'): обучено до предрега 32, после 23
+  коммиты без даты: ['b4d2452 (по времени)', '4fbb9a9 (по времени)', '066a1aa (по времени)', 'c2ef319 (по времени)', '744c7b2 (по времени)', 'блобы G3 0e6bab64', '1eac773 (по времени)', 'd975121 (по времени)', 'f6a8e52 (по времени)', 'c9906d7 (по времени)', 'fd78309 (по времени)', '15ba87d dirty']
+
+== D. Код допуска: какие прогоны проходят сверку воспроизводимости (turnir_eval.export_cell)
+turnir_eval.py:308 kind = "m13"  # единый вывод probs.npz + predictions.csv: M13/UzSohn и наши прогоны их кодом (turnir_their.py)
+turnir_eval.py:310 kind = c["kind"]
+turnir_eval.py:311 if kind == "run":
+turnir_eval.py:319 if not data_ok(d):  # другой кэш/разбиение, чем сейчас — затравка не допускается и обучается заново
+turnir_eval.py:331 src = m10_cache.one(d.resolve(), OUT / "m10cache")
+turnir_eval.py:332 except AssertionError as e:  # вывод на HEAD не воспроизвёл top-1 прогона — файл не пишется, прогон не допускается
+turnir_eval.py:346 elif kind in ("samslr", "stgcn"):
+turnir_eval.py:351 pk = d / "work_dir_test/test_result.pkl" if kind == "stgcn" else \
+turnir_eval.py:361 elif kind == "m13":  # порт Sohn (M13/UzSohn): probs.npz (ids, probs float16, classes) + predictions.csv
+turnir_eval.py:368 if c["model"] == "Sohn" and c["recipe"] == "shared" and not (seed.isdigit() and (d / "metrics.json").is_file() and data_ok(d)):
+m10_cache.py:27 def within_tol(acc: float, ref: float, n: int) -> bool:
+m10_cache.py:31 return abs(round(acc * n) - round(ref * n)) <= max(2, 0.005 * n)
+m10_cache.py:68 assert ref is None or within_tol(acc, ref, int(te.sum())), (acc, ref)

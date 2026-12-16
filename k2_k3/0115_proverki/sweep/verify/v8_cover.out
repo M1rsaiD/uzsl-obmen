@@ -1,0 +1,12 @@
+Sohn       native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+Sohn       shared  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+A1         native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+A1         shared  Slovo/scrat: — | Bukva/scrat: — | UzSL/scrat: — | UzSL/trans: —
+A2         native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+A2         shared  Slovo/scrat: — | Bukva/scrat: — | UzSL/scrat: — | UzSL/trans: —
+MPK_large  native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5(kmin 3) | UzSL/trans: 5
+MPK_large  shared  Slovo/scrat: — | Bukva/scrat: — | UzSL/scrat: — | UzSL/trans: —
+SL-GCN     native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+SL-GCN     shared  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+ST-GCN     native  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5
+ST-GCN     shared  Slovo/scrat: 5 | Bukva/scrat: 5 | UzSL/scrat: 5 | UzSL/trans: 5(kmin 4)

@@ -1,0 +1,57 @@
+=== (в) рецепт на фолде корпуса
+C0 CFG одинаков в HEAD, 6343f1c, a516167: True | CFG: {'max_len': 384, 'replicas': 8, 'lr': 0.004, 'weight_decay': 0.1, 'lr_min': 1e-06, 'epoch': 300, 'warmup': 0, 'batch_size': 512, 'awp': True, 'awp_lambda': 0.2, 'awp_start_epoch': 15, 'dropout_start_epoch': 15, 'decay_type': 'cosine', 'dim': 192, 'label_smoothing': 0.1, 'shuffle': 32768, 'seeds': (42, 43, 44, 45, 46)}
+C1 uzsl_pre: прогонов 55, фолдов 11 (['11-й фолд', 'S01', 'S02', 'S03', 'S04', 'S05', 'S07', 'S08', 'S09', 'S11', 'S12']), затравки [42, 43, 44, 45, 46]
+   mode: ['"all"']
+   select: ['"last"']
+   epochs: ['300']
+   n_val: ['0']
+   stop_epoch: ['null']
+   limit_train: ['0']
+   ema: ['null']
+   balanced: ['null']
+   variant: ['[]']
+   input: ['[]']
+   inner_val: ['null']
+   git_osnovnaya_model: ['{"commit": "6343f1cad508c314e352da206e0e50c2f64f543d", "dirty": false}']
+   device: ['"NVIDIA GeForce RTX 5080"']
+   save_from_epoch: ['null']
+   flags: ['{"attn_pool": false, "aux_shape": false, "cos_head": false, "hand_cross": false, "hand_gcn": false, "ms_conv": false, "parts": false, "pose": false}']
+   cfg == sohn.CFG: 55 / 55
+   n_train 2323–3404; steps_per_epoch [4, 5, 6]; steps [1200, 1500, 1800]; steps_run == steps: True; awp_start [60, 75, 90]; late_dropout_start [60, 75, 90]
+   по фолдам (n_train, n_test, steps): {'11-й фолд': {(3404, 14, 1800)}, 'S01': {(3036, 382, 1500)}, 'S02': {(2323, 1095, 1200)}, 'S03': {(2828, 590, 1500)}, 'S04': {(3293, 125, 1800)}, 'S05': {(3235, 183, 1800)}, 'S07': {(2770, 648, 1500)}, 'S08': {(3347, 71, 1800)}, 'S09': {(3344, 74, 1800)}, 'S11': {(3300, 118, 1800)}, 'S12': {(3300, 118, 1800)}}
+   n_train 10 фолдов macro: 2323–3347
+   init: из sb/all/seed<та же затравка>/best.pt — True; loaded [91]
+   log.csv: строк [300], эпохи [(1, 300)], последний шаг = steps True, lr эп.1 0.00399992–0.00399994, lr эп.300 1.003e-06–1.007e-06, val пусто True
+   predictions.csv == predictions_last.csv: 55/55; best.pt нет: 55/55
+C1 uzsl_scratch: прогонов 55, фолдов 11 (['11-й фолд', 'S01', 'S02', 'S03', 'S04', 'S05', 'S07', 'S08', 'S09', 'S11', 'S12']), затравки [42, 43, 44, 45, 46]
+   mode: ['"all"']
+   select: ['"last"']
+   epochs: ['300']
+   n_val: ['0']
+   stop_epoch: ['null']
+   limit_train: ['0']
+   ema: ['null']
+   balanced: ['null']
+   variant: ['[]']
+   input: ['[]']
+   inner_val: ['null']
+   git_osnovnaya_model: ['{"commit": "6343f1cad508c314e352da206e0e50c2f64f543d", "dirty": false}']
+   device: ['"NVIDIA GeForce RTX 5080"']
+   save_from_epoch: ['null']
+   flags: ['{"attn_pool": false, "aux_shape": false, "cos_head": false, "hand_cross": false, "hand_gcn": false, "ms_conv": false, "parts": false, "pose": false}']
+   cfg == sohn.CFG: 55 / 55
+   n_train 2323–3404; steps_per_epoch [4, 5, 6]; steps [1200, 1500, 1800]; steps_run == steps: True; awp_start [60, 75, 90]; late_dropout_start [60, 75, 90]
+   по фолдам (n_train, n_test, steps): {'11-й фолд': {(3404, 14, 1800)}, 'S01': {(3036, 382, 1500)}, 'S02': {(2323, 1095, 1200)}, 'S03': {(2828, 590, 1500)}, 'S04': {(3293, 125, 1800)}, 'S05': {(3235, 183, 1800)}, 'S07': {(2770, 648, 1500)}, 'S08': {(3347, 71, 1800)}, 'S09': {(3344, 74, 1800)}, 'S11': {(3300, 118, 1800)}, 'S12': {(3300, 118, 1800)}}
+   n_train 10 фолдов macro: 2323–3347
+   init: ['null']
+   log.csv: строк [300], эпохи [(1, 300)], последний шаг = steps True, lr эп.1 0.00399992–0.00399994, lr эп.300 1.003e-06–1.007e-06, val пусто True
+   predictions.csv == predictions_last.csv: 55/55; best.pt нет: 55/55
+C2 sb/all seed42–46: [(42, 23560, 597, 1034, 13800, 13800, 'best_val_loss', 296, '{"commit": "a516167f9a272eaa7504f1b5fc330b616c1ec86c", "dirty": false}', True), (43, 23560, 597, 1034, 13800, 13800, 'best_val_loss', 300, '{"commit": "a516167f9a272eaa7504f1b5fc330b616c1ec86c", "dirty": false}', True), (44, 23560, 597, 1034, 13800, 13800, 'best_val_loss', 298, '{"commit": "a516167f9a272eaa7504f1b5fc330b616c1ec86c", "dirty": false}', True), (45, 23560, 597, 1034, 13800, 13800, 'best_val_loss', 280, '{"commit": "6343f1cad508c314e352da206e0e50c2f64f543d", "dirty": false}', True), (46, 23560, 597, 1034, 13800, 13800, 'best_val_loss', 274, '{"commit": "6343f1cad508c314e352da206e0e50c2f64f543d", "dirty": false}', True)]
+C3 slovo: прогонов 25, select ['best_val_loss'], best_epoch 258–300, n_classes [1001], steps [10500, 10800], n_val 496–697
+C3 bukva: прогонов 25, select ['best_val_loss'], best_epoch 267–299, n_classes [33], steps [1500], n_val 248–325
+C4 asl_e0: [('pf1', 75713, 147, 44100, 12201, 83), ('pf2', 72968, 142, 42600, 11786, 83), ('pf3', 76618, 149, 44700, 12367, 83), ('pf4', 76733, 149, 44700, 12367, 83), ('pf5', 75876, 148, 44400, 12284, 83)]
+C5 ноутбук: train 70611, valid 23866, шагов/эпоху в выводе ['137'], 137 × 300 = 41100; все данные 94477 // 512 × 300 = 55200; × 400 = 73600; последняя эпоха в выводе 84
+C5 ячейка 19: ['verbose = 2 #0) silent 1) progress bar 2) one line per epoch', 'epoch = 300 #400', 'batch_size = 64 * replicas', 'snapshot_epochs = []', 'swa_epochs = [] #list(range(epoch//2,epoch+1))', 'fp16 = True', 'awp_start_epoch = 15', 'dropout_start_epoch = 15', "comment = f'islr-fp16-192-8-seed{seed}'"]
+C5 ячейка 18: [(18, "if fold != 'all':"), (28, 'steps_per_epoch = num_train//CFG.batch_size'), (87, "if fold != 'all':"), (88, 'callbacks.append(sv_loss)'), (102, "model.load_weights(f'{CFG.output_dir}/{CFG.comment}-fold{fold}-best.h5')"), (105, "if fold != 'all':"), (114, "if fold != 'all':")]
+C6 A1 корпус transfer: файлов 55, шаги 3802–5571, batch [128], примеров 0.49–0.71 млн, freeze_steps ['1059', '1078', '1080', '1094', '1095', '1114']
+C6 A1 корпус scratch: файлов 55, шаги 26609–38992, batch [128], примеров 3.41–4.99 млн, freeze_steps ['0']

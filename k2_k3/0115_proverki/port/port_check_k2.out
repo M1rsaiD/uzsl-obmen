@@ -1,0 +1,206 @@
+============================== (а) точка 17 и нормировка ==============================
+sohn.REF_POINT = 17; LOCAL[17] = 15; POINT_LANDMARKS[15] = 17; POINT_LANDMARKS[17] = 405; 17 в LIP: True
+m13_build.GIS2E0[15] = 92 (лицо Э0 = 75 + k: 75 + 17 = 92)
+  ноутбук ячейка 7, строка 1: ROWS_PER_FRAME = 543
+  ноутбук ячейка 7, строка 80: mean = tf_nan_mean(tf.gather(x, [17], axis=2), axis=[1,2], keepdims=True)
+  ноутбук ячейка 7, строка 81: mean = tf.where(tf.math.is_nan(mean), tf.constant(0.5,x.dtype), mean)
+  ноутбук ячейка 7, строка 82: x = tf.gather(x, self.point_landmarks, axis=2) #N,T,P,C
+  ноутбук ячейка 7, строка 83: std = tf_nan_std(x, center=mean, axis=[1,2], keepdims=True)
+  ноутбук ячейка 7, строка 85: x = (x - mean)/std
+  ноутбук ячейка 7, строка 88: x = x[:,:self.max_len]
+  ноутбук ячейка 7, строка 90: x = x[...,:2]
+  ячейка 8: decode → (-1, 543, 3); preprocess: filter_nans_tf → [augment_fn] → Preprocess — да
+(1) sohn.preprocess(118 точек, float32) против записи ячейки 7 на 543 точках (float64), T = 5…611: max |Δ| = 2.12e-05 (округление float32)
+    контроль: «17 = индекс в списке 118» (точка 543-сетки 405) даёт другой выход: max |Δ| = 5.28
+(2) центр = среднее точки 17 по кадрам, где она есть: |Δ| = 0; масштаб = √(среднее (x − центр)²) по всем 118 точкам и кадрам, отдельно x и y: |Δ| = 1.5e-08; СКО вокруг собственного среднего отличается: отношение [1.0099999904632568, 1.0210000276565552]
+    точки 17 нет ни в одном кадре → центр = [0.5, 0.5] (0,5 по каждой оси)
+(3) T = 500: выход (384, 708); preprocess(x) против preprocess(x[:384]): max |Δ| = 0.469 (центр и масштаб берут и кадры 385–500)
+(4) кэши cache/M13 (кадры после filter_nans, как Recs): только счётчики
+  slovo: записей 20400, кадров 1013380; кадров без точки 17: 2225 (0.22 %); записей без точки 17 во всех кадрах (центр 0,5): 1; масштаб / собственное СКО, p10/p50/p90 x: [1.0, 1.015, 1.104], y: [1.003, 1.052, 1.134]
+  bukva: записей 3757, кадров 186635; кадров без точки 17: 85 (0.05 %); записей без точки 17 во всех кадрах (центр 0,5): 0; масштаб / собственное СКО, p10/p50/p90 x: [1.006, 1.082, 1.119], y: [1.004, 1.075, 1.358]
+  uzsl: записей 3418, кадров 252733; кадров без точки 17: 667 (0.26 %); записей без точки 17 во всех кадрах (центр 0,5): 0; масштаб / собственное СКО, p10/p50/p90 x: [1.001, 1.025, 1.12], y: [1.004, 1.046, 1.127]
+============================== (б) число параметров ==============================
+     33 кл.: torch (все nn.Parameter, обучаемые) 1,746,495; как Keras summary 1,753,024 (обучаемые 1,746,495 + необучаемые 6,529: бегущие средние BN + счётчик LateDropout); буферы torch 6,528; голова (Dense 384 → 33, со смещением) 12,705 = 385·33; без головы 1,733,790; TF (m13_port_check.json, всего / обучаемые): 1,753,024 / 1,746,495
+    250 кл.: torch (все nn.Parameter, обучаемые) 1,830,040; как Keras summary 1,836,569 (обучаемые 1,830,040 + необучаемые 6,529: бегущие средние BN + счётчик LateDropout); буферы torch 6,528; голова (Dense 384 → 250, со смещением) 96,250 = 385·250; без головы 1,733,790; TF (m13_port_check.json, всего / обучаемые): 1,836,569 / 1,830,040
+    682 кл.: torch (все nn.Parameter, обучаемые) 1,996,360; как Keras summary 2,002,889 (обучаемые 1,996,360 + необучаемые 6,529: бегущие средние BN + счётчик LateDropout); буферы torch 6,528; голова (Dense 384 → 682, со смещением) 262,570 = 385·682; без головы 1,733,790; TF (m13_port_check.json, всего / обучаемые): 2,002,889 / 1,996,360
+   1001 кл.: torch (все nn.Parameter, обучаемые) 2,119,175; как Keras summary 2,125,704 (обучаемые 2,119,175 + необучаемые 6,529: бегущие средние BN + счётчик LateDropout); буферы torch 6,528; голова (Dense 384 → 1001, со смещением) 385,385 = 385·1001; без головы 1,733,790; TF (m13_port_check.json, всего / обучаемые): 2,125,704 / 2,119,175
+   1034 кл.: torch (все nn.Parameter, обучаемые) 2,131,880; как Keras summary 2,138,409 (обучаемые 2,131,880 + необучаемые 6,529: бегущие средние BN + счётчик LateDropout); буферы torch 6,528; голова (Dense 384 → 1034, со смещением) 398,090 = 385·1034; без головы 1,733,790; TF (m13_port_check.json, всего / обучаемые): —
+============================== (б, в) прогоны турнира: metrics.json и log.csv ==============================
+-- Slovo (родной, с нуля): прогонов 25, фолдов 5, затравки [(42, 5), (43, 5), (44, 5), (45, 5), (46, 5)]
+   set: {'"slovo"': 25}
+   mode: {'"fold"': 25}
+   select: {'"best_val_loss"': 25}
+   epochs: {'300': 25}
+   stop_epoch: {'null': 25}
+   limit_train: {'0': 25}
+   variant: {'[]': 25}
+   input: {'[]': 25}
+   ema: {'null': 25}
+   balanced: {'null': 25}
+   inner_val: {'null': 25}
+   n_classes: {'1001': 25}
+   cfg = sohn.CFG: Counter({True: 25}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 18,365–18,544 (медиана 18,422)
+   n_val: 496–697 (медиана 611)
+   n_test: 1,314–1,529 (медиана 1,338)
+   steps_per_epoch: 35–36 (медиана 35)
+   steps: 10,500–10,800 (медиана 10,500)
+   steps_run: 10,500–10,800 (медиана 10,500)
+   awp_start_step: 525–540 (медиана 525)
+   late_dropout_start_step: 525–540 (медиана 525)
+   best_epoch: 258–300 (медиана 287)
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: True
+   params_torch: {2119175: 25}; params_keras_count.total: {2125704: 25}; = сборке на ЦП: True
+   init: нет (с нуля)
+   код (git_osnovnaya_model): {('6343f1cad', False): 25}
+   log.csv: строк (эпох) {300: 25}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 1e-06–1e-06
+-- Bukva (родной, с нуля): прогонов 25, фолдов 5, затравки [(42, 5), (43, 5), (44, 5), (45, 5), (46, 5)]
+   set: {'"bukva"': 25}
+   mode: {'"fold"': 25}
+   select: {'"best_val_loss"': 25}
+   epochs: {'300': 25}
+   stop_epoch: {'null': 25}
+   limit_train: {'0': 25}
+   variant: {'[]': 25}
+   input: {'[]': 25}
+   ema: {'null': 25}
+   balanced: {'null': 25}
+   inner_val: {'null': 25}
+   n_classes: {'33': 25}
+   cfg = sohn.CFG: Counter({True: 25}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 2,682–2,757 (медиана 2,732)
+   n_val: 248–325 (медиана 271)
+   n_test: 747–759 (медиана 750)
+   steps_per_epoch: 5
+   steps: 1,500
+   steps_run: 1,500
+   awp_start_step: 75
+   late_dropout_start_step: 75
+   best_epoch: 267–299 (медиана 290)
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: True
+   params_torch: {1746495: 25}; params_keras_count.total: {1753024: 25}; = сборке на ЦП: True
+   init: нет (с нуля)
+   код (git_osnovnaya_model): {('6343f1cad', False): 25}
+   log.csv: строк (эпох) {300: 25}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 1e-06–1e-06
+-- предобучение S+B: прогонов 5, фолдов 1, затравки [(42, 1), (43, 1), (44, 1), (45, 1), (46, 1)]
+   set: {'"sb"': 5}
+   mode: {'"fold"': 5}
+   select: {'"best_val_loss"': 5}
+   epochs: {'300': 5}
+   stop_epoch: {'null': 5}
+   limit_train: {'0': 5}
+   variant: {'null': 3, '[]': 2}
+   input: {'null': 3, '[]': 2}
+   ema: {'null': 5}
+   balanced: {'null': 5}
+   inner_val: {'null': 5}
+   n_classes: {'1034': 5}
+   cfg = sohn.CFG: Counter({True: 5}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 23,560
+   n_val: 597
+   n_test: 0
+   steps_per_epoch: 46
+   steps: 13,800
+   steps_run: 13,800
+   awp_start_step: 690
+   late_dropout_start_step: 690
+   best_epoch: 274–300 (медиана 296)
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: True
+   params_torch: {None: 3, 2131880: 2}; params_keras_count.total: {2138409: 5}; = сборке на ЦП: True
+   init: нет (с нуля)
+   код (git_osnovnaya_model): {('a516167f9', False): 3, ('6343f1cad', False): 2}
+   log.csv: строк (эпох) {300: 5}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 1e-06–1e-06
+-- корпус: перенос: прогонов 55, фолдов 11, затравки [(42, 11), (43, 11), (44, 11), (45, 11), (46, 11)]
+   set: {'"uzsl"': 55}
+   mode: {'"all"': 55}
+   select: {'"last"': 55}
+   epochs: {'300': 55}
+   stop_epoch: {'null': 55}
+   limit_train: {'0': 55}
+   variant: {'[]': 55}
+   input: {'[]': 55}
+   ema: {'null': 55}
+   balanced: {'null': 55}
+   inner_val: {'null': 55}
+   n_classes: {'682': 55}
+   cfg = sohn.CFG: Counter({True: 55}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 2,323–3,404 (медиана 3,293)
+   n_val: 0
+   n_test: 14–1,095 (медиана 125)
+   steps_per_epoch: 4–6 (медиана 6)
+   steps: 1,200–1,800 (медиана 1,800)
+   steps_run: 1,200–1,800 (медиана 1,800)
+   awp_start_step: 60–90 (медиана 90)
+   late_dropout_start_step: 60–90 (медиана 90)
+   best_epoch: —
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: True
+   params_torch: {1996360: 55}; params_keras_count.total: {2002889: 55}; = сборке на ЦП: True
+   init: {'runs/UzSohn/sb/all/seed<k>/best.pt': 55}; затравка весов = затравке прогона: True; загружено тензоров: {91: 55}
+   код (git_osnovnaya_model): {('6343f1cad', False): 55}
+   без «other» (10 фолдов, 50 прогонов): n_train 2,323–3,347 (медиана 3,293); n_test 71–1,095 (медиана 183); steps_per_epoch 4–6 (медиана 6); steps 1,200–1,800 (медиана 1,800); образцов за прогон (steps·512) 614,400–921,600 (медиана 921,600)
+   log.csv: строк (эпох) {300: 55}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 1e-06–1.01e-06
+-- корпус: с нуля: прогонов 55, фолдов 11, затравки [(42, 11), (43, 11), (44, 11), (45, 11), (46, 11)]
+   set: {'"uzsl"': 55}
+   mode: {'"all"': 55}
+   select: {'"last"': 55}
+   epochs: {'300': 55}
+   stop_epoch: {'null': 55}
+   limit_train: {'0': 55}
+   variant: {'[]': 55}
+   input: {'[]': 55}
+   ema: {'null': 55}
+   balanced: {'null': 55}
+   inner_val: {'null': 55}
+   n_classes: {'682': 55}
+   cfg = sohn.CFG: Counter({True: 55}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 2,323–3,404 (медиана 3,293)
+   n_val: 0
+   n_test: 14–1,095 (медиана 125)
+   steps_per_epoch: 4–6 (медиана 6)
+   steps: 1,200–1,800 (медиана 1,800)
+   steps_run: 1,200–1,800 (медиана 1,800)
+   awp_start_step: 60–90 (медиана 90)
+   late_dropout_start_step: 60–90 (медиана 90)
+   best_epoch: —
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: True
+   params_torch: {1996360: 55}; params_keras_count.total: {2002889: 55}; = сборке на ЦП: True
+   init: нет (с нуля)
+   код (git_osnovnaya_model): {('6343f1cad', False): 55}
+   без «other» (10 фолдов, 50 прогонов): n_train 2,323–3,347 (медиана 3,293); n_test 71–1,095 (медиана 183); steps_per_epoch 4–6 (медиана 6); steps 1,200–1,800 (медиана 1,800); образцов за прогон (steps·512) 614,400–921,600 (медиана 921,600)
+   log.csv: строк (эпох) {300: 55}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 1e-06–1.01e-06
+-- справка: Э0 на asl-signs (данные соревнования, 5 фолдов): прогонов 5, фолдов 5, затравки [(42, 5)]
+   set: {'"asl"': 5}
+   mode: {'"fold"': 5}
+   select: {'"best_val_loss"': 5}
+   epochs: {'300': 5}
+   stop_epoch: {'83': 5}
+   limit_train: {'0': 5}
+   variant: {'null': 5}
+   input: {'null': 5}
+   ema: {'null': 5}
+   balanced: {'null': 5}
+   inner_val: {'null': 5}
+   n_classes: {'250': 5}
+   cfg = sohn.CFG: Counter({True: 5}); batch 512, lr 0.004, lr_min 1e-06, wd·lr 0.1, warmup 0, epoch 300, awp True λ 0.2 с эпохи 15, LateDropout с эпохи 15, label_smoothing 0.1, max_len 384
+   n_train: 72,968–76,733 (медиана 75,876)
+   n_val: 17,744–21,509 (медиана 18,601)
+   n_test: 0
+   steps_per_epoch: 142–149 (медиана 148)
+   steps: 42,600–44,700 (медиана 44,400)
+   steps_run: 11,786–12,367 (медиана 12,284)
+   awp_start_step: 2,130–2,235 (медиана 2,220)
+   late_dropout_start_step: 2,130–2,235 (медиана 2,220)
+   best_epoch: 79–83 (медиана 80)
+   steps = 300·⌊n_train/512⌋ = steps_run, AWP и LateDropout с шага 15·⌊n_train/512⌋: False
+   params_torch: {None: 5}; params_keras_count.total: {1836569: 5}; = сборке на ЦП: True
+   init: нет (с нуля)
+   код (git_osnovnaya_model): {('97b74dd2c', False): 2, ('36db3aa5a', False): 3}
+   log.csv: строк (эпох) {83: 5}; lr в конце 1-й эпохи 0.004–0.004; lr в конце последней 0.00329–0.00329
+============================== (в) справки: шаги у авторов; данные предобучения A1 ==============================
+  ноутбук, ячейка 18: steps_per_epoch = num_train//CFG.batch_size; AWP и dropout — с 15·steps_per_epoch
+  ноутбук, вывод ячейки 20 (их CV, фолд 0): шагов в эпохе [137] → 300 эпох = 41,100 шагов; на всех данных соревнования 300·⌊94 477/512⌋ = 55,200
+  предобучение A1 турнира seed3: ['splits/bukva_pretrain_all.json', 'splits/slovo_pretrain_all.json']
+  предобучение A1 турнира seed4: ['splits/bukva_pretrain_all.json', 'splits/slovo_pretrain_all.json']
+  предобучение Sohn (m13_train.records, set sb): splits/slovo_pretrain_all.json + splits/bukva_pretrain_all.json
+  A1 турнира, корпус, transfer: прогонов 22; шагов 3,802–5,571; батч [128]; примеров 486,656–713,088
+  A1 турнира, корпус, scratch: прогонов 22; шагов 26,609–38,992; батч [128]; примеров 3,405,952–4,990,976

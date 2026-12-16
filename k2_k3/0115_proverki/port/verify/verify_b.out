@@ -1,0 +1,14 @@
+=== (б) параметры
+B1 C=33: обучаемые 1746495, все параметры 1746495, Keras-счёт {'trainable': 1746495, 'non_trainable': 6529, 'total': 1753024}, голова 12705 (= 385·C: True; ['classifier.weight', 'classifier.bias']), буферы 6528; TF: total 1753024, trainable 1746495
+B1 C=250: обучаемые 1830040, все параметры 1830040, Keras-счёт {'trainable': 1830040, 'non_trainable': 6529, 'total': 1836569}, голова 96250 (= 385·C: True; ['classifier.weight', 'classifier.bias']), буферы 6528; TF: total 1836569, trainable 1830040
+B1 C=682: обучаемые 1996360, все параметры 1996360, Keras-счёт {'trainable': 1996360, 'non_trainable': 6529, 'total': 2002889}, голова 262570 (= 385·C: True; ['classifier.weight', 'classifier.bias']), буферы 6528; TF: total 2002889, trainable 1996360
+B1 C=1001: обучаемые 2119175, все параметры 2119175, Keras-счёт {'trainable': 2119175, 'non_trainable': 6529, 'total': 2125704}, голова 385385 (= 385·C: True; ['classifier.weight', 'classifier.bias']), буферы 6528; TF: total 2125704, trainable 2119175
+B1 C=1034: обучаемые 2131880, все параметры 2131880, Keras-счёт {'trainable': 2131880, 'non_trainable': 6529, 'total': 2138409}, голова 398090 (= 385·C: True; ['classifier.weight', 'classifier.bias']), буферы 6528; TF: нет
+B2 без головы (одинаково при любом C): {1733790}
+B3 runs/UzSohn/slovo: прогонов 25; (классы, params_torch, Keras trainable, Keras total): [(1001, 2119175, 2119175, 2125704)]
+B3 runs/UzSohn/bukva: прогонов 25; (классы, params_torch, Keras trainable, Keras total): [(33, 1746495, 1746495, 1753024)]
+B3 runs/UzSohn/uzsl_pre: прогонов 55; (классы, params_torch, Keras trainable, Keras total): [(682, 1996360, 1996360, 2002889)]
+B3 runs/UzSohn/uzsl_scratch: прогонов 55; (классы, params_torch, Keras trainable, Keras total): [(682, 1996360, 1996360, 2002889)]
+B3 runs/UzSohn/sb: прогонов 6; (классы, params_torch, Keras trainable, Keras total): [(1034, 2131880, 2131880, 2138409), (1034, None, 2131880, 2138409)]
+B4 turnir.json к3 (Sohn, одиночка): [('Slovo', 'native', 'scratch', '2.1192'), ('Slovo', 'shared', 'scratch', '2.2177'), ('Bukva', 'native', 'scratch', '1.7465'), ('Bukva', 'shared', 'scratch', '1.8451'), ('UzSL', 'native', 'transfer', '1.9964'), ('UzSL', 'native', 'scratch', '1.9964'), ('UzSL', 'shared', 'transfer', '2.0949'), ('UzSL', 'shared', 'scratch', '2.0949')]
+B4 turnir_cost.json: {'Slovo': 2.119175, 'Bukva': 1.746495, 'UzSL': 1.99636}

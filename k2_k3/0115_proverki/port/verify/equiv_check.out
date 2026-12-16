@@ -1,0 +1,8 @@
+init seed42: {'a516167': True, '6343f1c': True, 'HEAD': True}
+init seed45: {'a516167': True, '6343f1c': True, 'HEAD': True}
+init seed46: {'a516167': True, '6343f1c': True, 'HEAD': True}
+preprocess равны: True | augment равны ( 100 вызовов): True
+schedules равны: True
+train 12 шагов a516167: потери равны True, веса и буферы равны True
+train 12 шагов 6343f1c: потери равны True, веса и буферы равны True
+train 12 шагов HEAD: потери равны True, веса и буферы равны True

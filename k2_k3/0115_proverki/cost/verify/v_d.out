@@ -1,0 +1,29 @@
+8603d29:16: A1 — серии M3–M7 (абляции по валидации, ≈ 30 условий — **больше 8; оговорка в угрозы**: A1 подбиралась на Slovo протокола П до турнира). Sohn — 0 проб (рецепт ноутбука 1:1). UzSohn — Э2, ≤ 8 проб (см. разд. 9, вопрос 4).
+8603d29:20: Стоимость в одном сеансе** после Э1 (машина без обучения, способ Г2-4 / `m13_cost.py`): параметры вывода, GFLOPs на окно (`torch.utils.flop_counter`), задержка на ЦП (i9-14900KF, float32, batch 1, медиана 100 после 10 прогревов), размер ONNX/TFLite, часы ГП на
+8603d29:81: A1 подбиралась на Slovo протокола П (M3–M7) больше, чем 8 проб — преимущество «домашнего поля».
+M1 Slovo МПК: условий 1, новых 1, прогонов 15: ['slovo_a0']
+M2 Slovo МПК: условий 1, новых 1, прогонов 15: ['slovo_mpk_e1in']
+M3 Slovo МПК: условий 15, новых 15, прогонов 75: ['slovo_a_bez_augm', 'slovo_a_bez_conv', 'slovo_a_bez_grafa', 'slovo_a_bez_tokenov', 'slovo_a_bez_vspom', 'slovo_a_dalnie', 'slovo_a_dvizh', 'slovo_a_ema', 'slovo_a_kosti', 'slovo_a_maskbn', 'slovo_a_obshchie_kisti', 'slovo_a_pozdnee', 'slovo_a_pul', 'slovo_a_transf', 'slovo_a_uzly']
+M4 Slovo МПК: условий 9, новых 9, прогонов 45: ['slovo_a_bez_nrm', 'slovo_a_dominant', 'slovo_a_kist', 'slovo_a_lico', 'slovo_a_maska', 'slovo_a_nrm_kadr', 'slovo_a_telo', 'slovo_a_ugly', 'slovo_a_z']
+M5 Slovo МПК: условий 5, новых 5, прогонов 25: ['slovo_d128', 'slovo_d256', 'slovo_n2', 'slovo_n4', 'slovo_t48']
+M7 Slovo МПК: условий 5, новых 3, прогонов 35: ['slovo_a_dominant2', 'slovo_d256_n6', 'slovo_d384_n8']
+M8 Slovo МПК: условий 6, новых 6, прогонов 70: ['m82_slovo_a1_okno_e1', 'm83_slovo_a1_big', 'm85_slovo_a1_bez_grafa', 'm85_slovo_a1_bez_tokenov', 'm85_slovo_a1_dalnie', 'slovo_a0_recheck']
+M3–M7 Slovo: новых вариантов МПК (без A0) 32, прогонов 180
+M4 Bukva МПК: 0 []
+M7 Bukva МПК: 12 ['bukva_a_bez_grafa', 'bukva_a_bez_tokenov', 'bukva_a_dalnie', 'bukva_a_dominant2', 'bukva_a_dvizh', 'bukva_a_ema', 'bukva_a_maskbn', 'bukva_a_obshchie_kisti', 'bukva_a_ugly', 'bukva_k4_scratch', 'bukva_k4_slovo_ft', 'bukva_k4_slovo_probe']
+M8 Bukva МПК: 5 ['m82_bukva_a1_okno_e1', 'm83_bukva_a1_big', 'm85_bukva_a1_bez_grafa', 'm85_bukva_a1_bez_tokenov', 'm85_bukva_a1_dalnie']
+M3/slovo_a_ema seed0: тест по predictions.csv 70.73 % (n 6874); среднее best_val_top1 69.67 %
+M1/slovo_a0 seed0: тест по predictions.csv 69.04 % (n 6874); среднее best_val_top1 67.91 %
+5b83100:src/mpk/train.py:352: if has_val and v1 > best:  # контрольная точка — только по val | :363: with open(out / "predictions.csv", "w", newline="") as f: | :370: lg, e = infer(evaluator, s["ds"], s["tidx"]["test"], T, 1024, s["name"
+fc26807:src/mpk/train.py:17: train.select        best_val — контрольная точка по val; last — последний шаг (v | :394: with open(out / "predictions.csv", "w", newline="") as f: | :401: lg, e = infer(evaluator, s["ds"], s["tidx"]["test"], T, 1024, s["name"
+runs/M3/slovo_a_ema/fold1/seed0: sha256 разбиения = нынешнему slovo_p5: True
+runs/M4/slovo_a_z/fold3/seed0: sha256 разбиения = нынешнему slovo_p5: True
+runs/M5/slovo_n4/fold5/seed0: sha256 разбиения = нынешнему slovo_p5: True
+runs/M7/slovo_d256_n6/fold2/seed0: sha256 разбиения = нынешнему slovo_p5: True
+турнир Slovo A1, источники прогонов по затравкам: {('seed0.npz', 'runs/TURNIR/train/Slovo/A1/native/scratch'): 5, ('seed1.npz', 'runs/M7/slovo_a_ema'): 5, ('seed2.npz', 'runs/M7/slovo_a_ema'): 5, ('seed3.npz', 'runs/TURNIR/train/Slovo/A1/native/scratch'): 5, ('seed4.npz', 'runs/TURNIR/train/Slovo/A1/native/scratch'): 5}
+турнир A1 seed0: тестовых записей 6874; = множеству теста M3 slovo_a_ema: True
+турнир A1 seed1: тестовых записей 6874; = множеству теста M3 slovo_a_ema: True
+турнир A1 seed2: тестовых записей 6874; = множеству теста M3 slovo_a_ema: True
+турнир A1 seed3: тестовых записей 6874; = множеству теста M3 slovo_a_ema: True
+турнир A1 seed4: тестовых записей 6874; = множеству теста M3 slovo_a_ema: True
+выгрузка 0114 Slovo A1 single: строк 6874 исполнителей 188

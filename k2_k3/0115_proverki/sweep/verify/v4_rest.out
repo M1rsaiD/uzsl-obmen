@@ -1,0 +1,107 @@
+== sweep-14: Э0 (log.csv pf1–pf5 против кривой ноутбука), эпохи 20–83
+среднее сырых разностей -2.706 (json -2.706); max|MA5| 3.269 (json 3.269); max|сырых| 3.612; ниже кривой (сырые) 64 из 64; MA5 ниже 64 из 64
+эпоха 83: наша средняя 73.30, ноутбук 75.89, разность -2.59; passed=False; SOHN_GAP в стенде: 2.71
+M13_sohn_prereg.md:16 - **Модель** `get_model(dim=192)`: Masking → Dense 708→192 (без смещения) + BN → [3 × Conv1DBlock(ядро 17, расширение 2, ECA, dropout записи 0,2) + TransformerBlock(4 головы, расширение 2, attn-dropout 0,2, dropout 0,2)] × 2 → Den
+M13_sohn_prereg.md:17 - **Вход** `Preprocess`: 118 точек (губы 40, кисти 21 + 21, нос 4, глаза 16 + 16), центр — nan-среднее точки 17, масштаб — nan-СКО (по осям), x, y + Δ1 + Δ2 → 708 признаков; первые 384 кадра (`max_len`); кадры без всех 118 точек в
+M13_sohn_prereg.md:19 - **Обучение:** 300 эпох, batch 512 (64 × 8 ядер TPU), `Lookahead(RectifiedAdam(sma_threshold 4), sync 5)`, lr 4·10⁻³ (5·10⁻⁴ × 8) косинусом до 10⁻⁶ без прогрева, weight decay = lr·0,1 по тому же расписанию (на все переменные), CE
+M13_sohn_prereg.md:20 - **Подгонка (разрешена 0056) — только** число классов (Slovo 1 001, Bukva 33, корпус 682, предобучение 1 034) и частота кадров (разд. 3).
+M13_sohn_prereg.md:27 - **Частота кадров:** у GISLR не опубликована (запись телефоном, допущение ≈ 30 к/с); Slovo и Bukva — 30 к/с (без изменений); корпус: записи с |fps − 30| > 1 (25; 23,976; 50) приводятся к 30 выбором ближайшего кадра — **2 194 из 3
+M13_sohn_prereg.md:44 ## 6. Расхождения порта с ноутбуком (в отчёт)
+M13_sohn_prereg.md:45 1. **Железо:** 8 ядер TPU → 1 ГП. Пакет 512 = 8 частей по 64 последовательно (как эмуляция 4 ГП в Г3): BN — статистика по части; бегущие средние BN — среднее по частям за проход (переменные ON_READ, агрегация MEAN), у AWP — 2 прох
+M13_sohn_prereg.md:50 6. **Выбор контрольной точки:** их CV — лучшая `val_loss` на отложенном фолде (23 866 записей); у нас — на валидации протокола П (Slovo 496–697, Bukva 248–325 записей); корпус — последняя эпоха.
+M13_sohn_prereg.md:78    - **Фолд 0:** деление «5fold» — по исполнителям (23 866 = сумма записей 5 исполнителей; при случайном делении было бы ≈ 18 895). Ровно 23 866 дают 5 наборов исполнителей из 21 (перебор 2²¹); состав их фолда 0 по ноутбуку не вос
+M13_sohn_prereg.md:81    - **Правило:** эпохи 20–83, скользящее среднее 5 эпох (назад) у обеих кривых, **пройдено, если max |Δ| ≤ 1,5 п. п.**; сырое max |Δ| — справочно. Сглаживание — потому что у их кривой шаг эпоха → эпоха имеет SD 0,77 п. п.: при сы
+M13_sohn_prereg.md:88 1. **Скользящее среднее 5 эпох — принято** (0063 п. 1), одинаково к обеим кривым, эпохи 20–83, допуск ±1,5 п. п.
+M13_sohn_prereg.md:89 2. **Фолд.** Их tfrecords «5fold» (`gs://kds-b525bf8be78012d70e4e11b3fb9907d0bb2f265d748a7321c2d58f33` в ноутбуке) недоступны: анонимный запрос к бакету — 404 «bucket does not exist» (пути GCS Kaggle истекают, как сказано в самом 
+коммиты предрега M13: 0d7b40b 2026-11-05 05:47:57 +0500 | a6f5683 2026-11-05 01:17:32 +0500 | 7ffde72 2026-11-04 23:44:27 +0500
+
+== sweep-17: сверка порта с TF (m13_port_check.json)
+TF 2.15.1 {'250': (1836569, True, '5.96e-07'), '1001': (2125704, True, '4.47e-07'), '33': (1753024, True, '5.96e-07'), '682': (2002889, True, '6.56e-07')}
+
+== sweep-18, -19: сводка турнира
+  Slovo scratch Sohn single: 80.587 [76.987; 83.86] seeds 5
+  UzSL transfer Sohn single: 38.243 [30.839; 45.765] seeds 5
+  UzSL scratch Sohn single: 13.763 [8.131; 21.241] seeds 5
+  уровень ДИ сводки (bootstrap.json): {'level': 0.99, 'B': 'B_MAIN'}
+  одиночки в сводке: ['A1', 'A2', 'BiLSTM', 'E1', 'MLP', 'MPK_large', 'SL-GCN', 'ST-GCN', 'Sohn', 'transformer2L']
+  E1: [('Slovo', 'native', 'scratch', '5'), ('Slovo', 'shared', 'scratch', '5'), ('Bukva', 'native', 'scratch', '5')]
+  BiLSTM: [('Slovo', 'native', 'scratch', '5'), ('Bukva', 'native', 'scratch', '5')]
+  transformer2L: [('Slovo', 'native', 'scratch', '5'), ('Bukva', 'native', 'scratch', '5')]
+  MLP: [('Slovo', 'native', 'scratch', '5'), ('Bukva', 'native', 'scratch', '5')]
+  M12_2n: []
+  предрег 8603d29:9: - **Справочный состав** (только Slovo и Bukva, одиночки, 95 %): трансформер E1, BiLSTM + внимание, двухслойный трансформер, MLP (E1.6), узкий гибрид (M12-2n, после его окончания).
+
+== sweep-5: рецепт SL-GCN/ST-GCN — П2 и валидация по фолдам (m11_tables.md)
+  8603d29:107 **П2. Правило рецептов (0063 п. 2, 0064 п. 1).** Главная строка каждой архитектуры — **её лучший рецепт по валидации**, второй — справочно (в таблицах оба):
+  8603d29:108 - SL-GCN и ST-GCN — **общий** (по Г2: рецепт SL-GCN на точность не влияет, −0,17 [−1,28; +0,91]; по Г3: у ST-GCN общий лучше родного: тест +11,46 п. п., валидация ≈ 73 против ≈ 60);
+  8603d29:109 - Sohn — **родной**; его общий рецепт — группа 3;
+  8603d29:110 - A1, A2, МПК крупная — родной = общий.
+  m11_tables.md:78: val по фолдам [78.6, 70.0, 72.9, 77.8, 73.4] → среднее 74.54
+  m11_tables.md:102: val по фолдам [79.8, 70.7, 71.0, 76.5, 71.7] → среднее 73.94
+  m11_tables.md:112: val по фолдам [] → среднее nan
+  m11_tables.md:148: val по фолдам [64.1, 58.1, 54.9, 59.2, 61.2] → среднее 59.50; Г3-2 [80.8, 68.7, 69.6, 74.3, 73.6] → 73.40
+  m11_tables.md:112: | SL-GCN оригинал: наш рецепт − рецепт авторов | 6874 | -0.17 | [-1.28; +0.91] | 95 % | справочно |
+
+== sweep-6: П5 и код вложенного LOSO
+  8603d29:118 **П5. Выбор без теста (0063 п. 5).** Смешанные ансамбли на корпусе — **вложенный LOSO**: состав для исполнителя s выбирается по macro-точности на остальных исполнителях корпуса (их тест LOSO — модели фолдов, не видевших s) и применяется к записям s (`turnir_ev
+  turnir_eval.py:522 def correct_mixed_nested(models, names, N, ids, gloss, signer):
+  turnir_eval.py:524 (их тест LOSO — модели фолдов, не видевших s) и применяется к записям s. Имя — самый частый состав (плюс «*», если
+  turnir_eval.py:536 others = real & (np.arange(len(sg)) != k)
+  turnir_eval.py:537 best = max(range(len(cbs)), key=lambda q: (acc[q, others].mean(), -sum(v > 0 for v in cbs[q])))
+
+== sweep-12: ничьи в файлах поправок после заморозки
+  osnovnaya_model/reports/TURNIR_posle_zamorozki.md: строк 50, «ничь|tie|ties»: 0
+  k2_k3/0112_v3/TURNIR_posle_zamorozki.md: строк 46, «ничь|tie|ties»: 0
+  k2_k1/0200_v3/TURNIR_posle_zamorozki.md: строк 46, «ничь|tie|ties»: 0
+  git log этого файла: 655625e 2026-12-05 | 5d44e0b 2026-12-05 | 
+  ERRORS_LESSONS.md: «ничь» 5 | коммит: ae433b3 2026-12-16 Журнал ошибок, урок 32: доля «хуже» — строгое сравнение float и точные 
+
+== sweep-8: t-ДИ строки Э3 (99 %, t₉ / t₁₈₇)
+  Slovo: Δ +0.50, t-ДИ [-0.04; +1.03], n 188
+  UzSL: Δ +1.04, t-ДИ [+0.25; +1.83], n 10
+
+== Цитаты к1 в 8603d29
+  8603d29:36 - **Э6. Правила решения:** «X лучше Y» — только если нижняя граница ДИ (с поправкой семейства) > 0 **и на Slovo, и на корпусе (перенос)**; иначе «не установлено». **Замена основной модели:** UzSohn лу
+  8603d29:124 - Э6: «X лучше Y» — нижняя граница 99,875 % > 0 и на Slovo, и на корпусе; замена основной модели — по паре UzSohn − A1 на обоих наборах.
+  8603d29:856 - **Не принято ничего** (или ветка закрыта) → UzSohn ≡ Sohn (M13). В `pairs.md` строки UzSohn − X выводятся как «≡ наша реализация
+  8603d29:857 Sohn (M13): Э2 — ничего не принято» (или «ветка закрыта»), без повтора чисел. **m = 8 не меняется** (П6, 99,875 %).
+  8603d29:385 - **Название** (к3 0039 разд. 2, к1 0137; одно правило с поправкой 2 к предрег. UzSohn, 1.3). «UzSohn» без пометки в таблицах
+  8603d29:387 - Э2 ничего не принял или ветку закрыло правило остановки (П15) — «наша реализация Sohn (M13)»;
+  П21 начинается на строке 311 ; П22 — 398
+
+== Текст статьи: места, о которых пункты sweep (EN, RU; src)
+  en/01_front_intro.md:8: … Slovo and Bukva, raises top-1 accuracy by 14–24 points for each of three models and for every held-out signer, and the gain is confirmed on…
+  en/01_front_intro.md:34: … +18.6], a gain for 10 of 10 signers) and helps each of the three models compared in the tournament for every signer (+14.4 to +24.5 points),…
+  en/01_front_intro.md:35: …a. A final tournament of six models with five seeds, frozen before its test results were computed, finds that our PyTorch port of the winning solution of the…
+  en/02_data_protocols.md:61: …together with a checksum inventory of all prediction files, before any test result of the tournament was computed. Six models take part: MPE-A…
+  en/02_data_protocols.md:61: … by exact counting, which is lower by one or two signers in eight reference rows (Table S14). Both corrections are documented with the froze…
+  en/02_data_protocols.md:61: … by one or two signers in eight reference rows (Table S14). Both corrections are documented with the frozen protocol.…
+  en/02_data_protocols.md:61: …ata (SD-5) or by nested LOSO on the other signers (corpus), never on test data. Runs trained before the tournament were admitted only if t…
+  en/02_data_protocols.md:61: …. The main recipe of each model was fixed in advance as the better one on validation data: the shared recipe for ST-GCN and SL-GCN, the authors'…
+  en/02_data_protocols.md:61: … short of the original in its fidelity check (Section 5.2), every comparison with the port is also reported with the port's accuracy raised b…
+  en/02_data_protocols.md:61: …les, before any test result of the tournament was computed. Six models take part: MPE-A1, MPE-A2, the larger MPE, the released ST-GCN and SL…
+  en/02_data_protocols.md:61: …ted LOSO on the other signers (corpus), never on test data. Runs trained before the tournament were admitted only if their data, folds and configuration m…
+  en/03_models.md:30: …our five signer-disjoint folds (the authors' fold files are no longer available) the port stayed on average 2.71 points below the saved cur…
+  en/03_models.md:30: …d network has the same number of parameters as the original for every head size and produces the same logits within $6.6\cdot10^{-7}$. A fi…
+  en/03_models.md:30: … follow the validation curve saved in the authors' notebook within ±1.5 points over epochs 20–83. It did not: on our five signer-di…
+  en/03_models.md:30: …cient channel attention) followed by a Transformer block, a late dropout of 0.8 and a mean over the valid frames (1.7–2.1 M parameters, depending on t…
+  en/03_models.md:30: …t the port as possibly understating the original and report every comparison with it also with the port's accuracy raised by 2.71 points. For…
+  en/03_models.md:30: …the number of classes and the frame rate (lesson clips were resampled to 30 frames per second). With the TensorFlow weights transferred…
+  en/04_results.md:77: … on Slovo and on new UzSL signers. On the corpus it reaches 38.2% [30.8; 45.8], 6.2 points [+2.7; +8.7] above MPE-A1 (99.875% CI; h…
+  en/04_results.md:81: …h our shared recipe instead of its own, the same network is less accurate on Slovo and on the corpus and more accurate on Bukva (authors' − shared: +6.3 [+4.6; …
+  en/04_results.md:83: …ing and ensembles.** Pretraining on Slovo + Bukva helps all three models compared on the corpus for every one of the ten signers: it raises t…
+  en/04_results.md:83: …. The best mixed ensemble of five runs of the other models, chosen without test data, is 3.6 points [−5.5; −1.8] below five seeds of the port on…
+  en/04_results.md:83: …he tournament and are not among its registered comparisons. Averaging five seeds adds 1.1 points [+0.4; +1.8] to the port on Slovo and 1.7 p…
+  en/05_discussion_end.md:7: …and SL-GCN and their released code; and the network of Sohn loses 6 points on Slovo and on the corpus when it is trained with the reci…
+  en/05_discussion_end.md:17: …nament of six models with five seeds, registered and frozen before its test results were computed, the port is more accurate than our encoder on Slovo and on…
+  en/05_discussion_end.md:37: …rnament, its evaluation code and its per-recording results (predicted class indices and correctness, without keypoints) ⟦are released at the same address — to …
+  ru/01_front_intro.md:8: … Bukva, повышает точность top-1 на 14–24 пункта у каждой из трёх моделей и у каждого отложенного исполнителя, и этот выигрыш подтвер…
+  ru/01_front_intro.md:34: …8,6], выигрыш у 10 из 10 исполнителей) и помогает каждой из трёх моделей, сравнённых в турнире, у каждого исполнителя (+14,4 … +24,5…
+  ru/01_front_intro.md:35: …на Bukva. Итоговый турнир шести моделей с пятью затравками, замороженный до расчёта его тестовых результатов, показывает, что наш перенос на PyTorch решен…
+  ru/02_data_protocols.md:61: …вместе с описью контрольных сумм всех файлов предсказаний — до того, как был посчитан хотя бы один тестовый результат турнира. Участвуют шесть мо…
+  ru/02_data_protocols.md:61: …по точному счёту — она на одного-двух исполнителей меньше в восьми справочных строках (Таблица S14). Обе правки описаны вместе с замороже…
+  ru/02_data_protocols.md:61: …олнителей меньше в восьми справочных строках (Таблица S14). Обе правки описаны вместе с замороженным протоколом.…
+  ru/05_discussion_end.md:17: …нире шести моделей с пятью затравками, зарегистрированном и замороженном до расчёта его тестовых результатов, перенос точнее нашего кодировщика на Slovo и…
+
+== доп.: среднее разностей сглаженных (MA5) кривых, эпохи 20–83
+  среднее MA5 -2.663; среднее сырых -2.706; min|сырых| 1.151

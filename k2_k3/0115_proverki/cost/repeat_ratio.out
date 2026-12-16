@@ -1,0 +1,32 @@
+x2.35  Slovo Sohn/shared    T=32    1.307 ->   3.067
+x2.18  Bukva Sohn           T=47    3.164 ->   1.450
+x1.86  Bukva transformer2L  T=32    0.847 ->   1.578
+x1.66  Slovo BiLSTM         T=32    3.006 ->   4.982
+x1.32  Bukva ST-GCN         T=32    6.132 ->   4.641
+x1.15  Bukva A1             T=32    9.274 ->  10.691
+x1.15  Bukva A2             T=32    4.659 ->   5.335
+x1.14  UzSL  MPK_large      T=32   15.786 ->  17.924
+x1.11  UzSL  A1             T=32   10.460 ->  11.633
+x1.11  Slovo A1             T=32    9.112 ->  10.131
+x1.09  Slovo MPK_large      T=32   15.906 ->  17.348
+x1.08  Bukva Sohn/shared    T=32    1.268 ->   1.366
+x1.05  Slovo A2             T=32    6.987 ->   6.632
+x1.05  UzSL  A2             T=32    8.075 ->   7.684
+x1.04  UzSL  Sohn/shared    T=32    1.317 ->   1.367
+x1.03  Slovo SL-GCN         T=32   20.481 ->  19.970
+x1.02  Slovo E1             T=64    1.308 ->   1.340
+x1.02  UzSL  Sohn           T=61    1.567 ->   1.603
+x1.02  Slovo ST-GCN         T=32    6.143 ->   6.020
+x1.02  Slovo transformer2L  T=32    1.000 ->   0.981
+x1.01  Bukva E1             T=64    1.276 ->   1.290
+x1.01  UzSL  SL-GCN         T=32   20.840 ->  20.613
+x1.01  Bukva BiLSTM         T=32    5.224 ->   5.182
+x1.01  Bukva SL-GCN         T=32   20.576 ->  20.420
+x1.01  Bukva MPK_large      T=32   15.958 ->  15.840
+x1.01  Slovo Sohn           T=47    3.159 ->   3.137
+x1.01  Bukva MLP            T=32    1.174 ->   1.180
+x1.00  UzSL  ST-GCN         T=32    4.658 ->   4.637
+x1.00  Slovo MLP            T=32    0.341 ->   0.341
+порог 5 мс (по меньшему из двух): быстрее — до x2.35, медленнее — до x1.15
+порог 7 мс (по меньшему из двух): быстрее — до x2.35, медленнее — до x1.15
+порог 9 мс (по меньшему из двух): быстрее — до x2.35, медленнее — до x1.15

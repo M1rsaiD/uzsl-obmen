@@ -1,0 +1,37 @@
+01c05cc45be3ab7f  reports/turnir_cost.json: when 2026-12-05 09:00:32, commit 64983fb, force False, load 0.09, threads 24, cpu i9-14900KF
+01c05cc45be3ab7f  reports/turnir_cost.json.bak_0512: when 2026-12-05 09:00:32, commit 64983fb, force False, load 0.09, threads 24, cpu i9-14900KF
+01c05cc45be3ab7f  obmen k2_k3/0109_itogi/turnir_cost.json: when 2026-12-05 09:00:32, commit 64983fb, force False, load 0.09, threads 24, cpu i9-14900KF
+01c05cc45be3ab7f  obmen k2_k1/0197_itogi/turnir_cost.json: when 2026-12-05 09:00:32, commit 64983fb, force False, load 0.09, threads 24, cpu i9-14900KF
+cedf00745120a4a8  reports/turnir_cost_force.json (рабочий): when 2026-12-05 09:10:00, commit f7d3856, force True, load 0.87, threads 24, cpu i9-14900KF
+cedf00745120a4a8  obmen 0114 cost/turnir_cost_force.json: when 2026-12-05 09:10:00, commit f7d3856, force True, load 0.87, threads 24, cpu i9-14900KF
+c38272521b218b27  git HEAD:reports/turnir_cost_force.json: when 2026-11-05 06:02:13, commit 32bd74c, force True, load 4.01, threads 24, cpu i9-14900KF
+225b0c92d34a89d4  reports/m13_cost.json (M13, 23.11): when None, commit None, force None, load 1.77, threads 1, cpu i9-14900KF
+официальный: записан 2026-12-05 09:01:00 | старт 2026-12-05 09:00:32 | ячеек 29 | ключи верхнего уровня: ['commit', 'cpu', 'force', 'load_avg_1min', 'torch_threads', 'when']
+05.11 force (git HEAD) {'Slovo/Sohn': (47, 0.1662, 1.832), 'Bukva/Sohn': (47, 0.1654, 1.871), 'UzSL/Sohn': (61, 0.2165, 1.793)}
+05.12 09:00 официальный {'Slovo/Sohn': (47, 0.1662, 3.159), 'Slovo/Sohn/shared': (32, 0.1134, 1.307), 'Bukva/Sohn': (47, 0.1654, 3.164), 'Bukva/Sohn/shared': (32, 0.1121, 1.268), 'UzSL/Sohn': (61, 0.2165, 1.567), 'UzSL/Sohn/shared': (32, 0.113, 1.317)}
+05.12 09:10 force {'Slovo/Sohn': (47, 0.1662, 3.137), 'Slovo/Sohn/shared': (32, 0.1134, 3.067), 'Bukva/Sohn': (47, 0.1654, 1.45), 'Bukva/Sohn/shared': (32, 0.1121, 1.366), 'UzSL/Sohn': (61, 0.2165, 1.603), 'UzSL/Sohn/shared': (32, 0.113, 1.367)}
+M13 23.11 (1 поток), Sohn голова Slovo: {'T32': (0.1127, 1.703), 'T47': (0.1662, 2.198), 'T61': (0.2168, 2.603), 'T384': (1.5508, 12.841)}
+≥ 5 мс: макс. ×1.1527 (Bukva A1 9.274 → 10.691); < 5 мс: макс. ×2.3466 (Slovo Sohn/shared 1.307 → 3.067)
+если делить по ОБОИМ замерам (≥5 у обоих / <5 у обоих): ≥5 до ×1.153, <5 до ×2.347; через порог: [('Bukva', 'A2', 4.66, 5.34), ('Bukva', 'ST-GCN', 6.13, 4.64)]
+0112_v3/turnir_summary.csv = runs/TURNIR/turnir_summary.csv: True 2bc28d5d829eeed4
+сводка Slovo Sohn: gflops 0.1662, мс 3.159, парам 2.1192; ×5: gflops 0.8309, мс 15.7952 (= 5× одиночной: True)
+сводка Bukva Sohn: gflops 0.1654, мс 3.1636, парам 1.7465; ×5: gflops 0.8272, мс 15.818 (= 5× одиночной: True)
+сводка UzSL Sohn: gflops 0.2165, мс 1.5666, парам 1.9964; ×5: gflops 1.0826, мс 7.8331 (= 5× одиночной: True)
+turnir.json к3: Slovo scratch 0.1662 3.159 2.1192
+turnir.json к3: Bukva scratch 0.1654 3.1636 1.7465
+turnir.json к3: UzSL transfer 0.2165 1.5666 1.9964
+turnir.json к3: UzSL scratch 0.2165 1.5666 1.9964
+turnir.json source: {'vectors': '../k2_k3/0114_turnir_export', 'summary': '../k2_k3/0112_v3/turnir_summary.csv', 'stand_commit': 'd448446ee1727d71d51426097877ead92c190b20'}
+Slovo {'Sohn': ('0.1662', '3.159', '80.587'), 'A1': ('0.7596', '9.1119', '69.939'), 'A2': ('0.1958', '6.9874', '69.773'), 'MPK_large': ('1.3303', '15.906', '71.461')}
+Bukva {'Sohn': ('0.1654', '3.1636', '87.082'), 'A1': ('0.7573', '9.2744', '93.188'), 'A2': ('0.1935', '4.6588', '94.075'), 'MPK_large': ('1.3273', '15.9576', '92.987')}
+UzSL {'Sohn': ('0.2165', '1.5666', '38.243'), 'A1': ('0.7588', '10.4604', '32.079'), 'A2': ('0.195', '8.0746', '31.468'), 'MPK_large': ('1.3293', '15.7859', '32.832')}
+slovo: info n 20400, перцентили [0,50,90,99,100] [17, 47, 69, 100, 241], пересэмпл. 0; offsets: n 20400, медиана 47; тест (объед. 5 фолдов) n 6874, медиана 46
+bukva: info n 3757, перцентили [0,50,90,99,100] [17, 47, 69, 103, 182], пересэмпл. 0; offsets: n 3757, медиана 47; тест (объед. 5 фолдов) n 3757, медиана 47
+uzsl: info n 3418, перцентили [0,50,90,99,100] [12, 61, 139, 288, 611], пересэмпл. 2194; offsets: n 3418, медиана 61; тест (объед. 11 фолдов) n 3418, медиана 61
+torch 2.14.1+cu132 | MAX_LEN 384 | CHANNELS 708
+Slovo T=47: GFLOPs 0.166184, парам. 2.119175 млн = JSON: True
+Bukva T=47: GFLOPs 0.165440, парам. 1.746495 млн = JSON: True
+UzSL T=61: GFLOPs 0.216516, парам. 1.996360 млн = JSON: True
+UzSL T=47: GFLOPs 0.165939, парам. 1.996360 млн 
+Slovo T=61: GFLOPs 0.216761, парам. 2.119175 млн 
+установлен torch: 2.14.1+cu132 | os.cpu_count 32
