@@ -200,10 +200,10 @@ out.append(r'\section{Pre-registered tournament: reference comparisons}' + '\n' 
            "From scratch, the authors' recipe of the port, defined in epochs, trains for 1,200--1,800 steps of 512 clips on a corpus fold (0.6--0.9 M clips), whereas MPE-A1 and SL-GCN are trained for 26,609--38,992 steps of 128 (3.4--5.0 M), so the pretrained $-$ from-scratch differences of the port and of the other models are not comparable. " +
            "The eight registered modifications of the port were five of its input, the body-part tokens of MPE in place of its input projection, an exponential moving average of the weights, and class-balanced sampling with a cosine classifier. " +
            "The correction of the rounding error in the admission check (Section 4.4 of the article) also restored the five-seed ensembles of MPE-A1, the larger MPE and SL-GCN on the corpus and changed the mixed ensembles chosen there (against five seeds of the port: $-$0.77 instead of $-$0.55 points). " +
-           "The separate series on all available UzSL recordings (Section 4.4 of the article) was evaluated on 7 November 2026, after the main comparisons and the replacement rule had been registered (5 November) and before the freeze (4 December): with the same ten held-out signers the port reached 29.8\\% and MPE-A1 23.7\\% (the port more accurate for 10 of 10 signers). Its validation signers are the test signers of the corpus, so it was not used for the tournament; none of the five input modifications was accepted there either. " +
+           "The separate series on all available UzSL recordings (Section 4.4 of the article) was evaluated on 7 November 2026, after the main comparisons and the replacement rule had been registered (5 November) and before the freeze (4 December): with the same ten held-out signers the port reached 29.8\\% and MPE-A1 23.7\\% (the port more accurate for 10 of 10 signers). Its validation signers are the test signers of the corpus, so it was not used for the tournament: the list of modifications tested in the tournament was fixed by a rule that does not depend on its results; none of the five input modifications was accepted there either. " +
            "The tournament also ran the keypoint Transformer and the three simple baselines on Slovo and Bukva as reference. The reproduction check admitted a run if the evaluation code reproduced its recorded accuracy to within two recordings or 0.5\\% of the fold's test recordings, whichever is larger. " +
            "Highest point estimate at a budget of 1, 5 and 20 GFLOPs per clip: on Slovo five seeds of the port, 81.7\\%, 0.83 GFLOPs; on the corpus four seeds, 39.5\\%, 0.87 GFLOPs, and five seeds, 39.9\\%, 1.08 GFLOPs. " +
-           "The frozen protocol, all comparisons printed by the evaluation code and the per-recording results are released with the code at https://github.com/M1rsaiD/mpe-slovo-bukva (release v1.0).\n" +
+           "The frozen protocol, all comparisons printed by the evaluation code and the per-recording results are released with the code at https://github.com/M1rsaiD/mpe-slovo-bukva (release v1.0); the protocol is in Russian, and the internal names of the corpus folds are replaced by signer codes.\n" +
            table('s_turnir', 'Reference comparisons of the tournament: paired difference of top-1 accuracy, macro-average over test signers [95\\% CI].',
                  ['Dataset', 'Comparison', '$\\Delta$ macro [95\\% CI]', 'Decision', 'Port + 2.71', '$\\Delta$ micro [95\\% CI]', 'Worse'], rows, 'lllllll', size=r'\tiny'))
 
@@ -218,12 +218,12 @@ TEX = r"""\documentclass[a4paper,10pt]{article}
 \renewcommand{\thesection}{S\arabic{section}}
 \setlength{\tabcolsep}{4pt}\sloppy
 \newcommand{\ruT}[1]{{\fontencoding{T2A}\selectfont #1}}
-\title{Supplementary Material for\\ \emph{Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition: a multi-signer Uzbek Sign Language corpus and a compact pose encoder}}
+\title{Supplementary Material for\\ \emph{Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition: a multi-signer Uzbek Sign Language corpus and a pre-registered comparison of keypoint models}}
 \author{Maksadjon K. Onarkulov \and Mirsaid A. Yusupov\\ \small Fergana State University, Fergana, Uzbekistan}
 \date{}
 \begin{document}
 \maketitle
-\noindent All numbers were computed from the per-recording predictions of the runs by the analysis script released with the code (\texttt{tools/analyze.py}); confidence intervals are percentile bootstrap intervals with 2,000 resamples over test signers (SD-5) or 10,000 resamples over signers (LOSO).
+\noindent All numbers were computed from the per-recording predictions of the runs by the analysis scripts released with the code (\texttt{analysis/analyze.py}; tournament tables: \texttt{analysis/turnir.py}); confidence intervals are percentile bootstrap intervals with 2,000 resamples over test signers (SD-5) or 10,000 resamples over signers (LOSO).
 """ + '\n'.join(out) + '\n\\end{document}\n'
 (BUILD / 'supp.tex').write_text(TEX, encoding='utf-8')
 r = subprocess.run(['latexmk', '-pdf', '-g', '-interaction=nonstopmode', '-halt-on-error', 'supp.tex'], cwd=BUILD, capture_output=True, text=True, errors='replace')

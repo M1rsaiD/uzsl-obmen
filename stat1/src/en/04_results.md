@@ -1,6 +1,6 @@
 # Results
 
-All accuracies are top-1 percentages unless stated; brackets give 95% confidence intervals over signers; $\Delta$ denotes a paired difference. Every number in this section was computed from the per-recording predictions of the runs by one script released with the code.
+All accuracies are top-1 percentages unless stated; brackets give 95% confidence intervals over signers; $\Delta$ denotes a paired difference. Every number in this section was computed from the per-recording predictions of the runs by the analysis scripts released with the code (one for the tournament, one for all other results).
 
 ## Keypoint models on Russian Sign Language
 
