@@ -1,0 +1,240 @@
+{
+ "load_avg_1min": 0.869140625,
+ "torch_threads": 24,
+ "cpu": "i9-14900KF",
+ "commit": "f7d3856",
+ "force": true,
+ "when": "2026-12-05 09:10:00",
+ "Slovo": {
+  "A1": {
+   "gflops": 0.759608704,
+   "latency_ms": 10.130571987247095,
+   "params_m": 3.380714,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M7/slovo_a_ema/fold1/seed1",
+   "gpu_h_train_per_run": 0.068
+  },
+  "A2": {
+   "gflops": 0.195810688,
+   "latency_ms": 6.632321485085413,
+   "params_m": 3.141994,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M8/m85_slovo_a1_bez_grafa/fold1/seed0",
+   "gpu_h_train_per_run": 0.058
+  },
+  "MPK_large": {
+   "gflops": 1.330285568,
+   "latency_ms": 17.34802999999374,
+   "params_m": 10.268906,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M8/m83_slovo_a1_big/fold1/seed0",
+   "gpu_h_train_per_run": 0.096
+  },
+  "ST-GCN": {
+   "gflops": 1.97820928,
+   "latency_ms": 6.019591499352828,
+   "params_m": 3.409593,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M11G3/g3_slovo_stgcn_orig_mpkrec/fold1/seed0",
+   "gpu_h_train_per_run": 0.135
+  },
+  "SL-GCN": {
+   "gflops": 2.190321552,
+   "latency_ms": 19.97041146387346,
+   "params_m": 5.137273,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M11G2/g2_slovo_slgcn_orig_mpkrec/fold1/seed0",
+   "gpu_h_train_per_run": 0.297
+  },
+  "Sohn": {
+   "gflops": 0.16618368,
+   "latency_ms": 3.1371710065286607,
+   "params_m": 2.119175,
+   "T": 47,
+   "gpu_h_train_per_run": 0.43
+  },
+  "Sohn/shared": {
+   "gflops": 0.11337088,
+   "latency_ms": 3.067388024646789,
+   "params_m": 2.217735,
+   "T": 32,
+   "gpu_h_train_per_run": 0.3
+  },
+  "E1": {
+   "gflops": 0.431895552,
+   "latency_ms": 1.340087503194809,
+   "params_m": 3.534825,
+   "T": 64,
+   "src": "osnovnaya_model/runs/M8/m81_slovo_e1_transformer_e1rec/fold1/seed0",
+   "gpu_h_train_per_run": 0.02
+  },
+  "BiLSTM": {
+   "gflops": 0.62359808,
+   "latency_ms": 4.981696984032169,
+   "params_m": 11.000553,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/slovo_e16_bilstm/fold1/seed0",
+   "gpu_h_train_per_run": 0.024
+  },
+  "transformer2L": {
+   "gflops": 0.111373312,
+   "latency_ms": 0.980545999482274,
+   "params_m": 1.977321,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/slovo_e16_transformer/fold1/seed0",
+   "gpu_h_train_per_run": 0.011
+  },
+  "MLP": {
+   "gflops": 0.003609088,
+   "latency_ms": 0.3412179939914495,
+   "params_m": 1.550569,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/slovo_e16_mlp/fold1/seed0",
+   "gpu_h_train_per_run": 0.008
+  }
+ },
+ "Bukva": {
+  "A1": {
+   "gflops": 0.757254528,
+   "latency_ms": 10.69077497231774,
+   "params_m": 3.19389,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M7/bukva_a_ema/fold1/seed0",
+   "gpu_h_train_per_run": 0.01
+  },
+  "A2": {
+   "gflops": 0.193456512,
+   "latency_ms": 5.335327994544059,
+   "params_m": 2.95517,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M8/m85_bukva_a1_bez_grafa/fold1/seed0",
+   "gpu_h_train_per_run": 0.003
+  },
+  "MPK_large": {
+   "gflops": 1.327311872,
+   "latency_ms": 15.840444481000304,
+   "params_m": 10.02013,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M8/m83_bukva_a1_big/fold1/seed0",
+   "gpu_h_train_per_run": 0.015
+  },
+  "ST-GCN": {
+   "gflops": 1.977218048,
+   "latency_ms": 4.640998493414372,
+   "params_m": 3.160817,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M12/m12_1_bukva_stgcn_orig_A3/fold1/seed0",
+   "gpu_h_train_per_run": 0.014
+  },
+  "SL-GCN": {
+   "gflops": 2.18933032,
+   "latency_ms": 20.41999396169558,
+   "params_m": 4.888497,
+   "T": 32,
+   "src": "osnovnaya_model/runs/M12/m12_1_bukva_slgcn_orig_A3/fold1/seed0",
+   "gpu_h_train_per_run": 0.047
+  },
+  "Sohn": {
+   "gflops": 0.165440256,
+   "latency_ms": 1.4495429932139814,
+   "params_m": 1.746495,
+   "T": 47,
+   "gpu_h_train_per_run": 0.05
+  },
+  "Sohn/shared": {
+   "gflops": 0.11213184,
+   "latency_ms": 1.3655310031026602,
+   "params_m": 1.845055,
+   "T": 32,
+   "gpu_h_train_per_run": 0.04
+  },
+  "E1": {
+   "gflops": 0.43090432,
+   "latency_ms": 1.2902259768452495,
+   "params_m": 3.286049,
+   "T": 64,
+   "src": "osnovnaya_model/runs/M8/m81_bukva_e1_transformer_e1rec/fold1/seed0",
+   "gpu_h_train_per_run": 0.003
+  },
+  "BiLSTM": {
+   "gflops": 0.62112,
+   "latency_ms": 5.181646498385817,
+   "params_m": 10.008353,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/bukva_e16_bilstm/fold1/seed0",
+   "gpu_h_train_per_run": 0.004
+  },
+  "transformer2L": {
+   "gflops": 0.11038208,
+   "latency_ms": 1.5775925130583346,
+   "params_m": 1.728545,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/bukva_e16_transformer/fold1/seed0",
+   "gpu_h_train_per_run": 0.001
+  },
+  "MLP": {
+   "gflops": 0.001131008,
+   "latency_ms": 1.180293009383604,
+   "params_m": 0.558369,
+   "T": 32,
+   "src": "osnovnaya_model/runs/E1F/bukva_e16_mlp/fold1/seed0",
+   "gpu_h_train_per_run": 0.001
+  }
+ },
+ "UzSL": {
+  "A1": {
+   "gflops": 0.758832896,
+   "latency_ms": 11.632665526121855,
+   "params_m": 3.319147,
+   "T": 32,
+   "src": "uzsign_ai_v2/runs/loso/other/seed0",
+   "gpu_h_train_per_run": 0.038
+  },
+  "A2": {
+   "gflops": 0.19503488,
+   "latency_ms": 7.6837739907205105,
+   "params_m": 3.080427,
+   "T": 32,
+   "src": "osnovnaya_model/runs/TURNIR/train/UzSL/A2/native/transfer/other/seed0",
+   "gpu_h_train_per_run": 0.033
+  },
+  "MPK_large": {
+   "gflops": 1.3293056,
+   "latency_ms": 17.924023006344214,
+   "params_m": 10.186923,
+   "T": 32,
+   "src": "osnovnaya_model/runs/TURNIR/train/UzSL/MPK_large/native/transfer/other/seed0",
+   "gpu_h_train_per_run": 0.053
+  },
+  "ST-GCN": {
+   "gflops": 1.977882624,
+   "latency_ms": 4.637090984033421,
+   "params_m": 3.32761,
+   "T": 32,
+   "src": "osnovnaya_model/runs/TURNIR/train/UzSL/ST-GCN/shared/transfer/other/seed0",
+   "gpu_h_train_per_run": 0.045
+  },
+  "SL-GCN": {
+   "gflops": 2.189994896,
+   "latency_ms": 20.613354980014265,
+   "params_m": 5.05529,
+   "T": 32,
+   "src": "uzsign_ai_v2/runs/M12_slgcn_loso/other/seed0",
+   "gpu_h_train_per_run": 0.1
+  },
+  "Sohn": {
+   "gflops": 0.216516096,
+   "latency_ms": 1.6032969870138913,
+   "params_m": 1.99636,
+   "T": 61,
+   "gpu_h_train_per_run": 0.07
+  },
+  "Sohn/shared": {
+   "gflops": 0.11296256,
+   "latency_ms": 1.3668529863934964,
+   "params_m": 2.09492,
+   "T": 32,
+   "gpu_h_train_per_run": 0.05
+  }
+ }
+}
