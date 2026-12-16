@@ -1,0 +1,10 @@
+строк всего 65 ; число «хуже» меняется в 9
+  Slovo A1 − SL-GCN [native, scratch]: 113 → 111 из 188; печать 60 % → 59 % 
+  Slovo A1 − ST-GCN [native, scratch]: 105 → 104 из 188; печать 56 % → 55 % 
+  Slovo A1 − A2 [native, scratch]: 79 → 78 из 188; печать 42 % → 41 % 
+  Slovo A1 − MPK_large [native, scratch]: 109 → 108 из 188; печать 58 % → 57 % 
+  Bukva A1 − SL-GCN [native, scratch]: 20 → 19 из 155; печать 13 % → 12 % 
+  Bukva A1 − A2 [native, scratch]: 80 → 79 из 155; печать 52 % → 51 % 
+  Bukva A1 − MPK_large [native, scratch]: 57 → 56 из 155; печать 37 % → 36 % 
+  Bukva Sohn − SL-GCN [native, scratch]: 88 → 86 из 155; печать 57 % → 55 % 
+  Bukva Sohn − Sohn [native, scratch]: 115 → 114 из 155; печать 74 % → 74 % (печать та же)

@@ -70,7 +70,8 @@ for other in ('A1', 'SL-GCN'):
     ref[f'Bukva: Sohn - {other}'] = pair('Bukva', S(model='Sohn'), S(model=other), 0.95)
 for ds in ('Slovo', 'Bukva', 'UzSL'):  # группа 3: рецепт авторов против общего
     ref[f'{ds}: Sohn native - Sohn shared'] = pair(ds, S(model='Sohn', recipe='native'), S(model='Sohn', recipe='shared'), 0.95)
-for m in ('Sohn', 'A1', 'SL-GCN'):  # перенос − с нуля на корпусе
+ref['UzSL scratch: Sohn native - Sohn shared'] = pair('UzSL', S(model='Sohn', recipe='native', cond='scratch'), S(model='Sohn', recipe='shared', cond='scratch'), 0.95)  # П30
+for m in ('Sohn', 'A1', 'SL-GCN', 'A2', 'MPK_large', 'ST-GCN'):  # перенос − с нуля на корпусе, все шесть
     ref[f'UzSL: {m} transfer - scratch'] = pair('UzSL', S(model=m, cond='transfer'), S(model=m, cond='scratch'), 0.95)
 ref['UzSL: Sohnx5 - Sohn'] = pair('UzSL', S(model='Sohn', kind='ens_homo', members=5), S(model='Sohn'), 0.95)
 ref['Slovo: Sohnx5 - Sohn'] = pair('Slovo', S(model='Sohn', kind='ens_homo', members=5), S(model='Sohn'), 0.95)
@@ -78,7 +79,21 @@ for ds, comp in (('Slovo', 'A2+MPK_large+ST-GCN+SL-GCN×2'), ('UzSL', 'MPK_large
     ref[f'{ds}: mixed5 - Sohnx5'] = pair(ds, S(model=comp, kind='ens_mixed', members=5, recipe='native'), S(model='Sohn×5', kind='ens_mixed', members=5, recipe='native'), 0.95)
     ref[f'{ds}: mixed5 - Sohnx5']['composition'] = comp
 for k, p in ref.items(): p['verdict'] = verdict(p)
+# +2,71 к каждому сравнению переноса с другой моделью (П18): знак — по стороне, где стоит перенос
+for k, sgn in (('Bukva: Sohn - A1', 1), ('Bukva: Sohn - SL-GCN', 1), ('Slovo: mixed5 - Sohnx5', -1), ('UzSL: mixed5 - Sohnx5', -1)):
+    p = ref[k]; p['shifted'] = {'delta': p['delta'] + sgn * SHIFT, 'ci': [c + sgn * SHIFT for c in p['ci']]}
+    p['shifted']['verdict'] = verdict(p['shifted'])
 N['reference'] = ref
+# Э3 (П25): Sohn×3 − Sohn, 99 % перцентильный и t, нужны оба
+from scipy import stats
+N['e3'] = {}
+for ds in ('Slovo', 'UzSL'):
+    na, den, _ = per_signer(ds, 'Sohn', 'ens_homo', 3); nb, _, _ = per_signer(ds, 'Sohn')
+    d = 100 * np.array([float((na[s] - nb[s]) / den[s]) for s in ORDER[ds]])
+    idx = np.random.default_rng(BOOT[ds]['seed']).integers(0, len(d), (BMAIN, len(d)))
+    lo, hi = np.quantile(d[idx].mean(1), [0.005, 0.995]); h = stats.t.ppf(0.995, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d))
+    N['e3'][f'{ds}: Sohnx3 - Sohn'] = {'delta': d.mean(), 'ci': [lo, hi], 't_ci': [d.mean() - h, d.mean() + h],
+                                       'established': bool((lo > 0 and d.mean() - h > 0) or (hi < 0 and d.mean() + h < 0))}
 
 # самопроверка: главные пары = печать официального pairs.md (Δ, ДИ, micro)
 txt = open(OFF / 'pairs.md', encoding='utf-8').read()
@@ -88,6 +103,10 @@ for key, p in N['main'].items():
     line = f"| {ds} | наша реализация Sohn − {other} | {f2(p['delta'])} | [{f2(p['ci'][0])}; {f2(p['ci'][1])}] |"
     assert line in txt, line
     assert f"{f2(p['micro'])} [{f2(p['micro_ci'][0])}; {f2(p['micro_ci'][1])}]" in txt, key
+for key, p in N['e3'].items():  # Э3 = печать pairs.md
+    assert f"| {f2(p['delta'])} | [{f2(p['ci'][0])}; {f2(p['ci'][1])}] | [{f2(p['t_ci'][0])}; {f2(p['t_ci'][1])}] |" in txt, key
+p = ref['UzSL scratch: Sohn native - Sohn shared']  # П30, корпус с нуля
+assert f"| {f2(p['delta'])} | [{f2(p['ci'][0])}; {f2(p['ci'][1])}] |" in txt.split('Корпус с нуля:')[1]
 OUT.mkdir(parents=True, exist_ok=True)
 json.dump(N, open(OUT / 'turnir.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for k, p in {**N['main'], **ref}.items():

@@ -1,0 +1,39 @@
+Slovo: Sohn - A1                              +10.65 [+6.72; +15.07] better           хуже 18/188 лучше 138
+Slovo: Sohn - SL-GCN                          +7.70 [+4.45; +11.40] better           хуже 21/188 лучше 130
+UzSL: Sohn - A1                               +6.16 [+2.67; +8.69] better           хуже 1/10 лучше 9
+UzSL: Sohn - SL-GCN                           +3.58 [-1.14; +6.70] not established  хуже 2/10 лучше 8
+Slovo: A1 - SL-GCN                            -2.95 [-4.95; -0.91] worse            хуже 111/188 лучше 43
+Slovo: A1 - ST-GCN                            -2.61 [-4.66; -0.63] worse            хуже 104/188 лучше 51
+Slovo: A1 - A2                                +0.17 [-1.47; +1.88] not established  хуже 78/188 лучше 74
+Slovo: A1 - MPK_large                         -1.52 [-2.61; -0.42] worse            хуже 108/188 лучше 35
+UzSL: A1 - SL-GCN                             -2.59 [-4.53; -0.99] worse            хуже 8/10 лучше 2
+UzSL: A1 - ST-GCN                             +2.08 [+0.21; +4.15] better           хуже 3/10 лучше 7
+UzSL: A1 - A2                                 +0.61 [-0.62; +1.76] not established  хуже 4/10 лучше 6
+UzSL: A1 - MPK_large                          -0.75 [-1.66; +0.15] not established  хуже 8/10 лучше 2
+Bukva: A1 - SL-GCN                            +3.67 [+2.92; +4.47] better           хуже 19/155 лучше 114
+Bukva: A1 - ST-GCN                            +6.54 [+5.56; +7.55] better           хуже 11/155 лучше 134
+Bukva: A1 - A2                                -0.89 [-1.34; -0.45] worse            хуже 79/155 лучше 35
+Bukva: A1 - MPK_large                         +0.20 [-0.16; +0.56] not established  хуже 56/155 лучше 58
+Bukva: Sohn - A1                              -6.11 [-7.39; -4.93] worse            хуже 120/155 лучше 19
+Bukva: Sohn - SL-GCN                          -2.43 [-3.94; -1.00] worse            хуже 86/155 лучше 50
+Slovo: Sohn native - Sohn shared              +6.33 [+4.55; +8.32] better           хуже 25/188 лучше 123
+Bukva: Sohn native - Sohn shared              -5.05 [-5.98; -4.16] worse            хуже 114/155 лучше 18
+UzSL: Sohn native - Sohn shared               +6.30 [+4.98; +8.33] better           хуже 0/10 лучше 10
+UzSL scratch: Sohn native - Sohn shared       -7.28 [-10.63; -3.88] worse            хуже 9/10 лучше 1
+UzSL: Sohn transfer - scratch                 +24.48 [+20.53; +28.40] better           хуже 0/10 лучше 10
+UzSL: A1 transfer - scratch                   +14.40 [+11.17; +17.99] better           хуже 0/10 лучше 10
+UzSL: SL-GCN transfer - scratch               +15.89 [+12.32; +19.91] better           хуже 0/10 лучше 10
+UzSL: A2 transfer - scratch                   +14.43 [+11.19; +18.37] better           хуже 0/10 лучше 10
+UzSL: MPK_large transfer - scratch            +17.85 [+13.49; +22.57] better           хуже 0/10 лучше 10
+UzSL: ST-GCN transfer - scratch               +17.16 [+13.41; +21.33] better           хуже 0/10 лучше 10
+UzSL: Sohnx5 - Sohn                           +1.68 [+1.02; +2.31] better           хуже 1/10 лучше 9
+Slovo: Sohnx5 - Sohn                          +1.08 [+0.44; +1.76] better           хуже 37/188 лучше 88
+Slovo: mixed5 - Sohnx5                        -3.58 [-5.55; -1.77] worse            хуже 97/188 лучше 42
+UzSL: mixed5 - Sohnx5                         -0.77 [-2.97; +1.74] not established  хуже 6/10 лучше 4
+самопроверка против pairs.md: главные пары совпали
+Bukva: Sohn - A1 +2,71: -3.3954 [-4.6838; -2.2184] worse
+Bukva: Sohn - SL-GCN +2,71: +0.2753 [-1.2295; +1.7056] not established
+Slovo: mixed5 - Sohnx5 +2,71: -6.2880 [-8.2572; -4.4753] worse
+UzSL: mixed5 - Sohnx5 +2,71: -3.4798 [-5.6807; -0.9722] worse
+Slovo: Sohnx3 - Sohn Э3: +0.4953 перц [-0.0328; +1.0314] t [-0.0419; +1.0324] установлено=False
+UzSL: Sohnx3 - Sohn Э3: +1.0401 перц [+0.3911; +1.5322] t [+0.2485; +1.8317] установлено=True

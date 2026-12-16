@@ -182,20 +182,28 @@ out.append(r'\section{Keypoint availability in the UzSL corpus}' + '\n' +
 
 # ---------------------------------------------------------------- v2.5: турнир (out/turnir.json, tools/turnir.py)
 T = json.load(open(ROOT / 'out' / 'turnir.json', encoding='utf-8'))
-DS = {'Slovo': 'Slovo', 'Bukva': 'Bukva', 'UzSL': 'UzSL corpus'}
+DS = {'Slovo': 'Slovo', 'Bukva': 'Bukva', 'UzSL': 'UzSL', 'UzSL scratch': 'UzSL, from scratch'}
 NM = {'A1': 'MPE-A1', 'A2': 'MPE-A2', 'MPK_large': 'MPE large', 'SL-GCN': 'SL-GCN', 'ST-GCN': 'ST-GCN', 'Sohn': 'port of Sohn', 'Sohnx5': 'port of Sohn $\\times$5',
-      'Sohn native': 'port (authors\' recipe)', 'Sohn shared': 'port (shared recipe)', 'mixed5': 'best mixed ensemble of 5', 'Sohn transfer': 'port: pretrained', 'A1 transfer': 'MPE-A1: pretrained', 'SL-GCN transfer': 'SL-GCN: pretrained', 'scratch': 'from scratch'}
+      'Sohn native': 'port (authors\' recipe)', 'Sohn shared': 'port (shared recipe)', 'mixed5': 'best mixed ensemble of 5'}
 VD = {'better': 'better', 'worse': 'worse', 'not established': 'not established'}
-def side(x): return NM.get(x.strip(), x.strip())
 rows = []
 for k, p in T['reference'].items():
     ds, comp = k.split(': '); a, b = comp.split(' - ')
-    lab = f'{side(a)} $-$ {side(b)}' if 'transfer' not in a else side(a) + ' $-$ ' + side(b).replace('from scratch', 'from scratch')
-    rows.append([DS[ds], lab, dci(p), VD[p['verdict']], dci({'delta': p['micro'], 'ci': p['micro_ci']}), f"{p['worse']}/{p['n_signers']}"])
+    lab = f'{NM[a.split()[0]]}: pretrained $-$ from scratch' if a.endswith('transfer') else f'{NM[a]} $-$ {NM[b]}'
+    sh = (dci(p['shifted']) if p['shifted']['verdict'] == p['verdict'] else '\\textbf{%s}' % dci(p['shifted'])) if 'shifted' in p else '---'
+    rows.append([DS[ds], lab, dci(p), VD[p['verdict']], sh, dci({'delta': p['micro'], 'ci': p['micro_ci']}), f"{p['worse']}/{p['n_signers']}"])
+e3 = T['e3']; f3 = lambda k: f"{sg(e3[k]['delta'], 2)} [{sg(e3[k]['ci'][0], 2)}; {sg(e3[k]['ci'][1], 2)}] and [{sg(e3[k]['t_ci'][0], 2)}; {sg(e3[k]['t_ci'][1], 2)}]"
+assert not e3['Slovo: Sohnx3 - Sohn']['established'] and e3['UzSL: Sohnx3 - Sohn']['established']
 out.append(r'\section{Pre-registered tournament: reference comparisons}' + '\n' +
-           "Table~\\ref{tab:s_turnir} gives the reference comparisons of the tournament quoted in Section 6.8 of the article (single models and main recipes unless stated; Slovo and Bukva under SD-5, the UzSL corpus under LOSO after pretraining). They are reported with 95\\% CIs over test signers (2,000 bootstrap replicates for Slovo and Bukva, 10,000 for the corpus) and are not among the eight registered main comparisons; the differences between pretrained and from-scratch training and between five seeds of the port and one were computed after the tournament. Signers worse: test signers on whom the first model is less accurate, ties not counted. The frozen protocol, all comparisons printed by the evaluation code and the per-recording results are documented with the code {\\color{red}[release to be confirmed by the authors]}.\n" +
+           "Table~\\ref{tab:s_turnir} gives the reference comparisons of the tournament quoted in Section 6.8 of the article (single models and main recipes unless stated; Slovo and Bukva under SD-5, the UzSL corpus under LOSO after pretraining unless stated). They are reported with 95\\% CIs over test signers (2,000 bootstrap replicates for Slovo and Bukva, 10,000 for the corpus) and are not among the eight registered main comparisons; the differences between pretrained and from-scratch training and between five seeds of the port and one were computed after the tournament. Where the port is one side of a comparison with another model, the comparison is also given with the port's accuracy raised by its fidelity shortfall of 2.71 points (Section 5.2 of the article). Worse: test signers on whom the first model is less accurate, counted exactly; the frozen evaluation code also counts some exact ties as losses, which raises this count by one or two signers in nine rows. Port + 2.71: in bold where the decision differs from the unshifted one. " +
+           f"The one registered reference comparison, three seeds of the port against one (99\\% percentile and t intervals, both required), gives {f3('Slovo: Sohnx3 - Sohn')} points on Slovo (not established) and {f3('UzSL: Sohnx3 - Sohn')} on the corpus (established). " +
+           "From scratch, the authors' recipe of the port, defined in epochs, trains for 1,200--1,800 steps of 512 clips on a corpus fold (0.6--0.9 M clips), whereas MPE-A1 and SL-GCN are trained for 26,609--38,992 steps of 128 (3.4--5.0 M), so the pretrained $-$ from-scratch differences of the port and of the other models are not comparable. " +
+           "The eight registered modifications of the port were five of its input, the body-part tokens of MPE in place of its input projection, an exponential moving average of the weights, and class-balanced sampling with a cosine classifier. " +
+           "The correction of the rounding error in the admission check (Section 4.4 of the article) also restored the five-seed ensembles of MPE-A1, the larger MPE and SL-GCN on the corpus and changed the mixed ensembles chosen there (against five seeds of the port: $-$0.77 instead of $-$0.55 points). " +
+           "The five modifications of the port's input had first been tested in a separate series whose validation signers are the test signers of the corpus; that series was therefore not used for the tournament, and none of the five was accepted there either. " +
+           "The frozen protocol, all comparisons printed by the evaluation code and the per-recording results are documented with the code {\\color{red}[release to be confirmed by the authors]}.\n" +
            table('s_turnir', 'Reference comparisons of the tournament: paired difference of top-1 accuracy, macro-average over test signers [95\\% CI].',
-                 ['Dataset', 'Comparison', '$\\Delta$ macro [95\\% CI]', 'Decision', '$\\Delta$ micro [95\\% CI]', 'Signers worse'], rows, 'llllll', size=r'\scriptsize'))
+                 ['Dataset', 'Comparison', '$\\Delta$ macro [95\\% CI]', 'Decision', 'Port + 2.71', '$\\Delta$ micro [95\\% CI]', 'Worse'], rows, 'lllllll', size=r'\tiny'))
 
 TEX = r"""\documentclass[a4paper,10pt]{article}
 \usepackage[T2A,T1]{fontenc}

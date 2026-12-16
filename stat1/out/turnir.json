@@ -3898,7 +3898,15 @@
    "worse": 120,
    "n_signers": 155,
    "better_signers": 19,
-   "verdict": "worse"
+   "verdict": "worse",
+   "shifted": {
+    "delta": -3.395351327452121,
+    "ci": [
+     -4.683824855677629,
+     -2.2184022456212107
+    ],
+    "verdict": "worse"
+   }
   },
   "Bukva: Sohn - SL-GCN": {
    "delta": -2.434712026903214,
@@ -3915,7 +3923,15 @@
    "worse": 86,
    "n_signers": 155,
    "better_signers": 50,
-   "verdict": "worse"
+   "verdict": "worse",
+   "shifted": {
+    "delta": 0.2752879730967859,
+    "ci": [
+     -1.2295424964298896,
+     1.7056449443112236
+    ],
+    "verdict": "not established"
+   }
   },
   "Slovo: Sohn native - Sohn shared": {
    "delta": 6.328109786882176,
@@ -3968,6 +3984,23 @@
    "better_signers": 10,
    "verdict": "better"
   },
+  "UzSL scratch: Sohn native - Sohn shared": {
+   "delta": -7.284761909145218,
+   "ci": [
+    -10.629476282516443,
+    -3.8791851921514673
+   ],
+   "level": 0.95,
+   "micro": -7.967097532314924,
+   "micro_ci": [
+    -11.792002016712665,
+    -4.445341243561443
+   ],
+   "worse": 9,
+   "n_signers": 10,
+   "better_signers": 1,
+   "verdict": "worse"
+  },
   "UzSL: Sohn transfer - scratch": {
    "delta": 24.479668470221643,
    "ci": [
@@ -4013,6 +4046,57 @@
    "micro_ci": [
     11.868851811310245,
     15.902530395804346
+   ],
+   "worse": 0,
+   "n_signers": 10,
+   "better_signers": 10,
+   "verdict": "better"
+  },
+  "UzSL: A2 transfer - scratch": {
+   "delta": 14.429767972777915,
+   "ci": [
+    11.19332010174687,
+    18.367644030442236
+   ],
+   "level": 0.95,
+   "micro": 12.27967097532315,
+   "micro_ci": [
+    10.603754930074006,
+    14.493632504548213
+   ],
+   "worse": 0,
+   "n_signers": 10,
+   "better_signers": 10,
+   "verdict": "better"
+  },
+  "UzSL: MPK_large transfer - scratch": {
+   "delta": 17.853341646744198,
+   "ci": [
+    13.494285262602071,
+    22.574846234275867
+   ],
+   "level": 0.95,
+   "micro": 14.892283587935765,
+   "micro_ci": [
+    12.387914993528277,
+    18.442091056495492
+   ],
+   "worse": 0,
+   "n_signers": 10,
+   "better_signers": 10,
+   "verdict": "better"
+  },
+  "UzSL: ST-GCN transfer - scratch": {
+   "delta": 17.161723615581337,
+   "ci": [
+    13.405282777368704,
+    21.33114547211384
+   ],
+   "level": 0.95,
+   "micro": 14.325793184488838,
+   "micro_ci": [
+    12.512102271812072,
+    17.83804303588662
    ],
    "worse": 0,
    "n_signers": 10,
@@ -4069,7 +4153,15 @@
    "n_signers": 188,
    "better_signers": 42,
    "composition": "A2+MPK_large+ST-GCN+SL-GCN×2",
-   "verdict": "worse"
+   "verdict": "worse",
+   "shifted": {
+    "delta": -6.288049673987645,
+    "ci": [
+     -8.257202808536668,
+     -4.4753444348506095
+    ],
+    "verdict": "worse"
+   }
   },
   "UzSL: mixed5 - Sohnx5": {
    "delta": -0.7698419888287703,
@@ -4087,7 +4179,41 @@
    "n_signers": 10,
    "better_signers": 4,
    "composition": "MPK_large×2+ST-GCN+SL-GCN×2*",
-   "verdict": "not established"
+   "verdict": "not established",
+   "shifted": {
+    "delta": -3.4798419888287704,
+    "ci": [
+     -5.680657167255021,
+     -0.9721683418195473
+    ],
+    "verdict": "worse"
+   }
+  }
+ },
+ "e3": {
+  "Slovo: Sohnx3 - Sohn": {
+   "delta": 0.49529685419533115,
+   "ci": [
+    -0.03283837020543749,
+    1.0313663855410384
+   ],
+   "t_ci": [
+    -0.04185605146532562,
+    1.0324497598559879
+   ],
+   "established": false
+  },
+  "UzSL: Sohnx3 - Sohn": {
+   "delta": 1.0401177262059993,
+   "ci": [
+    0.3910544799229659,
+    1.5321893648741327
+   ],
+   "t_ci": [
+    0.24853323682462092,
+    1.8317022155873777
+   ],
+   "established": true
   }
  }
 }

@@ -8,7 +8,7 @@
 - `src/refs_v2.json` — библиография (CSL-JSON, 41 запись).
 - `tools/analyze.py` — **источник чисел** (кроме турнира — `tools/turnir.py`): читает выгрузку `k2_k3/0001_article1_exports`, пишет `out/numbers.json` и рисунки `out/figures/`.
   Запуск: `python3 -I tools/analyze.py ../k2_k3/0001_article1_exports out` (≈ 35 с; pandas, numpy, matplotlib).
-- `tools/turnir.py` — числа турнира (v2.5): читает векторы `k2_k3/0114_turnir_export` и сводку `k2_k3/0112_v3`, пишет `out/turnir.json`; главные пары сверяет с `pairs.md` (assert). Запуск: `python3 -I tools/turnir.py ../k2_k3/0114_turnir_export ../k2_k3/0112_v3 out`. Доля исполнителей с ухудшением — точно (ничьи не считаются, к3 0079).
+- `tools/turnir.py` — числа турнира (v2.5): читает векторы `k2_k3/0114_turnir_export` и сводку `k2_k3/0112_v3`, пишет `out/turnir.json`; главные пары сверяет с `pairs.md` (assert). Запуск: `python3 -I tools/turnir.py ../k2_k3/0114_turnir_export ../k2_k3/0112_v3 out`. Доля исполнителей с ухудшением — точно (ничьи не считаются, к3 0079). С v2.5.1 (к2 0115) — ещё перенос − с нуля у всех шести моделей, корпус с нуля (П30), Э3 ×3 − ×1 (99 % перцентильный и t) и +2,71 в четырёх справочных строках; Э3 и П30 сверяются с `pairs.md` (assert).
 - `tools/build.py` — сборка статьи: `python3 -I tools/build.py en` / `ru` → `build/<lang>/main.tex`, `main.pdf` (шаблон KeAi `cas-dc`, latexmk), `article.docx` (pandoc + ieee.csl). Пути к рисункам статьи 1 из репозитория диссертации и к `ieee.csl` заданы в начале файла — поправить под свою машину.
 - `tools/supp.py` — дополнительные материалы: `python3 -I tools/supp.py` → `build/supp/supp.pdf` + CSV по классам.
 - `out/numbers.json`, `out/figures/` — результат `analyze.py` на выгрузке 0001 (05.11.2026).
