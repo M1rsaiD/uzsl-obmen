@@ -180,12 +180,29 @@ out.append(r'\section{Keypoint availability in the UzSL corpus}' + '\n' +
            f"Table~\\ref{{tab:s_qc}} summarises, over the {int(Q['n_frames']['count']):,} recordings of the corpus, the length in frames and the share of frames in which MediaPipe Holistic returned each body part (the detector's presence flags at the default thresholds).\n" +
            table('s_qc', 'Length and keypoint availability of the corpus recordings.', ['Quantity', 'Mean', 'SD', 'Min', 'Q1', 'Median', 'Q3', 'Max'], rows, 'lrrrrrrr'))
 
+# ---------------------------------------------------------------- v2.5: турнир (out/turnir.json, tools/turnir.py)
+T = json.load(open(ROOT / 'out' / 'turnir.json', encoding='utf-8'))
+DS = {'Slovo': 'Slovo', 'Bukva': 'Bukva', 'UzSL': 'UzSL corpus'}
+NM = {'A1': 'MPE-A1', 'A2': 'MPE-A2', 'MPK_large': 'MPE large', 'SL-GCN': 'SL-GCN', 'ST-GCN': 'ST-GCN', 'Sohn': 'port of Sohn', 'Sohnx5': 'port of Sohn $\\times$5',
+      'Sohn native': 'port (authors\' recipe)', 'Sohn shared': 'port (shared recipe)', 'mixed5': 'best mixed ensemble of 5', 'Sohn transfer': 'port: pretrained', 'A1 transfer': 'MPE-A1: pretrained', 'SL-GCN transfer': 'SL-GCN: pretrained', 'scratch': 'from scratch'}
+VD = {'better': 'better', 'worse': 'worse', 'not established': 'not established'}
+def side(x): return NM.get(x.strip(), x.strip())
+rows = []
+for k, p in T['reference'].items():
+    ds, comp = k.split(': '); a, b = comp.split(' - ')
+    lab = f'{side(a)} $-$ {side(b)}' if 'transfer' not in a else side(a) + ' $-$ ' + side(b).replace('from scratch', 'from scratch')
+    rows.append([DS[ds], lab, dci(p), VD[p['verdict']], dci({'delta': p['micro'], 'ci': p['micro_ci']}), f"{p['worse']}/{p['n_signers']}"])
+out.append(r'\section{Pre-registered tournament: reference comparisons}' + '\n' +
+           "Table~\\ref{tab:s_turnir} gives the reference comparisons of the tournament quoted in Section 6.8 of the article (single models and main recipes unless stated; Slovo and Bukva under SD-5, the UzSL corpus under LOSO after pretraining). They are reported with 95\\% CIs over test signers (2,000 bootstrap replicates for Slovo and Bukva, 10,000 for the corpus) and are not among the eight registered main comparisons; the differences between pretrained and from-scratch training and between five seeds of the port and one were computed after the tournament. Signers worse: test signers on whom the first model is less accurate, ties not counted. The frozen protocol, all comparisons printed by the evaluation code and the per-recording results are documented with the code {\\color{red}[release to be confirmed by the authors]}.\n" +
+           table('s_turnir', 'Reference comparisons of the tournament: paired difference of top-1 accuracy, macro-average over test signers [95\\% CI].',
+                 ['Dataset', 'Comparison', '$\\Delta$ macro [95\\% CI]', 'Decision', '$\\Delta$ micro [95\\% CI]', 'Signers worse'], rows, 'llllll', size=r'\scriptsize'))
+
 TEX = r"""\documentclass[a4paper,10pt]{article}
 \usepackage[T2A,T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[russian,english]{babel}
 \usepackage[margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,longtable,float,textcomp}
+\usepackage{amsmath,amssymb,booktabs,longtable,float,textcomp,xcolor}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}

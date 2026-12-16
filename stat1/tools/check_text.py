@@ -16,6 +16,10 @@ def walk(o):
     elif isinstance(o, list):
         for v in o: walk(v)
 walk(N)
+T = json.load(open('out/turnir.json'))  # v2.5: турнир (tools/turnir.py)
+walk(T)
+for o in list(T['main'].values()) + list(T['reference'].values()): add(*o['micro_ci'])
+for r in T['summary']: add(float(r['top1_lo']), float(r['top1_hi']))
 txt = ''.join(open(p, encoding='utf-8').read() for p in sorted(glob.glob(f'src/{lang}/*.md')))
 if lang == 'ru': txt = re.sub(r'(\d),(\d)', r'\1.\2', txt)
 ivs = re.findall(r'\[[+−]?\d+\.\d; [+−]?\d+\.\d\]', txt)

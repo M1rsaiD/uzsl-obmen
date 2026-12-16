@@ -14,6 +14,7 @@ NOPDF = '--no-pdf' in sys.argv
 SRC = ROOT / 'src' / LANG; OUT = ROOT / 'out'; BUILD = ROOT / 'build' / LANG; BUILD.mkdir(parents=True, exist_ok=True)
 FIGSRC = Path('/home/claude/dissertatsiya/05-my-articles/2026-uzsl-rsl-transfer/figures')
 N = json.load(open(OUT / 'numbers.json', encoding='utf-8'))
+TJ = json.load(open(OUT / 'turnir.json', encoding='utf-8'))  # турнир: tools/turnir.py (v2.5)
 RU = LANG == 'ru'
 
 # ---------------------------------------------------------------- тексты подписей (en / ru)
@@ -32,6 +33,10 @@ T = {
               'Внешние источники, итоговые модели на всём корпусе (одна затравка), без подстройки. Оцениваются только видео, чей знак входит в голову модели; для словаря — только видео, метка которых точно совпадает с классом корпуса, точность усреднена по словам. Интервалы — бутстреп по записям (N01, один ведущий) или по словам (словарь).'),
  'pilot': ('UzSL pilot with training budgets fixed in advance (MPE-A1 unless stated; three seeds × two folds): top-1 pooled over the two test participants, with participants 002 / 003 in parentheses. Every pretrained condition is better than training from scratch at the same step in all six seed–fold pairs.',
            'Пилот УзЖЯ с бюджетами, заданными заранее (МПК-A1, если не указано; три затравки × два фолда): top-1 по записям обоих тестовых участников, в скобках — участники 002 / 003. Каждое условие с предобучением лучше обучения с нуля на той же ступени во всех шести парах.'),
+ 'turnir_models': ('Pre-registered tournament: top-1 accuracy, macro-average over test signers [99% CI, 20,000 bootstrap replicates over signers]. Slovo and Bukva: SD-5; UzSL corpus: LOSO after pretraining on Slovo + Bukva (682 classes). A single model is the mean over five seeds per recording; an ensemble averages the softmax outputs of five seeds. Recipe: the authors\' recipe or our shared recipe (Section 5.3); "main": the recipe fixed in advance as the better one on validation data. Cost per clip on Slovo for the main recipe: parameters at inference, GFLOPs and median CPU latency (Intel Core i9-14900KF, float32, batch 1) at the test window, 32 frames for MPE and the graph networks and the median clip length of 47 frames for the port of Sohn\'s model, which reads clips of variable length (61 frames on the corpus: 0.22 GFLOPs, 1.6 ms). Four runs that failed the pre-registered reproduction check were excluded (ST-GCN on the corpus: four seeds for two signers; no five-seed ensemble).',
+                   'Турнир с предрегистрацией: точность top-1, среднее по тестовым исполнителям [99 % ДИ, 20 000 бутстреп-повторов по исполнителям]. Slovo и Bukva — SD-5; корпус УзЖЯ — LOSO после предобучения на Slovo + Bukva (682 класса). Одиночная модель — среднее по пяти затравкам на запись; ансамбль усредняет softmax пяти затравок. Рецепт — авторов или наш общий (раздел 5.3); «главный» — рецепт, заранее закреплённый как лучший по валидации. Цена на клип Slovo для главного рецепта: параметры при выводе, GFLOPs и медианная задержка на ЦП (Intel Core i9-14900KF, float32, batch 1) на окне проверки — 32 кадра у МПК и графовых сетей и медианная длина клипа 47 кадров у переноса модели Sohn, которая читает клипы переменной длины (на корпусе 61 кадр: 0,22 GFLOPs, 1,6 мс). Исключены четыре прогона, не прошедшие предрегистрированную проверку воспроизводимости (ST-GCN на корпусе: четыре затравки у двух исполнителей; ансамбля из пяти нет).'),
+ 'turnir_pairs': ('Pre-registered main comparisons of the tournament (single models, main recipes): paired difference of top-1 accuracy, macro-average over test signers, with 99.875% CIs (family-wise level 99% over eight comparisons, 20,000 bootstrap replicates over signers). "Port + 2.71": the same comparison with the accuracy of the port raised by its shortfall in the fidelity check (Section 5.2). Signers worse: test signers on whom the port is less accurate (ties are not counted). The other four main comparisons, of a modified port with MPE-A1 and SL-GCN, coincide with these rows, because no modification was accepted.',
+                  'Главные сравнения турнира с предрегистрацией (одиночные модели, главные рецепты): парная разность точности top-1, среднее по тестовым исполнителям, 99,875 % ДИ (семейный уровень 99 % на восемь сравнений, 20 000 бутстреп-повторов по исполнителям). «Перенос + 2,71» — то же сравнение, где точность переноса поднята на его недобор в проверке точности переноса (раздел 5.2). «Исполнители хуже» — тестовые исполнители, на которых перенос менее точен (ничьи не считаются). Остальные четыре главных сравнения — изменённого переноса с МПК-A1 и SL-GCN — совпадают с этими строками, потому что ни одно изменение не принято.'),
  'robustness': ('Top-1 accuracy of MPE-A1 and MPE-A2 under keypoint corruption (SD-5, three seeds × five folds). $p$: share of frames without the dominant hand; $\\sigma$: Gaussian noise as a fraction of the frame width; $\\Delta$: paired difference A2 − A1 [95% CI].',
                 'Точность top-1 МПК-A1 и МПК-A2 при искажении точек (SD-5, три затравки × пять фолдов). $p$ — доля кадров без ведущей кисти; $\\sigma$ — гауссов шум в долях ширины кадра; $\\Delta$ — парная разность A2 − A1 [95 % ДИ].'),
 }
@@ -63,7 +68,7 @@ def md_table(label, caption, header, rows):
     out = [f'**{("Таблица" if RU else "Table")} {TABNO[label]}.** {caption}', '', '| ' + ' | '.join(header) + ' |', '|' + '|'.join('---' for _ in header) + '|']
     out += ['| ' + ' | '.join(str(c).replace('|', '/') for c in (r if not isinstance(r, str) else [f'*{r}*'] + [''] * (len(header) - 1))) + ' |' for r in rows]
     return '\n'.join(out) + '\n'
-TABNO = {'datasets': 1, 'corpus': 2, 'rsl_main': 3, 'official': 4, 'loso': 5, 'external': 6, 'pilot': 7, 'robustness': 8}
+TABNO = {'datasets': 1, 'corpus': 2, 'rsl_main': 3, 'official': 4, 'loso': 5, 'external': 6, 'pilot': 7, 'robustness': 8, 'turnir_models': 9, 'turnir_pairs': 10}
 FIGNO = {'fig1_signs': 1, 'fig2_protocol': 2, 'fig3_architecture': 3, 'fig5_cost': 4, 'fig6_ablations': 5, 'fig_loso_signers': 6, 'fig7_transfer': 7, 'fig8_valtest': 8, 'fig_confusions': 9}
 
 # ---------------------------------------------------------------- таблицы
@@ -160,10 +165,45 @@ def t_robustness():
         a = R[f'slovo p={p} σ={s}']; b = R[f'bukva p={p} σ={s}']
         rows.append([lab if not RU else lab.replace('0.25', '0,25').replace('0.5', '0,5').replace('0.01', '0,01').replace('0.02', '0,02'), fmt(a['A1']), fmt(a['A2']), delta(a['delta_A2_A1']), fmt(b['A1']), fmt(b['A2']), delta(b['delta_A2_A1'])])
     return h, rows, 'lrrlrrl'
-TABLES = {'datasets': t_datasets, 'corpus': t_corpus, 'rsl_main': t_rsl_main, 'official': t_official, 'loso': t_loso, 'external': t_external, 'pilot': t_pilot, 'robustness': t_robustness}
-WIDE = {'datasets': True, 'corpus': True, 'rsl_main': True, 'official': True, 'loso': True, 'external': True, 'pilot': True, 'robustness': True}
-SIZE = {'rsl_main': r'\scriptsize', 'pilot': r'\footnotesize', 'corpus': r'\footnotesize', 'loso': r'\scriptsize', 'external': r'\footnotesize', 'official': r'\footnotesize', 'datasets': r'\footnotesize'}
-COLSEP = {'rsl_main': '3pt', 'loso': '3pt', 'corpus': '4pt', 'datasets': '4pt'}
+def _row(ds, model, kind='single', members='1', recipe=None, cond=None):
+    rec = recipe or ('shared' if model in ('SL-GCN', 'ST-GCN') else 'native')
+    cond = cond or ('transfer' if ds == 'UzSL' else 'scratch')
+    for r in TJ['summary']:
+        if (r['dataset'], r['model'], r['kind'], r['members'], r['recipe'], r['condition']) == (ds, model, kind, str(members), rec, cond): return r
+    return None
+TLAB = {'Sohn': ("Sohn (2023), our port", 'Sohn (2023), наш перенос'), 'A1': ('MPE-A1', 'МПК-A1'), 'A2': ('MPE-A2', 'МПК-A2'), 'MPK_large': ('MPE, D = 256, N = 6', 'МПК, D = 256, N = 6'),
+        'SL-GCN': ('SL-GCN, released', 'SL-GCN, оригинал'), 'ST-GCN': ('ST-GCN, released', 'ST-GCN, оригинал')}
+def t_turnir_models():
+    h = (['Model', 'Recipe', 'Params (M)', 'GFLOPs', 'CPU (ms)', 'Slovo', 'Bukva', 'UzSL corpus'] if not RU else ['Модель', 'Рецепт', 'Парам., млн', 'GFLOPs', 'ЦП, мс', 'Slovo', 'Bukva', 'Корпус УзЖЯ'])
+    AUT, SH, MAIN = ("authors'", 'shared', ' (main)') if not RU else ('авторов', 'общий', ' (главный)')
+    def acc(r): return f"{fmt(float(r['top1']))} {ci([float(r['top1_lo']), float(r['top1_hi'])])}" if r else '---'
+    rows = ['Single models' if not RU else 'Одиночные модели']
+    spec = [('Sohn', 'native', AUT + MAIN), ('Sohn', 'shared', SH), ('A1', 'native', SH + MAIN), ('A2', 'native', SH + MAIN), ('MPK_large', 'native', SH + MAIN),
+            ('SL-GCN', 'shared', SH + MAIN), ('SL-GCN', 'native', AUT), ('ST-GCN', 'shared', SH + MAIN), ('ST-GCN', 'native', AUT)]
+    for m, rec, lab in spec:
+        c = _row('Slovo', m, recipe=rec); main = 'main' in lab or 'главн' in lab
+        cost = [fmt(float(c['params_m']), 2), fmt(float(c['gflops']), 2), fmt(float(c['latency_ms']), 1)] if main else ['', '', '']
+        rows.append([TLAB[m][1 if RU else 0], lab] + cost + [acc(_row(ds, m, recipe=rec)) for ds in ('Slovo', 'Bukva', 'UzSL')])
+    rows.append('Ensembles of five seeds, main recipe' if not RU else 'Ансамбли из пяти затравок, главный рецепт')
+    for m in ('Sohn', 'A1', 'A2', 'MPK_large', 'SL-GCN', 'ST-GCN'):
+        c = _row('Slovo', m, 'ens_homo', 5)
+        rows.append([TLAB[m][1 if RU else 0] + ' ×5', '', fmt(float(c['params_m']), 1), fmt(float(c['gflops']), 2), fmt(float(c['latency_ms']), 1)] + [acc(_row(ds, m, 'ens_homo', 5)) for ds in ('Slovo', 'Bukva', 'UzSL')])
+    return h, rows, 'llrrrlll'
+def t_turnir_pairs():
+    h = (['Dataset', 'Comparison', '$\\Delta$ [99.875% CI]', 'Decision', 'Port + 2.71', 'Decision', '$\\Delta$ micro', 'Signers worse'] if not RU else
+         ['Набор', 'Сравнение', '$\\Delta$ [99,875 % ДИ]', 'Вывод', 'Перенос + 2,71', 'Вывод', '$\\Delta$ micro', 'Исп. хуже'])
+    V = {'better': 'better', 'worse': 'worse', 'not established': 'not established'} if not RU else {'better': 'лучше', 'worse': 'хуже', 'not established': 'не установлено'}
+    rows = []
+    for key, p in TJ['main'].items():
+        ds, comp = key.split(': '); other = comp.split(' - ')[1]
+        lab = f"{'port' if not RU else 'перенос'} − {TLAB[other][1 if RU else 0]}"
+        rows.append([ds if ds != 'UzSL' else ('UzSL corpus' if not RU else 'корпус УзЖЯ'), lab, delta(p), V[p['verdict']], delta(p['shifted']), V[p['shifted']['verdict']],
+                     delta({'delta': p['micro'], 'ci': p['micro_ci']}), f"{p['worse']}/{p['n_signers']}"])
+    return h, rows, 'lllllllr'
+TABLES = {'datasets': t_datasets, 'corpus': t_corpus, 'rsl_main': t_rsl_main, 'official': t_official, 'loso': t_loso, 'external': t_external, 'pilot': t_pilot, 'robustness': t_robustness, 'turnir_models': t_turnir_models, 'turnir_pairs': t_turnir_pairs}
+WIDE = {'datasets': True, 'corpus': True, 'rsl_main': True, 'official': True, 'loso': True, 'external': True, 'pilot': True, 'robustness': True, 'turnir_models': True, 'turnir_pairs': True}
+SIZE = {'rsl_main': r'\scriptsize', 'pilot': r'\footnotesize', 'corpus': r'\footnotesize', 'loso': r'\scriptsize', 'external': r'\footnotesize', 'official': r'\footnotesize', 'datasets': r'\footnotesize', 'turnir_models': r'\scriptsize', 'turnir_pairs': r'\footnotesize'}
+COLSEP = {'rsl_main': '3pt', 'loso': '3pt', 'corpus': '4pt', 'datasets': '4pt', 'turnir_models': '3pt', 'turnir_pairs': '4pt'}
 if RU: SIZE['datasets'] = r'\scriptsize'; COLSEP['rsl_main'] = '2pt'; COLSEP['datasets'] = '3pt'
 
 # ---------------------------------------------------------------- рисунки

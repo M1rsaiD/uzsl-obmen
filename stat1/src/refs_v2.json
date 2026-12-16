@@ -1469,5 +1469,35 @@
     ]
    ]
   }
+ },
+ {
+  "id": "2023_sohn_islr_1st",
+  "type": "software",
+  "title": "Google – Isolated Sign Language Recognition: 1st place solution",
+  "author": [
+   {
+    "given": "Hoyeol",
+    "family": "Sohn"
+   }
+  ],
+  "container-title": "GitHub repository",
+  "version": "commit 1ed55282",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "URL": "https://github.com/hoyso48/Google---Isolated-Sign-Language-Recognition-1st-place-solution",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     11,
+     5
+    ]
+   ]
+  }
  }
 ]

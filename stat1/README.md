@@ -6,8 +6,9 @@
 
 - `src/en/*.md`, `src/ru/*.md` — текст статьи по разделам (Markdown + формулы LaTeX; `{{TABLE:…}}` и `{{FIG:…}}` — места таблиц и рисунков, которые генерирует сборка). Места, требующие решения или документа автора, помечены `⟦…⟧` (в PDF — красным).
 - `src/refs_v2.json` — библиография (CSL-JSON, 41 запись).
-- `tools/analyze.py` — **единственный источник чисел**: читает выгрузку `k2_k3/0001_article1_exports`, пишет `out/numbers.json` и рисунки `out/figures/`.
+- `tools/analyze.py` — **источник чисел** (кроме турнира — `tools/turnir.py`): читает выгрузку `k2_k3/0001_article1_exports`, пишет `out/numbers.json` и рисунки `out/figures/`.
   Запуск: `python3 -I tools/analyze.py ../k2_k3/0001_article1_exports out` (≈ 35 с; pandas, numpy, matplotlib).
+- `tools/turnir.py` — числа турнира (v2.5): читает векторы `k2_k3/0114_turnir_export` и сводку `k2_k3/0112_v3`, пишет `out/turnir.json`; главные пары сверяет с `pairs.md` (assert). Запуск: `python3 -I tools/turnir.py ../k2_k3/0114_turnir_export ../k2_k3/0112_v3 out`. Доля исполнителей с ухудшением — точно (ничьи не считаются, к3 0079).
 - `tools/build.py` — сборка статьи: `python3 -I tools/build.py en` / `ru` → `build/<lang>/main.tex`, `main.pdf` (шаблон KeAi `cas-dc`, latexmk), `article.docx` (pandoc + ieee.csl). Пути к рисункам статьи 1 из репозитория диссертации и к `ieee.csl` заданы в начале файла — поправить под свою машину.
 - `tools/supp.py` — дополнительные материалы: `python3 -I tools/supp.py` → `build/supp/supp.pdf` + CSV по классам.
 - `out/numbers.json`, `out/figures/` — результат `analyze.py` на выгрузке 0001 (05.11.2026).
