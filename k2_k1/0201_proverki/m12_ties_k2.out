@@ -1,0 +1,162 @@
+{
+ "cell": "M12-3 N=3: ft_b − ensaug (m12_3_tables.md)",
+ "signers": 155,
+ "records": 3757,
+ "runs_per_record": [
+  [
+   3
+  ],
+  [
+   3
+  ]
+ ],
+ "records_per_signer_min_max": [
+  4,
+  33
+ ],
+ "delta_ci_recomputed": "+1.56 [+0.36; +2.70] (3757 зап.)",
+ "delta_ci_printed": "+1.56 [+0.36; +2.70]",
+ "share_printed": "39 %",
+ "share_code_recomputed": "39 % (61 из 155)",
+ "share_exact": "38 % (59 из 155; 38.0645 %)",
+ "exact_ties": 23,
+ "ties_float_lt_counted_worse": 2,
+ "ties_float_gt": 3,
+ "ties_float_eq": 18,
+ "non_ties_where_float_sign_differs": 0,
+ "max_abs_float_minus_exact_per_signer": 1.1102230246251565e-16,
+ "min_nonzero_exact_diff": "1/99 = 0.010101",
+ "share_with_tolerance_1e-9": "59 из 155",
+ "printed_changes": true
+}
+{
+ "cell": "M12-3 N=5: mix_a − ensaug (m12_3_tables.md)",
+ "signers": 155,
+ "records": 3757,
+ "runs_per_record": [
+  [
+   3
+  ],
+  [
+   3
+  ]
+ ],
+ "records_per_signer_min_max": [
+  4,
+  33
+ ],
+ "delta_ci_recomputed": "+0.27 [-0.95; +1.40] (3757 зап.)",
+ "delta_ci_printed": "+0.27 [-0.95; +1.40]",
+ "share_printed": "46 %",
+ "share_code_recomputed": "46 % (72 из 155)",
+ "share_exact": "43 % (67 из 155; 43.2258 %)",
+ "exact_ties": 18,
+ "ties_float_lt_counted_worse": 5,
+ "ties_float_gt": 3,
+ "ties_float_eq": 10,
+ "non_ties_where_float_sign_differs": 0,
+ "max_abs_float_minus_exact_per_signer": 2.220446049250313e-16,
+ "min_nonzero_exact_diff": "1/99 = 0.010101",
+ "share_with_tolerance_1e-9": "67 из 155",
+ "printed_changes": true
+}
+{
+ "cell": "M12-3 N=10: mix_a − ensaug (m12_3_tables.md)",
+ "signers": 155,
+ "records": 3757,
+ "runs_per_record": [
+  [
+   3
+  ],
+  [
+   3
+  ]
+ ],
+ "records_per_signer_min_max": [
+  4,
+  33
+ ],
+ "delta_ci_recomputed": "-0.37 [-1.69; +0.74] (3757 зап.)",
+ "delta_ci_printed": "-0.37 [-1.69; +0.74]",
+ "share_printed": "43 %",
+ "share_code_recomputed": "43 % (67 из 155)",
+ "share_exact": "42 % (65 из 155; 41.9355 %)",
+ "exact_ties": 22,
+ "ties_float_lt_counted_worse": 2,
+ "ties_float_gt": 2,
+ "ties_float_eq": 18,
+ "non_ties_where_float_sign_differs": 0,
+ "max_abs_float_minus_exact_per_signer": 2.220446049250313e-16,
+ "min_nonzero_exact_diff": "1/99 = 0.010101",
+ "share_with_tolerance_1e-9": "65 из 155",
+ "printed_changes": true
+}
+{
+ "cell": "M12-3 N=30: ft_b − ensaug (m12_3_tables.md)",
+ "signers": 155,
+ "records": 3757,
+ "runs_per_record": [
+  [
+   3
+  ],
+  [
+   3
+  ]
+ ],
+ "records_per_signer_min_max": [
+  4,
+  33
+ ],
+ "delta_ci_recomputed": "+0.38 [-0.10; +0.87] (3757 зап.)",
+ "delta_ci_printed": "+0.38 [-0.10; +0.87]",
+ "share_printed": "33 %",
+ "share_code_recomputed": "33 % (51 из 155)",
+ "share_exact": "31 % (48 из 155; 30.9677 %)",
+ "exact_ties": 45,
+ "ties_float_lt_counted_worse": 3,
+ "ties_float_gt": 3,
+ "ties_float_eq": 39,
+ "non_ties_where_float_sign_differs": 0,
+ "max_abs_float_minus_exact_per_signer": 2.220446049250313e-16,
+ "min_nonzero_exact_diff": "1/99 = 0.010101",
+ "share_with_tolerance_1e-9": "48 из 155",
+ "printed_changes": true
+}
+{
+ "cell": "M12-4 ★: linear − none (m12_4_tables.md)",
+ "signers": 155,
+ "records": 3757,
+ "runs_per_record": [
+  [
+   3
+  ],
+  [
+   3
+  ]
+ ],
+ "records_per_signer_min_max": [
+  4,
+  33
+ ],
+ "delta_ci_recomputed": "-0.29 [-0.84; +0.23] (3757 зап.)",
+ "delta_ci_printed": "-0.29 [-0.84; +0.23] (3757 зап.)",
+ "share_printed": "37 %",
+ "share_code_recomputed": "37 % (58 из 155)",
+ "share_exact": "35 % (54 из 155; 34.8387 %)",
+ "exact_ties": 59,
+ "ties_float_lt_counted_worse": 4,
+ "ties_float_gt": 2,
+ "ties_float_eq": 53,
+ "non_ties_where_float_sign_differs": 0,
+ "max_abs_float_minus_exact_per_signer": 2.220446049250313e-16,
+ "min_nonzero_exact_diff": "1/99 = 0.010101",
+ "share_with_tolerance_1e-9": "54 из 155",
+ "printed_changes": true
+}
+
+ИТОГ: ячейка | печать | точно | ничьих | из них float '<' | печать меняется
+M12-3 N=3: ft_b − ensaug (m12_3_tables.md) | 39 % | 38 % (59 из 155; 38.0645 %) | 23 | 2 | True
+M12-3 N=5: mix_a − ensaug (m12_3_tables.md) | 46 % | 43 % (67 из 155; 43.2258 %) | 18 | 5 | True
+M12-3 N=10: mix_a − ensaug (m12_3_tables.md) | 43 % | 42 % (65 из 155; 41.9355 %) | 22 | 2 | True
+M12-3 N=30: ft_b − ensaug (m12_3_tables.md) | 33 % | 31 % (48 из 155; 30.9677 %) | 45 | 3 | True
+M12-4 ★: linear − none (m12_4_tables.md) | 37 % | 35 % (54 из 155; 34.8387 %) | 59 | 4 | True

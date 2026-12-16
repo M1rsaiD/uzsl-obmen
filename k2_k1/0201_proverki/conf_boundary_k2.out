@@ -1,0 +1,30 @@
+osnovnaya_model/runs/M10/m1/results.json блоков per_signer 4, значений cov 16464, на границе (±1e-9) 17
+    ('slovo|A1', '10|0.1', 'split_cov', 0.8000000000000006, False)
+    ('slovo|A1', '18|0.1', 'hcp_cov', 0.8000000000000071, False)
+    ('slovo|A1', '18|0.1', 'split_cov', 0.8000000000000071, False)
+    ('slovo|A1', '18|0.1', 'mmean_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '10|0.1', 'split_cov', 0.8000000000000022, False)
+    ('slovo|SLGCN', '10|0.1', 'mmean_cov', 0.8000000000000022, False)
+    ('slovo|SLGCN', '10|0.1', 'mmean_cov', 0.8000000000000018, False)
+    ('slovo|SLGCN', '10|0.1', 'split_cov', 0.8000000000000005, False)
+    ('slovo|SLGCN', '10|0.1', 'mmean_cov', 0.8000000000000005, False)
+    ('slovo|SLGCN', '18|0.1', 'hcp_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'split_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'mmean_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'split_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'mmean_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'hcp_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'split_cov', 0.8000000000000071, False)
+    ('slovo|SLGCN', '18|0.1', 'mmean_cov', 0.8000000000000071, False)
+osnovnaya_model/runs/M10/m2/results.json блоков per_signer 4, значений cov 6832, на границе (±1e-9) 0
+osnovnaya_model/runs/M10/m1a/results.json блоков per_signer 3, значений cov 4512, на границе (±1e-9) 8
+    ('aps|slovo|SLGCN', '18|0.1', 'split_cov', 0.8000000000000071, False)
+    ('aps|slovo|SLGCN', '18|0.1', 'mmean_cov', 0.8000000000000071, False)
+    ('aps|slovo|SLGCN', '18|0.1', 'split_cov', 0.8000000000000074, False)
+    ('aps|slovo|SLGCN', '18|0.1', 'split_cov', 0.7999999999999972, True)
+    ('k30|slovo|A1', '30|0.1', 'mmean_cov', 0.8000000000000075, False)
+    ('k30|slovo|A1', '30|0.1', 'hcp_cov', 0.8000000000000078, False)
+    ('k30|slovo|A1', '30|0.1', 'split_cov', 0.8000000000000078, False)
+    ('k30|slovo|A1', '30|0.1', 'mmean_cov', 0.8000000000000078, False)
+osnovnaya_model/runs/M10/m2a/results.json блоков per_signer 2, значений cov 8464, на границе (±1e-9) 0
+uzsign_ai_v2/runs/M10/m1/uzsl_A1.json блоков per_signer 8, значений cov 0, на границе (±1e-9) 0
