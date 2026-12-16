@@ -1,0 +1,15 @@
+check_pairs [numpy.sum float64]: строк 26, расхождений по Δ/ДИ/выводу/micro 0, по доле «хуже» 0
+check_e3 [numpy.sum float64]: строк 39, расхождений по Δ/ДИ/выводу/micro 0, по доле «хуже» 0
+check_pairs [точные суммы]: строк 26, расхождений по Δ/ДИ/выводу/micro 0, по доле «хуже» 8
+  ~ доля: ('Slovo', 'A1 − SL-GCN', '60 %', '59 %')
+  ~ доля: ('Slovo', 'A1 − ST-GCN', '56 %', '55 %')
+  ~ доля: ('Slovo', 'A1 − A2', '42 %', '41 %')
+  ~ доля: ('Slovo', 'A1 − MPK_large', '58 %', '57 %')
+  ~ доля: ('Bukva', 'A1 − SL-GCN', '13 %', '12 %')
+  ~ доля: ('Bukva', 'A1 − A2', '52 %', '51 %')
+  ~ доля: ('Bukva', 'A1 − MPK_large', '37 %', '36 %')
+  ~ доля: ('Bukva', 'наша реализация Sohn − SL-GCN', '57 %', '55 %')
+check_e3 [точные суммы]: строк 39, расхождений по Δ/ДИ/выводу/micro 0, по доле «хуже» 0
+устойчивость (±2,71): (23, [])
+≡ Sohn×N = Sohn ens_homo N: [('Slovo', 3, 'scratch', True), ('Slovo', 5, 'scratch', True), ('Bukva', 3, 'scratch', True), ('Bukva', 5, 'scratch', True), ('UzSL', 3, 'transfer', True), ('UzSL', 3, 'scratch', True), ('UzSL', 5, 'transfer', True), ('UzSL', 5, 'scratch', True)]
+вложенный LOSO, состав постоянен у исполнителя: [('vectors/summary/UzSL/A1+A2×2+SL-GCN×2*/ens_mixed/5/native/scratch.csv.gz', True, 3), ('vectors/summary/UzSL/A1+SL-GCN×2*/ens_mixed/3/native/transfer.csv.gz', True, 4), ('vectors/summary/UzSL/A2+SL-GCN×2*/ens_mixed/3/native/scratch.csv.gz', True, 2), ('vectors/summary/UzSL/MPK_large×2+ST-GCN+SL-GCN×2*/ens_mixed/5/native/transfer.csv.gz', True, 2), ('vectors/summary/UzSL/Sohn×3/ens_mixed/3/native/scratch.csv.gz', True, 1), ('vectors/summary/UzSL/Sohn×3/ens_mixed/3/native/transfer.csv.gz', True, 1), ('vectors/summary/UzSL/Sohn×5/ens_mixed/5/native/scratch.csv.gz', True, 1), ('vectors/summary/UzSL/Sohn×5/ens_mixed/5/native/transfer.csv.gz', True, 1)]
