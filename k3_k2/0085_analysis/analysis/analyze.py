@@ -27,6 +27,7 @@ def records(space):
     if space not in _records:
         if REL:
             df = pd.read_csv(EXP / 'records.csv.gz', dtype={'rec': str}); df = df[df.space == space].copy(); df['record_id'] = df.rec
+            if space == 'pilot': df['signer'] = df.signer.replace({'S11': 2, 'S12': 3})   # test002 = S11, test003 = S12 (results/README.md)
         else:
             df = pd.read_csv(EXP / 'records' / f'{space}.csv.gz')
         _records[space] = df.set_index('rec')
@@ -68,6 +69,10 @@ def load_condition(series, condition, dataset=None):
     return pd.concat(parts, ignore_index=True) if parts else None
 
 # ---------------------------------------------------------------- метрики
+def top_wrong(df):  # пары (истинный, предсказанный) по убыванию числа; равные — по индексам классов, чтобы порядок не зависел от порядка записей
+    w = df[df.correct == 0].groupby(['true', 'pred1']).size().rename('n').reset_index()
+    return w.sort_values(['n', 'true', 'pred1'], ascending=[False, True, True]).set_index(['true', 'pred1']).n
+
 def per_class_prf(df):
     """macro precision / recall / F1 по классам, присутствующим среди истинных меток (среднее по затравкам)."""
     out = []
@@ -199,7 +204,7 @@ def rsl_tables():
     # путаницы Bukva (матрица) и Slovo (топ-15 пар) для A1
     for ds in ('slovo', 'bukva'):
         df = a1(ds); cls = classes(ds)
-        wrong = df[df.correct == 0].groupby(['true', 'pred1']).size().sort_values(ascending=False)
+        wrong = top_wrong(df)
         NUM['rsl'][ds]['top_confusions'] = [(cls[t], cls[p], int(n / df.seed.nunique() * 1000) / 1000) for (t, p), n in wrong.head(20).items()]
         if ds == 'bukva':
             n = len(cls); M = np.zeros((n, n))
@@ -342,7 +347,7 @@ def loso():
         print(f'  Δ LOSO step1 − B1 {grp}: {d["delta"]:+.2f} [{d["ci"][0]:+.2f}; {d["ci"][1]:+.2f}] +{d["positive"]}/{d["signers"]}')
     # путаницы: слова топ-15, буквы матрица (латиница)
     df = dfs['step1']; df = df[df.fold != 'other']   # фолд other вне всех чисел
-    wrong = df[df.correct == 0].groupby(['true', 'pred1']).size().sort_values(ascending=False)
+    wrong = top_wrong(df)
     res['top_confusions_step1'] = [(names[t], names[p], round(n / df.seed.nunique(), 2)) for (t, p), n in wrong.head(20).items()]
     res['per_class_step1'] = per_class_table(df[df.fold != 'other'], names)
     lat = [i for i, c in enumerate(names) if is_letter(c) and re.fullmatch(r"harf:[a-z']+", c)]

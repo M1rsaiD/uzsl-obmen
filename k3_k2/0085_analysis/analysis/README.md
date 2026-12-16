@@ -32,5 +32,8 @@ python3 -I analysis/turnir.py  results/tournament results/tournament/stand out
 
 - `numbers.json` → `m12_asl` → `M11-B asl-signs` (the asl-signs part of the hybrid comparison, Supplementary): the
   asl-signs runs are not released under the competition rules.
+- Supplementary Table S13 (keypoint availability in the corpus) was computed on all 5,993 recordings; the 21 recordings
+  of the two signers outside the evaluation (fold `other`) are not released, so the recomputed table has 5,972 rows and
+  its means differ in the fourth decimal (medians are the same).
 - Validation predictions are not released. The tournament's mixed ensembles were chosen on them; their test results
   are in `results/tournament/vectors/`.
