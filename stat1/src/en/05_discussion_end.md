@@ -34,7 +34,7 @@ The study involved human participants. The study protocol and the use of the pil
 
 # Data availability
 
-The Slovo and Bukva datasets are available from their authors. The UzSL pilot recordings and the lesson corpus contain personal data and are not shared; the fold lists, the construction procedure, the configurations of all experiments and the code of the encoder, the baselines and the analysis are available at https://github.com/M1rsaiD/mpe-slovo-bukva. The frozen protocol of the tournament, its evaluation code and its per-recording results (the five top-ranked class indices with their probabilities and correctness, without keypoints) ⟦are released at the same address — to be confirmed by the authors⟧. The source of the external test set N02 is available to the editor on request.
+The Slovo and Bukva datasets are available from their authors. The UzSL pilot recordings and the lesson corpus contain personal data and are not shared; the fold lists, the construction procedure, the configurations of all experiments and the code of the encoder, the baselines and the analysis are available at https://github.com/M1rsaiD/mpe-slovo-bukva. The frozen protocol of the tournament, its evaluation code and its per-recording results (the five top-ranked class indices with their probabilities and correctness, without keypoints) are released at the same address. The source of the external test set N02 is available to the editor on request.
 
 # Declaration of generative AI and AI-assisted technologies in the writing process
 

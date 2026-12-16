@@ -1,7 +1,7 @@
 ---
 title: "Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition: a multi-signer Uzbek Sign Language corpus and a pre-registered comparison of keypoint models"
 short_title: "Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition"
-status: "v2.5.3 draft, 16 December 2026 — for Journal of Automation and Intelligence (KeAi). All numbers computed from the exported per-recording predictions (k2_k3/0001_article1_exports) by tools/analyze.py and, for the tournament, from the per-recording results k2_k3/0114_turnir_export by tools/turnir.py; items marked ⟦…⟧ require a decision or a document from the authors."
+status: "v2.6 draft, 16 December 2026 — for Journal of Automation and Intelligence (KeAi). All numbers computed from the exported per-recording predictions (k2_k3/0001_article1_exports) by tools/analyze.py and, for the tournament, from the per-recording results k2_k3/0114_turnir_export by tools/turnir.py."
 ---
 
 ::: abstract
@@ -35,7 +35,7 @@ This paper addresses the three obstacles with one evaluation discipline: no mode
 3. **A pre-registered comparison of keypoint models.** Under a five-fold signer-disjoint protocol on RSL and LOSO on the corpus, with paired bootstrap tests over signers, a compact Multilingual Pose Encoder (MPE; 3.38 M parameters, 0.76 GFLOPs per 32-frame window) is more accurate than a keypoint Transformer and simpler baselines, but the released ST-GCN [@2018_yan_stgcn] and SL-GCN [@2021_jiang_sam_slr] are 2.3 and 3.7 points more accurate on Slovo, and our own re-implementations of the two networks understate them by 4.1 and 6.4 points on Slovo and by 8.7 and 4.7 points on Bukva. A final tournament of six models with five seeds, frozen before its test results were examined (with the exceptions stated in Section 4.4), finds that our PyTorch port of the winning solution of the Google Isolated Sign Language Recognition competition [@2023_sohn_islr_1st] is more accurate than MPE on new UzSL signers (38.2%; +6.2 points, 99.875% CI [+2.7; +8.7]) and the most accurate model on Slovo (+10.6 points over MPE) at 0.17–0.22 GFLOPs per clip, while MPE is more accurate on fingerspelling. Ablations show that body-part tokens, not the skeletal graph, carry the encoder's accuracy, and that the graph can be removed to save 3.9 times the computation; eight pre-registered modifications of the port were all rejected on Slovo and Bukva validation data. We call the resulting system, from MediaPipe keypoints through pretraining on RSL to the port of Sohn's model, UZSign.
 4. **A measurement of within-signer optimism.** On the pilot data, selecting checkpoints on held-out recordings of the training participants overestimates accuracy on a new participant by a median of 45.2 points; on the official Slovo split, two thirds of the test videos come from training signers.
 
-The fold lists, configurations and code are released at https://github.com/M1rsaiD/mpe-slovo-bukva ⟦tag of the final version to be set at submission⟧. The lesson videos and the pilot recordings contain faces and are not redistributed (Section 3.6).
+The fold lists, configurations and code are released at https://github.com/M1rsaiD/mpe-slovo-bukva (release v1.0). The lesson videos and the pilot recordings contain faces and are not redistributed (Section 3.6).
 
 # Related work
 
