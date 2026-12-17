@@ -1,0 +1,7 @@
+1. source: corpus recordings 5993 | S06/S10 by in_step1_rule: {('S06', '0'): 7, ('S06', '1'): 11, ('S10', '1'): 3}
+2. export 0001: of the 21, with a record number: 14 | pilot records of participant 001: 0
+   code table: rows 16101 | by space {'bukva': 3757, 'pilot': 319, 'slovo': 6874, 'uzsl': 5151} | codes given to these recordings: 0
+3. release files: 8046 | files with a code of these recordings: 0 | files with their source record id: 0
+   data rows: {'files with signer column': 243, 'rows S06/S10': 0, 'files with fold column': 3, 'rows fold other': 0}
+4. released keypoint table: rows 5972 | with rec 3404 | = source rows of the other signers (multiset, all columns but the id): True | rows of other signers with the same values as one of the 21 (in the source too): 22
+OK
