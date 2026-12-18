@@ -295,6 +295,10 @@ def build_tex(front, tex_md):
     hl = '\n'.join(f'\\item {l[2:]}' for l in highlights.splitlines() if l.startswith('- '))
     kw = ' \\sep '.join(k.strip() for k in keywords.split(';'))
     bios = BIOS_RU if RU else BIOS_EN
+    (BUILD / 'figures').mkdir(exist_ok=True)
+    for who in ('onarkulov', 'yusupov'):  # фото авторов для биографий (требование JAI: bios and photos)
+        shutil.copy(ROOT / 'src' / 'photos' / f'{who}.png', BUILD / 'figures' / f'photo_{who}.png')
+    bios = bios.replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_onarkulov.png}', 1).replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_yusupov.png}', 1)
     tex = (TEMPLATE_RU if RU else TEMPLATE).replace('@TITLE@', tex_fix(capesc(title))).replace('@SHORT@', tex_fix(capesc(short))).replace('@ABSTRACT@', tex_fix(capesc(abstract))).replace('@KEYWORDS@', kw).replace('@HIGHLIGHTS@', tex_fix(capesc(hl))).replace('@BODY@', body).replace('@BIOS@', bios)
     (BUILD / 'main.tex').write_text(tex, encoding='utf-8')
     # библиография
@@ -406,10 +410,10 @@ TEMPLATE_RU = r"""\documentclass[a4paper,fleqn]{cas-dc}
 \end{document}
 """
 BIOS_EN = r"""\bio{}
-\textbf{Maksadjon K. Onarkulov} received the Ph.D. degree in physical and mathematical sciences. He is an Associate Professor and the Dean of the Faculty of Physics and Mathematics, Fergana State University, Fergana, Uzbekistan.
+\textbf{Maksadjon K. Onarkulov} received the Ph.D. degree in physical and mathematical sciences. He is an Associate Professor and the Dean of the Faculty of Physics and Mathematics, Fergana State University, Uzbekistan.
 \endbio
 \bio{}
-\textbf{Mirsaid A. Yusupov} received the bachelor's and master's degrees from Fergana State University, Fergana, Uzbekistan, in 2021 and 2023. He is a lecturer with the Department of Applied Mathematics and Informatics, Fergana State University, and is working toward the Ph.D. degree. His research interests include computer vision, sign language recognition and deep learning.
+\textbf{Mirsaid A. Yusupov} (M.Sc., 2023) is a lecturer with the Department of Applied Mathematics and Informatics, Fergana State University, Uzbekistan, and a Ph.D. candidate. His research interests are computer vision and sign language recognition.
 \endbio
 """
 BIOS_RU = r"""\bio{}
