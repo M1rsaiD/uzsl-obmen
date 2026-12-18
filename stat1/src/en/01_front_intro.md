@@ -1,7 +1,7 @@
 ---
 title: "Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition: a multi-signer Uzbek Sign Language corpus and a pre-registered comparison of keypoint models"
 short_title: "Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition"
-status: "v2.6.4 draft, 17 December 2026 — for Journal of Automation and Intelligence (KeAi). All numbers computed from the exported per-recording predictions (k2_k3/0001_article1_exports) by tools/analyze.py and, for the tournament, from the per-recording results k2_k3/0114_turnir_export by tools/turnir.py."
+status: "v2.6.5 draft, 18 December 2026 — for Journal of Automation and Intelligence (KeAi). All numbers computed from the exported per-recording predictions (k2_k3/0001_article1_exports) by tools/analyze.py and, for the tournament, from the per-recording results k2_k3/0114_turnir_export by tools/turnir.py."
 ---
 
 ::: abstract
