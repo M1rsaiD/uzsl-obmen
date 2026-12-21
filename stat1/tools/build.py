@@ -11,7 +11,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'en'
 NOPDF = '--no-pdf' in sys.argv
-SRC = ROOT / 'src' / LANG; OUT = ROOT / 'out'; BUILD = ROOT / 'build' / LANG; BUILD.mkdir(parents=True, exist_ok=True)
+IJ = LANG == 'ijacsa'          # версия для IJACSA: текст src/ijacsa (английский), шаблон журнала SAI на IEEEtran
+BLIND = '--blind' in sys.argv  # без имён авторов — для двойного слепого рецензирования
+SRC = ROOT / 'src' / LANG; OUT = ROOT / 'out'; BUILD = ROOT / 'build' / (LANG + ('_blind' if BLIND else '')); BUILD.mkdir(parents=True, exist_ok=True)
 FIGSRC = Path('/home/claude/dissertatsiya/05-my-articles/2026-uzsl-rsl-transfer/figures')
 N = json.load(open(OUT / 'numbers.json', encoding='utf-8'))
 TJ = json.load(open(OUT / 'turnir.json', encoding='utf-8'))  # турнир: tools/turnir.py (v2.5)
@@ -290,7 +292,7 @@ def build_tex(front, tex_md):
     subprocess.run(['pandoc', str(BUILD / 'body.md'), '-f', 'markdown', '-t', 'latex', '--natbib', '--wrap=none', '--top-level-division=section', '-o', str(BUILD / 'body.tex')], check=True)
     body = (BUILD / 'body.tex').read_text(encoding='utf-8')
     body = tex_fix(body.replace(r'\citep{', r'\cite{').replace(r'\citet{', r'\cite{'))
-    body = re.sub(r'\\section\{(CRediT|Declaration of competing|Funding|Ethics statement|Data availability|Declaration of generative|Acknowledgements|Вклад авторов|Декларация|Финансирование|Этическое|Доступность|Благодарности)', r'\\section*{\1', body)
+    body = re.sub(r'\\section\{(Supplementary Material|Acknowledgment|Declarations|Declaration on Generative AI|CRediT|Declaration of competing|Funding|Ethics statement|Data availability|Declaration of generative|Acknowledgements|Вклад авторов|Декларация|Финансирование|Этическое|Доступность|Благодарности)', r'\\section*{\1', body)
     # пандок ставит \[ \] для $$; оставить. Таблицы/рисунки — raw LaTeX, прошли насквозь.
     hl = '\n'.join(f'\\item {l[2:]}' for l in highlights.splitlines() if l.startswith('- '))
     kw = ' \\sep '.join(k.strip() for k in keywords.split(';'))
@@ -300,6 +302,9 @@ def build_tex(front, tex_md):
         shutil.copy(ROOT / 'src' / 'photos' / f'{who}.png', BUILD / 'figures' / f'photo_{who}.png')
     bios = bios.replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_onarkulov.png}', 1).replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_yusupov.png}', 1)
     tex = (TEMPLATE_RU if RU else TEMPLATE).replace('@TITLE@', tex_fix(capesc(title))).replace('@SHORT@', tex_fix(capesc(short))).replace('@ABSTRACT@', tex_fix(capesc(abstract))).replace('@KEYWORDS@', kw).replace('@HIGHLIGHTS@', tex_fix(capesc(hl))).replace('@BODY@', body).replace('@BIOS@', bios)
+    if IJ:
+        tex = (TEMPLATE_SAI.replace('@TITLE@', tex_fix(capesc(title))).replace('@AUTHORS@', SAI_BLIND if BLIND else SAI_AUTHORS)
+               .replace('@ABSTRACT@', tex_fix(capesc(abstract))).replace('@KEYWORDS@', '; '.join(k.strip() for k in keywords.split(';'))).replace('@BODY@', body))
     (BUILD / 'main.tex').write_text(tex, encoding='utf-8')
     # библиография
     subprocess.run(['pandoc', str(ROOT / 'src' / 'refs_v2.json'), '-f', 'csljson', '-t', 'bibtex', '-o', str(BUILD / 'refs.bib')], check=True)
@@ -423,6 +428,60 @@ BIOS_RU = r"""\bio{}
 \textbf{Мирсаид А. Юсупов} окончил бакалавриат и магистратуру Ферганского государственного университета (Фергана, Узбекистан) в 2021 и 2023 гг. Преподаватель кафедры прикладной математики и информатики Ферганского государственного университета, работает над диссертацией PhD. Научные интересы: компьютерное зрение, распознавание жестового языка, глубокое обучение.
 \endbio
 """
+
+# Преамбула — из шаблона журнала SAI_Paper_Format_Latex/Paper_format.tex (скачан с thesai.org 21.12.2026); добавлены только пакеты, нужные тексту pandoc.
+TEMPLATE_SAI = r"""\documentclass[conference, letterpaper]{IEEEtran}
+\usepackage[pdftex]{graphicx}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,xcolor,url,cite}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{flushend}
+\usepackage{fancyhdr}
+\usepackage{subcaption}
+\captionsetup[table]{justification=centering, labelsep=period, font={footnotesize,sc}}
+\captionsetup[figure]{justification=centering, labelsep=period, font={footnotesize}}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\renewcommand{\thispagestyle}[2]{}
+\pagestyle{fancy}
+\headheight 20pt
+\footskip 20pt
+\rhead{}
+\setcounter{page}{1}
+\fancyhead[R]{\textit{(IJACSA) International Journal of Advanced Computer Science and Applications, \\ Vol. XXX, No. XXX, 2026}}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{www.ijacsa.thesai.org}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[R]{\thepage \  $|$ P a g e }
+\begin{document}
+\title{@TITLE@}
+@AUTHORS@
+\begin{abstract}
+@ABSTRACT@
+\end{abstract}
+\begin{IEEEkeywords}
+@KEYWORDS@
+\end{IEEEkeywords}
+\IEEEpeerreviewmaketitle
+@BODY@
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
+"""
+SAI_AUTHORS = r"""\author{\IEEEauthorblockN{Maksadjon K. Onarkulov$^1$, Mirsaid A. Yusupov$^2$\footnotemark{*}}
+\IEEEauthorblockA{Faculty of Physics and Mathematics, Fergana State University, Fergana, Uzbekistan$^1$\\
+Department of Applied Mathematics and Informatics, Fergana State University, Fergana, Uzbekistan$^2$\\
+\\
+}
+}
+\maketitle
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Corresponding author (mirsaidbeky@gmail.com)}"""
+SAI_BLIND = r"""\author{\IEEEauthorblockN{Author names withheld for double-blind review}}
+\maketitle"""
 
 def build_docx(front, docx_md):
     title = re.search(r'^title: "(.*)"$', front, re.M).group(1)
