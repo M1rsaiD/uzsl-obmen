@@ -251,6 +251,10 @@ def fig_block(name):
         make_confusions_figure(BUILD / 'figures' / 'fig_confusions.pdf')
     elif (OUT / 'figures' / f).exists(): shutil.copy(OUT / 'figures' / f, BUILD / 'figures' / f)
     else: shutil.copy(FIGSRC / f, BUILD / 'figures' / f)
+    if IJ and f.endswith('.png') and (BUILD / 'figures' / f).stat().st_size > 1_000_000:  # форма подачи IJACSA: PDF не больше 5 МБ
+        from PIL import Image
+        im = Image.open(BUILD / 'figures' / f); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[-1] if im.mode == 'RGBA' else None)
+        bg.thumbnail((2400, 2400)); f = f[:-4] + '.jpg'; bg.save(BUILD / 'figures' / f, quality=88)
     env = 'figure*' if wide else 'figure'
     tex = f"\\begin{{{env}}}[t]\n\\centering\n\\includegraphics[width={'\\textwidth' if wide else '\\columnwidth'}]{{figures/{f}}}\n\\caption{{{capt}}}\\label{{fig:{name}}}\n\\end{{{env}}}\n"
     png = f if f.endswith('.png') else f[:-4] + '.png'
@@ -284,6 +288,17 @@ def tex_fix(s):
     if RU: s = re.sub(r'(\d) \\%', r'\1~\\%', s)   # «70,8 %» — неразрывный пробел перед знаком процента
     return s
 
+ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']
+def ieee_refs(s):
+    """IJACSA (IEEEtran): «Section 4.4» → «Section IV-D», «Table 10» → «Table X»; ссылки на дополнение (S10, S14) не трогаются."""
+    def sec(m): return ROMAN[int(m.group(1))] + ('-' + chr(64 + int(m.group(2))) if m.group(2) else '')
+    one = r'(\d+)(?:\.(\d+))?(?![\d.]*\d)'
+    s = re.sub(r'(Sections[ ~])' + one + r'( and )' + one, lambda m: m.group(1) + ROMAN[int(m.group(2))] + ('-' + chr(64 + int(m.group(3))) if m.group(3) else '') + m.group(4) + ROMAN[int(m.group(5))] + ('-' + chr(64 + int(m.group(6))) if m.group(6) else ''), s)
+    s = re.sub(r'(Section[ ~])' + one, lambda m: m.group(1) + ROMAN[int(m.group(2))] + ('-' + chr(64 + int(m.group(3))) if m.group(3) else ''), s)
+    s = re.sub(r'(Tables[ ~])(\d+)( and )(\d+)(?!\d)', lambda m: m.group(1) + ROMAN[int(m.group(2))] + m.group(3) + ROMAN[int(m.group(4))], s)
+    s = re.sub(r'(Table[ ~])(\d+)(?!\d)', lambda m: m.group(1) + ROMAN[int(m.group(2))], s)
+    return s
+
 def build_tex(front, tex_md):
     title = re.search(r'^title: "(.*)"$', front, re.M).group(1); short = re.search(r'^short_title: "(.*)"$', front, re.M).group(1)
     abstract = block(tex_md, 'abstract'); keywords = block(tex_md, 'keywords'); highlights = block(tex_md, 'highlights')
@@ -292,7 +307,7 @@ def build_tex(front, tex_md):
     subprocess.run(['pandoc', str(BUILD / 'body.md'), '-f', 'markdown', '-t', 'latex', '--natbib', '--wrap=none', '--top-level-division=section', '-o', str(BUILD / 'body.tex')], check=True)
     body = (BUILD / 'body.tex').read_text(encoding='utf-8')
     body = tex_fix(body.replace(r'\citep{', r'\cite{').replace(r'\citet{', r'\cite{'))
-    body = re.sub(r'\\section\{(Supplementary Material|Acknowledgment|Declarations|Declaration on Generative AI|CRediT|Declaration of competing|Funding|Ethics statement|Data availability|Declaration of generative|Acknowledgements|Вклад авторов|Декларация|Финансирование|Этическое|Доступность|Благодарности)', r'\\section*{\1', body)
+    body = re.sub(r'\\section\{(Appendix|Supplementary Material|Acknowledgment|Declarations|Declaration on Generative AI|CRediT|Declaration of competing|Funding|Ethics statement|Data availability|Declaration of generative|Acknowledgements|Вклад авторов|Декларация|Финансирование|Этическое|Доступность|Благодарности)', r'\\section*{\1', body)
     # пандок ставит \[ \] для $$; оставить. Таблицы/рисунки — raw LaTeX, прошли насквозь.
     hl = '\n'.join(f'\\item {l[2:]}' for l in highlights.splitlines() if l.startswith('- '))
     kw = ' \\sep '.join(k.strip() for k in keywords.split(';'))
@@ -303,6 +318,8 @@ def build_tex(front, tex_md):
     bios = bios.replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_onarkulov.png}', 1).replace(r'\bio{}', r'\bio[width=17mm]{figures/photo_yusupov.png}', 1)
     tex = (TEMPLATE_RU if RU else TEMPLATE).replace('@TITLE@', tex_fix(capesc(title))).replace('@SHORT@', tex_fix(capesc(short))).replace('@ABSTRACT@', tex_fix(capesc(abstract))).replace('@KEYWORDS@', kw).replace('@HIGHLIGHTS@', tex_fix(capesc(hl))).replace('@BODY@', body).replace('@BIOS@', bios)
     if IJ:
+        body = ieee_refs(body)
+        shutil.copy(ROOT / 'tools' / 'sai' / 'IEEEtran.cls', BUILD / 'IEEEtran.cls')  # класс из архива шаблона журнала
         tex = (TEMPLATE_SAI.replace('@TITLE@', tex_fix(capesc(title))).replace('@AUTHORS@', SAI_BLIND if BLIND else SAI_AUTHORS)
                .replace('@ABSTRACT@', tex_fix(capesc(abstract))).replace('@KEYWORDS@', '; '.join(k.strip() for k in keywords.split(';'))).replace('@BODY@', body))
     (BUILD / 'main.tex').write_text(tex, encoding='utf-8')
@@ -483,6 +500,25 @@ Department of Applied Mathematics and Informatics, Fergana State University, Fer
 SAI_BLIND = r"""\author{\IEEEauthorblockN{Author names withheld for double-blind review}}
 \maketitle"""
 
+# Обезличивание для двойного слепого рецензирования IJACSA (форма подачи: «your PDF must be anonymised»).
+BLIND_SUBS = [
+ ('https://github.com/M1rsaiD/mpe-slovo-bukva', '[link withheld for double-blind review]'),
+ ('by the legal office of Fergana State University', "by the legal office of the authors' university"),
+ ('by the Ethics Committee of the Faculty of Physics and Mathematics of Fergana State University', "by the ethics committee of the authors' faculty"),
+ ('M. K. Onarkulov, a co-author and the Dean of the Faculty, did not take part', 'One co-author, who holds an administrative post in the faculty, did not take part'),
+ ('We reviewed the UzSL literature up to 2026 in [@2026_onarkulov_slr_review_uzsl].', 'The UzSL literature up to 2026 is reviewed in [@2026_onarkulov_slr_review_uzsl].'),
+]
+def blind(md):
+    for a, b in BLIND_SUBS:
+        assert a in md, a
+        md = md.replace(a, b)
+    md, n1 = re.subn(r'(\*\*Author contributions\.\*\*) [^\n]*', r'\1 Withheld for double-blind review.', md)
+    md, n2 = re.subn(r'(# Acknowledgment\n\n)[^\n]*', r'\1Withheld for double-blind review.', md)
+    assert n1 == 1 and n2 == 1
+    bad = [w for w in ('Onarkulov', 'Yusupov', 'Fergana', 'M1rsaiD', 'gmail', 'UZSign.AI', 'mirsaid', 'maxmaqsad') if w.lower() in re.sub(r'\[@[^\]]*\]', '', md).lower()]
+    assert not bad, bad
+    return md
+
 def build_docx(front, docx_md):
     title = re.search(r'^title: "(.*)"$', front, re.M).group(1)
     abstract = block(docx_md, 'abstract'); keywords = block(docx_md, 'keywords'); highlights = block(docx_md, 'highlights')
@@ -500,5 +536,6 @@ def build_docx(front, docx_md):
 
 if __name__ == '__main__':
     front, tex_md, docx_md = assemble()
+    if BLIND: tex_md = blind(tex_md); docx_md = blind(docx_md)
     build_docx(front, docx_md)
     build_tex(front, tex_md)
