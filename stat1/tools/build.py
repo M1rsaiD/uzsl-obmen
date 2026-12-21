@@ -538,6 +538,6 @@ def build_docx(front, docx_md):
 
 if __name__ == '__main__':
     front, tex_md, docx_md = assemble()
-    if BLIND: tex_md = blind(tex_md); docx_md = blind(docx_md)
+    if BLIND: tex_md = blind(tex_md); docx_md = blind(docx_md).replace('2026_review_uzsl', '2026_onarkulov_slr_review_uzsl')  # в docx ключ прежний
     build_docx(front, docx_md)
     build_tex(front, tex_md)
