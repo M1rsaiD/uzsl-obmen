@@ -1,7 +1,7 @@
 ---
 title: "Signer-Independent Isolated Uzbek Sign Language Recognition: A Multi-Signer Corpus, a Compact Multilingual Pose Encoder and Transfer from Russian Sign Language"
 short_title: "Signer-disjoint evaluation and Russian-to-Uzbek transfer for isolated sign recognition"
-status: "v2.8 draft, 21 December 2026 — for IJACSA (SAI). Article about the corpus, the transfer and the encoder MPE; the tournament and the port of Sohn's model are left for a separate article (author's decision 21.12.2026), with one disclosure sentence in Section 7. No number changed against v2.6.6."
+status: "v2.8.1 draft, 21 December 2026 — for IJACSA (SAI). Article about the corpus, the transfer and the encoder MPE; the tournament and the port of Sohn's model are left for a separate article (author's decision 21.12.2026), with one disclosure sentence in Section 7. No number changed against v2.6.6."
 ---
 
 ::: abstract
