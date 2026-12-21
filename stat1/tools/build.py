@@ -341,6 +341,7 @@ def build_tex(front, tex_md):
             ver = '%s, a' % e['version'] if 'version' in e else 'A'  # pandoc csljson → bibtex теряет version (к2 0115, 4.3)
             new += ',\n  note = {%sccessed %d %s %d}' % (ver, d, MON[mo - 1], y)  # bib только ASCII, список литературы и в RU на английском
         bib = bib.replace(body, new)
+    if BLIND: bib = bib.replace('2026_onarkulov_slr_review_uzsl', '2026_review_uzsl')
     assert all(ord(ch) < 128 for ch in bib), [ch for ch in set(bib) if ord(ch) >= 128]
     (BUILD / 'refs.bib').write_text(bib, encoding='utf-8')
     if not NOPDF:
@@ -512,6 +513,7 @@ def blind(md):
     for a, b in BLIND_SUBS:
         assert a in md, a
         md = md.replace(a, b)
+    md = md.replace('2026_onarkulov_slr_review_uzsl', '2026_review_uzsl')  # ключ попадает в PDF как имя закладки (к1, 0010 п. 3)
     md, n1 = re.subn(r'(\*\*Author contributions\.\*\*) [^\n]*', r'\1 Withheld for double-blind review.', md)
     md, n2 = re.subn(r'(# Acknowledgment\n\n)[^\n]*', r'\1Withheld for double-blind review.', md)
     assert n1 == 1 and n2 == 1
